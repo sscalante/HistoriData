@@ -1,0 +1,30 @@
+# Dependencias
+frontend/node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Archivos subidos por usuarios (datos locales)
+backend/data/uploads/
+backend/input/files/
+
+# Logs
+backend/logs/
+*.log
+app.log
+
+# Builds
+dist/
+build/
+*.tsbuildinfo
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

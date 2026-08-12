@@ -1,0 +1,213 @@
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy.orm import Session
+from sqlalchemy import func, desc
+from typing import Optional
+
+from app.db.session import get_session
+from app.models.entidad_extraida import EntidadExtraida
+from app.models.documento import Documento
+from app.api.schemas.entidad_extraida import EntidadExtraidaResponse
+import app.models as models
+
+router = APIRouter(prefix="/api/entidades-extraidas")
+
+
+@router.get("")
+def listar_entidades(
+    tipo: Optional[str] = Query(None),
+    search: str = Query("", max_length=200),
+    page: int = Query(1, ge=1),
+    per_page: int = Query(50, ge=1, le=500),
+    db: Session = Depends(get_session),
+):
+    q = db.query(EntidadExtraida, Documento.nombre.label("documento_nombre")).join(
+        Documento, EntidadExtraida.documento_id == Documento.id, isouter=True
+    )
+    if tipo:
+        q = q.filter(EntidadExtraida.tipo == tipo.lower())
+    if search:
+        q = q.filter(EntidadExtraida.texto.ilike(f"%{search}%"))
+    total = q.count()
+    rows = q.order_by(desc(EntidadExtraida.confianza), EntidadExtraida.texto).offset(
+        (page - 1) * per_page
+    ).limit(per_page).all()
+    import json
+    items = []
+    for ent, doc_nombre in rows:
+        d = {c.name: getattr(ent, c.name) for c in ent.__table__.columns}
+        d["documento_nombre"] = doc_nombre
+        for campo in ("estrategias", "metadata_json"):
+            if isinstance(d.get(campo), str):
+                try:
+                    d[campo] = json.loads(d[campo])
+                except (json.JSONDecodeError, TypeError):
+                    pass
+        d.pop("metadata_json", None)
+        items.append(d)
+    return {"items": items, "total": total, "page": page, "per_page": per_page}
+
+
+@router.get("/stats")
+def stats_tipos(db: Session = Depends(get_session)):
+    rows = (
+        db.query(EntidadExtraida.tipo, func.count(EntidadExtraida.id).label("count"))
+        .group_by(EntidadExtraida.tipo)
+        .order_by(desc("count"))
+        .all()
+    )
+    return [{"tipo": r.tipo, "count": r.count} for r in rows]
+
+
+@router.get("/agrupadas")
+def listar_agrupadas(
+    tipo: Optional[str] = Query(None),
+    search: str = Query("", max_length=200),
+    page: int = Query(1, ge=1),
+    per_page: int = Query(50, ge=1, le=500),
+    db: Session = Depends(get_session),
+):
+    q = (
+        db.query(
+            EntidadExtraida.texto,
+            EntidadExtraida.tipo,
+            func.sum(EntidadExtraida.frecuencia).label("total_ocurrencias"),
+            func.count(func.distinct(EntidadExtraida.documento_id)).label("total_documentos"),
+            func.max(EntidadExtraida.confianza).label("confianza"),
+            func.group_concat(func.distinct(Documento.nombre)).label("documentos_nombre"),
+        )
+        .join(Documento, EntidadExtraida.documento_id == Documento.id, isouter=True)
+    )
+    if tipo:
+        q = q.filter(EntidadExtraida.tipo == tipo.lower())
+    if search:
+        q = q.filter(EntidadExtraida.texto.ilike(f"%{search}%"))
+    q = q.group_by(EntidadExtraida.texto, EntidadExtraida.tipo)
+    total = q.count()
+    rows = q.order_by(desc("total_ocurrencias"), EntidadExtraida.texto).offset(
+        (page - 1) * per_page
+    ).limit(per_page).all()
+
+    import json
+    items = []
+    for r in rows:
+        docs_str = r.documentos_nombre or ""
+        docs = [d for d in docs_str.split(",") if d.strip()] if docs_str else []
+        items.append({
+            "texto": r.texto,
+            "tipo": r.tipo,
+            "total_ocurrencias": r.total_ocurrencias or 0,
+            "total_documentos": r.total_documentos or 0,
+            "confianza": round(r.confianza or 0, 4),
+            "documentos": docs,
+        })
+
+    q_all = db.query(
+        func.sum(EntidadExtraida.frecuencia).label("suma"),
+        func.count(func.distinct(EntidadExtraida.texto)).label("unicas"),
+        func.count(func.distinct(EntidadExtraida.documento_id)).label("documentos"),
+    )
+    if tipo:
+        q_all = q_all.filter(EntidadExtraida.tipo == tipo.lower())
+    stats = q_all.first()
+
+    return {
+        "items": items,
+        "total": total,
+        "page": page,
+        "per_page": per_page,
+        "stats": {
+            "total_ocurrencias": stats.suma or 0,
+            "entidades_unicas": stats.unicas or 0,
+            "documentos": stats.documentos or 0,
+        },
+    }
+
+
+@router.delete("/{entidad_id}")
+def eliminar_entidad(entidad_id: int, db: Session = Depends(get_session)):
+    ent = db.query(EntidadExtraida).filter(EntidadExtraida.id == entidad_id).first()
+    if not ent:
+        raise HTTPException(404, "Entidad no encontrada")
+    db.delete(ent)
+    db.commit()
+    return {"eliminado": True}
+
+
+@router.post("/promover")
+def promover_por_texto(texto: str = Query(...), tipo: str = Query(...), db: Session = Depends(get_session)):
+    return _promover(texto.strip(), tipo.lower(), db)
+
+
+@router.post("/{entidad_id}/promover")
+def promover_entidad(entidad_id: int, db: Session = Depends(get_session)):
+    ent = db.query(EntidadExtraida).filter(EntidadExtraida.id == entidad_id).first()
+    if not ent:
+        raise HTTPException(404, "Entidad no encontrada")
+    return _promover(ent.texto.strip(), ent.tipo.lower(), db)
+
+
+def _promover(texto: str, tipo: str, db: Session):
+    if not texto:
+        raise HTTPException(400, "Texto vacío")
+
+    if tipo == "persona":
+        nombre_completo = texto
+        partes = texto.split()
+        nombre = partes[0] if partes else texto
+        apellido = " ".join(partes[1:]) if len(partes) > 1 else None
+        existente = db.query(models.Persona).filter(
+            models.Persona.nombre.ilike(nombre)
+        ).first()
+        if not existente:
+            obj = models.Persona(nombre=nombre_completo, apellido=apellido)
+            db.add(obj)
+            db.flush()
+            return {"promovido": True, "tipo": tipo, "id": obj.id, "nombre": nombre_completo}
+        return {"promovido": False, "tipo": tipo, "id": existente.id, "nombre": nombre_completo, "motivo": "ya existe"}
+
+    elif tipo == "lugar":
+        existente = db.query(models.Lugar).filter(
+            models.Lugar.nombre.ilike(texto)
+        ).first()
+        if not existente:
+            obj = models.Lugar(nombre=texto)
+            db.add(obj)
+            db.flush()
+            return {"promovido": True, "tipo": tipo, "id": obj.id, "nombre": texto}
+        return {"promovido": False, "tipo": tipo, "id": existente.id, "nombre": texto, "motivo": "ya existe"}
+
+    elif tipo == "institucion":
+        existente = db.query(models.Institucion).filter(
+            models.Institucion.nombre.ilike(texto)
+        ).first()
+        if not existente:
+            obj = models.Institucion(nombre=texto)
+            db.add(obj)
+            db.flush()
+            return {"promovido": True, "tipo": tipo, "id": obj.id, "nombre": texto}
+        return {"promovido": False, "tipo": tipo, "id": existente.id, "nombre": texto, "motivo": "ya existe"}
+
+    elif tipo == "evento":
+        existente = db.query(models.Evento).filter(
+            models.Evento.titulo.ilike(texto)
+        ).first()
+        if not existente:
+            obj = models.Evento(titulo=texto)
+            db.add(obj)
+            db.flush()
+            return {"promovido": True, "tipo": tipo, "id": obj.id, "nombre": texto}
+        return {"promovido": False, "tipo": tipo, "id": existente.id, "nombre": texto, "motivo": "ya existe"}
+
+    elif tipo == "concepto":
+        existente = db.query(models.Concepto).filter(
+            models.Concepto.termino.ilike(texto)
+        ).first()
+        if not existente:
+            obj = models.Concepto(termino=texto)
+            db.add(obj)
+            db.flush()
+            return {"promovido": True, "tipo": tipo, "id": obj.id, "nombre": texto}
+        return {"promovido": False, "tipo": tipo, "id": existente.id, "nombre": texto, "motivo": "ya existe"}
+
+    else:
+        raise HTTPException(400, f"Tipo '{tipo}' no soportado para promoción")

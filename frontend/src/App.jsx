@@ -1,0 +1,31 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { AppProvider } from './context/AppContext';
+import { DocumentProvider } from './context/DocumentContext';
+import Layout from './components/Layout';
+import Home from './pages/Home';
+import Dashboard from './pages/Dashboard';
+import Upload from './pages/Upload';
+import Pipeline from './pages/Pipeline';
+import Entities from './pages/Entities';
+import Feedback from './pages/Feedback';
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppProvider>
+        <DocumentProvider>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route path="/" element={<Home />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/upload" element={<Upload />} />
+              <Route path="/pipeline" element={<Pipeline />} />
+              <Route path="/entidades" element={<Entities />} />
+              <Route path="/feedback" element={<Feedback />} />
+            </Route>
+          </Routes>
+        </DocumentProvider>
+      </AppProvider>
+    </BrowserRouter>
+  );
+}
