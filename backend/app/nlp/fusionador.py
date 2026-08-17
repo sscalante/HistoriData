@@ -2,6 +2,12 @@ from collections import defaultdict
 from app.nlp.entidad_candidato import EntityCandidate
 from app.nlp.scoring import puntuar
 
+try:
+    from rapidfuzz import fuzz
+    _RAPIDFUZZ = True
+except ImportError:
+    _RAPIDFUZZ = False
+
 
 def fusionar(candidatos: list[EntityCandidate], texto: str) -> list[dict]:
     if not candidatos:
@@ -71,5 +77,9 @@ def _son_similares(a: EntityCandidate, b: EntityCandidate) -> bool:
         return True
     if len(ta) > 3 and len(tb) > 3:
         if ta in tb or tb in ta:
+            return True
+    if _RAPIDFUZZ and len(ta) > 3 and len(tb) > 3:
+        score = fuzz.ratio(ta, tb)
+        if score >= 85:
             return True
     return False

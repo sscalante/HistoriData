@@ -4,588 +4,301 @@
     "Doña",
     "Doctor",
     "Doctora",
-    "Dr\\.",
-    "D\\.",
     "Señor",
     "Señora",
-    "Capitán",
-    "Cap\\.",
-    "Coronel",
-    "Corl\\.",
-    "Gral\\.",
-    "General",
-    "Teniente",
-    "Tnte\\.",
-    "Tte\\.",
-    "Comandante",
-    "Marqués",
-    "Marquesa",
-    "Fray",
-    "Padre",
+    "Profesor",
+    "Profesora",
+    "Ingeniero",
+    "Ingeniera",
+    "Licenciado",
+    "Licenciada",
+    "Arquitecto",
+    "Arquitecta",
+    "Reverendo",
+    "Reverenda",
+    "Ilustrísimo",
+    "Ilustrísima",
+    "Señoría",
+    "Majestad",
+    "Alteza",
+    "Excelencia",
     "Monseñor",
     "Obispo",
     "Arzobispo",
-    "Vicario",
-    "Lic\\.",
-    "Licenciado",
-    "Magister",
-    "Maestro",
-    "Alcalde",
-    "Virrey",
-    "Gobernador",
-    "Gob\\.",
-    "Presidente",
-    "Excelentísimo",
-    "Ilustrísimo",
-    "Reverendo",
-    "Su Merced",
-    "Vuestra Merced",
-    "Su Excelencia",
-    "Su Alteza",
-    "Su Majestad",
-    "Usía",
-    "Vuestra Señoría"
+    "Canciller",
+    "Magistrado",
+    "Magistrada",
+    "Embajador",
+    "Embajadora",
+    "Cónsul",
+    "Capitán",
+    "Capitana",
+    "Teniente",
+    "Comandante",
+    "Coronel",
+    "Coronela",
+    "General",
+    "Marqués",
+    "Marquesa",
+    "Conde",
+    "Condesa",
+    "Duque",
+    "Duquesa",
+    "Barón",
+    "Baronesa",
+    "Padre",
+    "Madre",
+    "Hermano",
+    "Hermana"
   ],
   "cargos": {
-    "Virrey": {
+    "Presidente": {
       "variantes": [
-        "Virrey",
-        "Virreina",
-        "V\\. R\\.",
-        "V.R."
+        "presidente",
+        "presidenta"
       ],
-      "ambito": "colonial"
+      "ambito": "político"
     },
-    "Gobernador": {
+    "Ministro": {
       "variantes": [
-        "Governador",
-        "Gobernador"
+        "ministro",
+        "ministra"
       ],
-      "ambito": "colonial"
+      "ambito": "político"
     },
-    "Capitán General": {
+    "Secretario": {
       "variantes": [
-        "Capitán General",
-        "Capitan General",
-        "Capitan General"
+        "secretario",
+        "secretaria"
       ],
-      "ambito": "militar"
+      "ambito": "administrativo"
     },
-    "Oidor": {
+    "Director": {
       "variantes": [
-        "Oidor",
-        "Oydor"
+        "director",
+        "directora"
+      ],
+      "ambito": "administrativo"
+    },
+    "Decano": {
+      "variantes": [
+        "decano",
+        "decana"
+      ],
+      "ambito": "académico"
+    },
+    "Rector": {
+      "variantes": [
+        "rector",
+        "rectora"
+      ],
+      "ambito": "académico"
+    },
+    "Catedrático": {
+      "variantes": [
+        "catedrático",
+        "catedrática",
+        "profesor",
+        "profesora"
+      ],
+      "ambito": "académico"
+    },
+    "Juez": {
+      "variantes": [
+        "juez",
+        "jueza",
+        "magistrado",
+        "magistrada"
       ],
       "ambito": "judicial"
     },
     "Fiscal": {
       "variantes": [
-        "Fiscal"
-      ],
-      "ambito": "judicial"
-    },
-    "Regente": {
-      "variantes": [
-        "Regente"
+        "fiscal"
       ],
       "ambito": "judicial"
     },
     "Alcalde": {
       "variantes": [
-        "Alcalde",
-        "Alcalde ordinario",
-        "Alcalde mayor"
+        "alcalde",
+        "alcaldesa"
       ],
       "ambito": "municipal"
     },
-    "Corregidor": {
+    "Gobernador": {
       "variantes": [
-        "Corregidor",
-        "Corregidor de indios"
+        "gobernador",
+        "gobernadora"
       ],
-      "ambito": "colonial"
+      "ambito": "regional"
     },
-    "Cacique": {
+    "Embajador": {
       "variantes": [
-        "Cacique",
-        "Cacica"
+        "embajador",
+        "embajadora"
       ],
-      "ambito": "indigena"
+      "ambito": "diplomático"
     },
-    "Presidente": {
+    "Cónsul": {
       "variantes": [
-        "Presidente",
-        "Presidente de la Audiencia"
+        "cónsul"
       ],
-      "ambito": "judicial"
+      "ambito": "diplomático"
     },
-    "Secretario": {
+    "Capitán": {
       "variantes": [
-        "Secretario",
-        "Secretaria"
+        "capitán",
+        "capitana"
       ],
-      "ambito": "administrativo"
-    },
-    "Escribano": {
-      "variantes": [
-        "Escribano",
-        "Escribana",
-        "Escrivano"
-      ],
-      "ambito": "administrativo"
-    },
-    "Contador": {
-      "variantes": [
-        "Contador",
-        "Contador mayor"
-      ],
-      "ambito": "hacienda"
-    },
-    "Tesorero": {
-      "variantes": [
-        "Tesorero",
-        "Thesorero"
-      ],
-      "ambito": "hacienda"
+      "ambito": "militar"
     },
     "Comandante": {
       "variantes": [
-        "Comandante",
-        "Commandante"
+        "comandante"
       ],
       "ambito": "militar"
     },
     "Coronel": {
       "variantes": [
-        "Coronel",
-        "Corl\\.",
-        "Coronel Mayor"
+        "coronel",
+        "coronela"
       ],
       "ambito": "militar"
     },
-    "Teniente Coronel": {
+    "General": {
       "variantes": [
-        "Teniente Coronel",
-        "Tte Corl"
+        "general"
       ],
       "ambito": "militar"
     },
-    "Capitán": {
+    "Almirante": {
       "variantes": [
-        "Capitán",
-        "Capitan",
-        "Cap\\.",
-        "Capitán de fragata"
+        "almirante"
       ],
       "ambito": "militar"
     },
-    "Sargento Mayor": {
+    "Ingeniero": {
       "variantes": [
-        "Sargento Mayor"
+        "ingeniero",
+        "ingeniera"
       ],
-      "ambito": "militar"
+      "ambito": "técnico"
     },
-    "Comisario": {
+    "Médico": {
       "variantes": [
-        "Comisario",
-        "Commissario"
+        "médico",
+        "médica",
+        "doctor",
+        "doctora"
       ],
-      "ambito": "militar"
+      "ambito": "salud"
     },
-    "Diputado": {
+    "Arquitecto": {
       "variantes": [
-        "Diputado",
-        "Diputado a Cortes"
+        "arquitecto",
+        "arquitecta"
       ],
-      "ambito": "politico"
+      "ambito": "técnico"
     },
-    "Senador": {
+    "Abogado": {
       "variantes": [
-        "Senador"
+        "abogado",
+        "abogada"
       ],
-      "ambito": "politico"
+      "ambito": "legal"
     },
-    "Ministro": {
+    "Notario": {
       "variantes": [
-        "Ministro"
+        "notario",
+        "notaria",
+        "escribano",
+        "escribana"
       ],
-      "ambito": "politico"
+      "ambito": "legal"
     },
-    "Arzobispo": {
+    "Mercader": {
       "variantes": [
-        "Arzobispo"
+        "mercader",
+        "comerciante",
+        "traficante"
       ],
-      "ambito": "religioso"
+      "ambito": "comercio"
     },
-    "Obispo": {
+    "Artesano": {
       "variantes": [
-        "Obispo"
+        "artesano",
+        "artesana"
       ],
-      "ambito": "religioso"
+      "ambito": "oficios"
     },
-    "Canónigo": {
+    "Labrador": {
       "variantes": [
-        "Canónigo",
-        "Canonigo"
+        "labrador",
+        "labradora",
+        "campesino",
+        "campesina"
       ],
-      "ambito": "religioso"
+      "ambito": "agricultura"
     },
-    "Prior": {
+    "Obrero": {
       "variantes": [
-        "Prior",
-        "Priora"
+        "obrero",
+        "obrera"
       ],
-      "ambito": "religioso"
-    },
-    "Guardían": {
-      "variantes": [
-        "Guardían",
-        "Guardian"
-      ],
-      "ambito": "religioso"
-    },
-    "Misionero": {
-      "variantes": [
-        "Misionero",
-        "Missionero"
-      ],
-      "ambito": "religioso"
-    },
-    "Inquisidor": {
-      "variantes": [
-        "Inquisidor"
-      ],
-      "ambito": "religioso"
+      "ambito": "industria"
     }
   },
   "personas_conocidas": {
     "Simón Bolívar": {
       "variantes": [
-        "Simón Bolívar",
-        "Simon Bolivar",
-        "Bolívar",
+        "Bolivar",
         "El Libertador"
       ],
       "cargos": [
-        "Presidente",
-        "General"
+        "Presidente"
       ],
       "eventos": [
         "Independencia"
       ]
     },
+    "José de San Martín": {
+      "variantes": [
+        "San Martin"
+      ],
+      "cargos": [
+        "General"
+      ],
+      "eventos": [
+        "Independencia del Perú"
+      ]
+    },
+    "Antonio José de Sucre": {
+      "variantes": [
+        "Sucre"
+      ],
+      "cargos": [
+        "General",
+        "Presidente"
+      ],
+      "eventos": [
+        "Batalla de Ayacucho"
+      ]
+    },
     "Francisco de Paula Santander": {
       "variantes": [
-        "Francisco de Paula Santander",
-        "Santander",
-        "F. de P. Santander"
+        "Santander"
       ],
       "cargos": [
         "Vicepresidente",
         "Presidente"
       ],
       "eventos": [
-        "Independencia"
-      ]
-    },
-    "Antonio Nariño": {
-      "variantes": [
-        "Antonio Nariño",
-        "Nariño",
-        "Antonio de Nariño"
-      ],
-      "cargos": [
-        "Presidente"
-      ],
-      "eventos": [
-        "Independencia"
-      ]
-    },
-    "José María Carbonell": {
-      "variantes": [
-        "José María Carbonell",
-        "José Maria Carbonell",
-        "Carbonell"
-      ],
-      "cargos": [],
-      "eventos": [
-        "Independencia"
-      ]
-    },
-    "Camilo Torres": {
-      "variantes": [
-        "Camilo Torres",
-        "Camilo Torres Tenorio"
-      ],
-      "cargos": [
-        "Presidente"
-      ],
-      "eventos": [
-        "Independencia"
-      ]
-    },
-    "Fernando VII": {
-      "variantes": [
-        "Fernando VII",
-        "Fernando Séptimo",
-        "Fernando 7",
-        "Fernando VII de España"
-      ],
-      "cargos": [
-        "Rey"
-      ],
-      "eventos": []
-    },
-    "Carlos IV": {
-      "variantes": [
-        "Carlos IV",
-        "Carlos Cuarto",
-        "Carlos 4"
-      ],
-      "cargos": [
-        "Rey"
-      ],
-      "eventos": []
-    },
-    "José Bonaparte": {
-      "variantes": [
-        "José Bonaparte",
-        "José I",
-        "Pepe Botella"
-      ],
-      "cargos": [
-        "Rey"
-      ],
-      "eventos": []
-    },
-    "Pablo Morillo": {
-      "variantes": [
-        "Pablo Morillo",
-        "Morillo",
-        "El Pacificador"
-      ],
-      "cargos": [
-        "General"
-      ],
-      "eventos": [
-        "Reconquista",
-        "Pacificación"
-      ]
-    },
-    "Juan de Sámano": {
-      "variantes": [
-        "Juan de Sámano",
-        "Sámano",
-        "Juan Samano"
-      ],
-      "cargos": [
-        "Virrey"
-      ],
-      "eventos": [
-        "Reconquista"
-      ]
-    },
-    "José de San Martín": {
-      "variantes": [
-        "José de San Martín",
-        "San Martín",
-        "General San Martín"
-      ],
-      "cargos": [
-        "General",
-        "Protector"
-      ],
-      "eventos": [
-        "Independencia"
-      ]
-    },
-    "Antonio José de Sucre": {
-      "variantes": [
-        "Antonio José de Sucre",
-        "Antonio Jose de Sucre",
-        "Sucre",
-        "Gran Mariscal de Ayacucho"
-      ],
-      "cargos": [
-        "Gran Mariscal",
-        "Presidente"
-      ],
-      "eventos": [
-        "Independencia"
-      ]
-    },
-    "Manuelita Sáenz": {
-      "variantes": [
-        "Manuelita Sáenz",
-        "Manuela Sáenz",
-        "Manuela Saenz",
-        "La Libertadora"
-      ],
-      "cargos": [],
-      "eventos": [
-        "Independencia"
-      ]
-    },
-    "Francisco de Miranda": {
-      "variantes": [
-        "Francisco de Miranda",
-        "Miranda",
-        "Francisco Miranda"
-      ],
-      "cargos": [
-        "Generalísimo"
-      ],
-      "eventos": [
-        "Independencia"
-      ]
-    },
-    "José Tomás Boves": {
-      "variantes": [
-        "José Tomás Boves",
-        "Boves",
-        "El León de los Llanos"
-      ],
-      "cargos": [
-        "Coronel"
-      ],
-      "eventos": [
-        "Guerra a muerte"
-      ]
-    },
-    "Miguel Hidalgo": {
-      "variantes": [
-        "Miguel Hidalgo",
-        "Hidalgo",
-        "Miguel Hidalgo y Costilla"
-      ],
-      "cargos": [
-        "Padre"
-      ],
-      "eventos": [
-        "Independencia de México"
-      ]
-    },
-    "José María Morelos": {
-      "variantes": [
-        "José María Morelos",
-        "Morelos",
-        "José Maria Morelos"
-      ],
-      "cargos": [
-        "Generalísimo"
-      ],
-      "eventos": [
-        "Independencia de México"
-      ]
-    },
-    "Agustín de Iturbide": {
-      "variantes": [
-        "Agustín de Iturbide",
-        "Iturbide",
-        "Agustin de Iturbide"
-      ],
-      "cargos": [
-        "Emperador"
-      ],
-      "eventos": [
-        "Independencia de México"
-      ]
-    },
-    "José de la Riva-Agüero": {
-      "variantes": [
-        "José de la Riva-Agüero",
-        "Riva-Agüero",
-        "José de la Riva Agüero"
-      ],
-      "cargos": [
-        "Presidente"
-      ],
-      "eventos": [
-        "Independencia del Perú"
-      ]
-    },
-    "José de la Serna": {
-      "variantes": [
-        "José de la Serna",
-        "La Serna",
-        "José de la Serna e Hinojosa"
-      ],
-      "cargos": [
-        "Virrey"
-      ],
-      "eventos": []
-    },
-    "Juan José Castelli": {
-      "variantes": [
-        "Juan José Castelli",
-        "Castelli",
-        "Juan Jose Castelli"
-      ],
-      "cargos": [
-        "Representante"
-      ],
-      "eventos": [
-        "Revolución de Mayo"
-      ]
-    },
-    "Cornelio Saavedra": {
-      "variantes": [
-        "Cornelio Saavedra",
-        "Saavedra"
-      ],
-      "cargos": [
-        "Presidente"
-      ],
-      "eventos": [
-        "Revolución de Mayo"
-      ]
-    },
-    "Mariano Moreno": {
-      "variantes": [
-        "Mariano Moreno",
-        "Moreno"
-      ],
-      "cargos": [
-        "Secretario"
-      ],
-      "eventos": [
-        "Revolución de Mayo"
-      ]
-    },
-    "Manuel Belgrano": {
-      "variantes": [
-        "Manuel Belgrano",
-        "Belgrano",
-        "General Belgrano"
-      ],
-      "cargos": [
-        "General",
-        "Abogado"
-      ],
-      "eventos": [
-        "Independencia"
-      ]
-    },
-    "José Gervasio Artigas": {
-      "variantes": [
-        "José Gervasio Artigas",
-        "Artigas",
-        "José Artigas",
-        "Jose Artigas"
-      ],
-      "cargos": [
-        "Protector"
-      ],
-      "eventos": [
-        "Independencia"
+        "Independencia de la Gran Colombia"
       ]
     },
     "Bernardo O'Higgins": {
       "variantes": [
-        "Bernardo O'Higgins",
-        "O'Higgins",
-        "OHiggins",
-        "O Higgins"
+        "O'Higgins"
       ],
       "cargos": [
         "Director Supremo"
@@ -594,538 +307,216 @@
         "Independencia de Chile"
       ]
     },
-    "Lord Cochrane": {
+    "José Gervasio Artigas": {
       "variantes": [
-        "Lord Cochrane",
-        "Cochrane",
-        "Thomas Cochrane"
+        "Artigas"
       ],
       "cargos": [
-        "Almirante"
+        "Protector"
       ],
+      "eventos": [
+        "Revolución de Mayo"
+      ]
+    },
+    "Miguel Hidalgo": {
+      "variantes": [
+        "Hidalgo"
+      ],
+      "cargos": [
+        "Cura"
+      ],
+      "eventos": [
+        "Independencia de México"
+      ]
+    },
+    "Agustín de Iturbide": {
+      "variantes": [
+        "Iturbide"
+      ],
+      "cargos": [
+        "Emperador"
+      ],
+      "eventos": [
+        "Independencia de México"
+      ]
+    },
+    "Manuela Sáenz": {
+      "variantes": [
+        "Sáenz",
+        "Manuelita"
+      ],
+      "cargos": [],
       "eventos": [
         "Independencia"
       ]
     },
-    "José Joaquín de Olmedo": {
+    "Francisco de Miranda": {
       "variantes": [
-        "José Joaquín de Olmedo",
-        "Olmedo",
-        "Jose Joaquin de Olmedo",
-        "J. J. Olmedo"
+        "Miranda"
       ],
       "cargos": [
-        "Poeta",
-        "Presidente"
+        "General"
       ],
       "eventos": [
-        "Independencia"
+        "Independencia de Venezuela"
       ]
-    },
-    "Vicente Rocafuerte": {
-      "variantes": [
-        "Vicente Rocafuerte",
-        "Rocafuerte"
-      ],
-      "cargos": [
-        "Presidente"
-      ],
-      "eventos": []
     }
   },
   "lugares": {
-    "Santafé": {
-      "variantes": [
-        "Santafé",
-        "Santa Fe",
-        "Santa Fe de Bogotá",
-        "Santafé de Bogotá"
-      ],
-      "tipo": "ciudad",
-      "pais": "Nueva Granada"
-    },
     "Bogotá": {
-      "variantes": [
-        "Bogotá",
-        "Santa Fe de Bogotá"
-      ],
       "tipo": "ciudad",
-      "pais": "Colombia"
-    },
-    "Popayán": {
-      "variantes": [
-        "Popayán",
-        "Popayan"
-      ],
-      "tipo": "ciudad",
-      "pais": "Nueva Granada"
-    },
-    "Cartagena": {
-      "variantes": [
-        "Cartagena",
-        "Cartagena de Indias",
-        "Cartagena de Indias"
-      ],
-      "tipo": "ciudad",
-      "pais": "Nueva Granada"
+      "region": "Colombia"
     },
     "Quito": {
-      "variantes": [
-        "Quito",
-        "San Francisco de Quito"
-      ],
       "tipo": "ciudad",
-      "pais": "Ecuador"
-    },
-    "Guayaquil": {
-      "variantes": [
-        "Guayaquil",
-        "Santiago de Guayaquil",
-        "Puerto de Guayaquil"
-      ],
-      "tipo": "ciudad",
-      "pais": "Ecuador"
-    },
-    "Cuenca": {
-      "variantes": [
-        "Cuenca",
-        "Santa Ana de los Cuatro Ríos de Cuenca"
-      ],
-      "tipo": "ciudad",
-      "pais": "Ecuador"
-    },
-    "Caracas": {
-      "variantes": [
-        "Caracas",
-        "Santiago de León de Caracas"
-      ],
-      "tipo": "ciudad",
-      "pais": "Venezuela"
+      "region": "Ecuador"
     },
     "Lima": {
-      "variantes": [
-        "Lima",
-        "Ciudad de los Reyes"
-      ],
       "tipo": "ciudad",
-      "pais": "Perú"
+      "region": "Perú"
     },
-    "Cuzco": {
-      "variantes": [
-        "Cuzco",
-        "Cusco",
-        "Cusco Imperial"
-      ],
+    "Caracas": {
       "tipo": "ciudad",
-      "pais": "Perú"
+      "region": "Venezuela"
     },
     "Buenos Aires": {
-      "variantes": [
-        "Buenos Aires",
-        "Puerto de Buenos Aires",
-        "Santa María del Buen Aire"
-      ],
       "tipo": "ciudad",
-      "pais": "Río de la Plata"
-    },
-    "México": {
-      "variantes": [
-        "México",
-        "Mexico",
-        "Ciudad de México"
-      ],
-      "tipo": "ciudad",
-      "pais": "México"
+      "region": "Argentina"
     },
     "Santiago": {
-      "variantes": [
-        "Santiago",
-        "Santiago de Chile",
-        "Santiago de Nueva Extremadura"
-      ],
       "tipo": "ciudad",
-      "pais": "Chile"
+      "region": "Chile"
     },
-    "La Habana": {
-      "variantes": [
-        "La Habana",
-        "Habana",
-        "San Cristóbal de La Habana"
-      ],
+    "México": {
       "tipo": "ciudad",
-      "pais": "Cuba"
+      "region": "México"
     },
-    "Madrid": {
-      "variantes": [
-        "Madrid",
-        "Villa de Madrid"
-      ],
+    "Popayán": {
       "tipo": "ciudad",
-      "pais": "España"
+      "region": "Colombia"
     },
-    "Cádiz": {
-      "variantes": [
-        "Cádiz",
-        "Cádix",
-        "Cadiz",
-        "Gades"
-      ],
+    "Cartagena": {
       "tipo": "ciudad",
-      "pais": "España"
-    },
-    "Sevilla": {
-      "variantes": [
-        "Sevilla",
-        "Seville"
-      ],
-      "tipo": "ciudad",
-      "pais": "España"
-    },
-    "Nueva Granada": {
-      "variantes": [
-        "Nueva Granada",
-        "Virreinato de Nueva Granada"
-      ],
-      "tipo": "virreinato",
-      "pais": "Colombia"
-    },
-    "Nueva España": {
-      "variantes": [
-        "Nueva España",
-        "Virreinato de Nueva España"
-      ],
-      "tipo": "virreinato",
-      "pais": "México"
-    },
-    "Perú": {
-      "variantes": [
-        "Perú",
-        "Virreinato del Perú"
-      ],
-      "tipo": "virreinato",
-      "pais": "Perú"
-    },
-    "Río de la Plata": {
-      "variantes": [
-        "Río de la Plata",
-        "Virreinato del Río de la Plata"
-      ],
-      "tipo": "virreinato",
-      "pais": "Argentina"
-    },
-    "Venezuela": {
-      "variantes": [
-        "Venezuela",
-        "Capitanía General de Venezuela"
-      ],
-      "tipo": "capitanía",
-      "pais": "Venezuela"
-    },
-    "Chile": {
-      "variantes": [
-        "Chile",
-        "Capitanía General de Chile",
-        "Reino de Chile"
-      ],
-      "tipo": "capitanía",
-      "pais": "Chile"
-    },
-    "España": {
-      "variantes": [
-        "España",
-        "España peninsular",
-        "La Península",
-        "Península Ibérica"
-      ],
-      "tipo": "pais",
-      "pais": "España"
-    },
-    "Inglaterra": {
-      "variantes": [
-        "Inglaterra",
-        "Gran Bretaña",
-        "Reino Unido"
-      ],
-      "tipo": "pais",
-      "pais": "Inglaterra"
-    },
-    "Francia": {
-      "variantes": [
-        "Francia",
-        "República Francesa"
-      ],
-      "tipo": "pais",
-      "pais": "Francia"
-    },
-    "Portugal": {
-      "variantes": [
-        "Portugal",
-        "Reino de Portugal",
-        "Brasil"
-      ],
-      "tipo": "pais",
-      "pais": "Portugal"
-    },
-    "Angostura": {
-      "variantes": [
-        "Angostura",
-        "Angostura del Orinoco",
-        "Ciudad Bolívar"
-      ],
-      "tipo": "ciudad",
-      "pais": "Venezuela"
+      "region": "Colombia"
     },
     "Cúcuta": {
-      "variantes": [
-        "Cúcuta",
-        "San José de Cúcuta",
-        "Cucuta",
-        "Villa de San José de Cúcuta"
-      ],
       "tipo": "ciudad",
-      "pais": "Colombia"
+      "region": "Colombia"
     },
-    "Tunja": {
-      "variantes": [
-        "Tunja",
-        "Tunja de Nuevo Reino"
-      ],
+    "Angostura": {
       "tipo": "ciudad",
-      "pais": "Colombia"
+      "region": "Venezuela"
     },
-    "Pamplona": {
-      "variantes": [
-        "Pamplona",
-        "Pamplona de Indias"
-      ],
-      "tipo": "ciudad",
-      "pais": "Colombia"
+    "Boyacá": {
+      "tipo": "región",
+      "region": "Colombia"
     },
-    "Socorro": {
-      "variantes": [
-        "Socorro",
-        "Villa del Socorro"
-      ],
-      "tipo": "ciudad",
-      "pais": "Colombia"
+    "Pichincha": {
+      "tipo": "montaña",
+      "region": "Ecuador"
+    },
+    "Junín": {
+      "tipo": "región",
+      "region": "Perú"
+    },
+    "Ayacucho": {
+      "tipo": "región",
+      "region": "Perú"
+    },
+    "Carabobo": {
+      "tipo": "región",
+      "region": "Venezuela"
     }
   },
   "instituciones": {
-    "Real Audiencia": {
-      "variantes": [
-        "Real Audiencia",
-        "Audiencia",
-        "Real Audiencia de Santafé",
-        "Audiencia de Santafé"
-      ]
-    },
-    "Consejo de Indias": {
-      "variantes": [
-        "Consejo de Indias",
-        "Real y Supremo Consejo de Indias"
-      ]
-    },
-    "Casa de Contratación": {
-      "variantes": [
-        "Casa de Contratación",
-        "Casa de la Contratación de Indias"
-      ]
-    },
-    "Cabildo": {
-      "variantes": [
-        "Cabildo",
-        "Cabildo abierto",
-        "Cabildo secular",
-        "Cabildo eclesiástico"
-      ]
-    },
-    "Inquisición": {
-      "variantes": [
-        "Inquisición",
-        "Santo Oficio",
-        "Santa Inquisición",
-        "Tribunal del Santo Oficio"
-      ]
-    },
-    "Cortes de Cádiz": {
-      "variantes": [
-        "Cortes de Cádiz",
-        "Cortes Generales y Extraordinarias",
-        "Cortes gaditanas"
-      ]
-    },
     "Congreso de Angostura": {
-      "variantes": [
-        "Congreso de Angostura",
-        "Congreso de Angostura de 1819"
-      ]
+      "tipo": "legislativo"
     },
     "Congreso de Cúcuta": {
-      "variantes": [
-        "Congreso de Cúcuta",
-        "Congreso de Cúcuta de 1821"
-      ]
+      "tipo": "legislativo"
     },
-    "Congreso de la República": {
-      "variantes": [
-        "Congreso de la República",
-        "Congreso"
-      ]
+    "Cortes de Cádiz": {
+      "tipo": "legislativo"
     },
-    "Tribunal de Cuentas": {
-      "variantes": [
-        "Tribunal de Cuentas",
-        "Tribunal Mayor de Cuentas"
-      ]
+    "Real Audiencia": {
+      "tipo": "judicial"
     },
-    "Universidad de Salamanca": {
-      "variantes": [
-        "Universidad de Salamanca",
-        "Universidad de Salamanca"
-      ]
+    "Consejo de Indias": {
+      "tipo": "administrativo"
     },
-    "Universidad Santo Tomás": {
-      "variantes": [
-        "Universidad Santo Tomás",
-        "Colegio de Santo Tomás"
-      ]
+    "Casa de Contratación": {
+      "tipo": "comercial"
     },
-    "Colegio del Rosario": {
-      "variantes": [
-        "Colegio del Rosario",
-        "Colegio Mayor de Nuestra Señora del Rosario"
-      ]
+    "Virreinato de Nueva Granada": {
+      "tipo": "territorial"
     },
-    "Colegio de San Bartolomé": {
-      "variantes": [
-        "Colegio de San Bartolomé",
-        "San Bartolomé"
-      ]
+    "Virreinato del Perú": {
+      "tipo": "territorial"
+    },
+    "Capitanía General de Venezuela": {
+      "tipo": "militar"
     }
   },
-  "eventos": {
-    "Independencia": {
-      "variantes": [
-        "Independencia",
-        "Guerra de Independencia",
-        "Proceso de Independencia"
-      ],
-      "fecha": "1810-1825"
-    },
-    "Grito de Independencia": {
-      "variantes": [
-        "Grito de Independencia",
-        "Grito de la Independencia",
-        "20 de julio de 1810"
-      ],
-      "fecha": "1810-07-20"
-    },
-    "Batalla de Boyacá": {
-      "variantes": [
-        "Batalla de Boyacá",
-        "Boyacá",
-        "Puente de Boyacá"
-      ],
-      "fecha": "1819-08-07"
-    },
-    "Batalla de Carabobo": {
-      "variantes": [
-        "Batalla de Carabobo",
-        "Carabobo"
-      ],
-      "fecha": "1821-06-24"
-    },
-    "Batalla de Pichincha": {
-      "variantes": [
-        "Batalla de Pichincha",
-        "Pichincha"
-      ],
-      "fecha": "1822-05-24"
-    },
-    "Batalla de Junín": {
-      "variantes": [
-        "Batalla de Junín",
-        "Junín"
-      ],
-      "fecha": "1824-08-06"
-    },
-    "Batalla de Ayacucho": {
-      "variantes": [
-        "Batalla de Ayacucho",
-        "Ayacucho"
-      ],
-      "fecha": "1824-12-09"
-    },
-    "Reconquista": {
-      "variantes": [
-        "Reconquista",
-        "Pacificación",
-        "Reconquista española",
-        "Pacificación de Morillo"
-      ],
-      "fecha": "1815-1819"
-    },
-    "Patria Boba": {
-      "variantes": [
-        "Patria Boba",
-        "Primera República"
-      ],
-      "fecha": "1810-1815"
-    },
-    "Guerra a Muerte": {
-      "variantes": [
-        "Guerra a Muerte",
-        "Decreto de Guerra a Muerte"
-      ],
-      "fecha": "1813-1820"
-    },
-    "Revolución de Mayo": {
-      "variantes": [
-        "Revolución de Mayo",
-        "25 de Mayo",
-        "Semana de Mayo"
-      ],
-      "fecha": "1810-05-25"
-    },
-    "Constitución de Cádiz": {
-      "variantes": [
-        "Constitución de Cádiz",
-        "Constitución de 1812",
-        "La Pepa",
-        "Constitución Política de la Monarquía Española"
-      ],
-      "fecha": "1812"
-    },
-    "Congreso de Viena": {
-      "variantes": [
-        "Congreso de Viena",
-        "Viena 1815"
-      ],
-      "fecha": "1814-1815"
-    },
-    "Tratado de Córdova": {
-      "variantes": [
-        "Tratado de Córdova",
-        "Tratado de Córdoba"
-      ],
-      "fecha": "1821"
-    },
-    "Disolución de la Gran Colombia": {
-      "variantes": [
-        "Disolución de la Gran Colombia",
-        "Separación de la Gran Colombia"
-      ],
-      "fecha": "1830"
-    },
-    "Conspiración Septembrina": {
-      "variantes": [
-        "Conspiración Septembrina",
-        "Atentado contra Bolívar",
-        "25 de septiembre de 1828"
-      ],
-      "fecha": "1828-09-25"
-    }
-  },
+  "eventos_historicos": [
+    "Independencia",
+    "Batalla de Boyacá",
+    "Batalla de Carabobo",
+    "Batalla de Pichincha",
+    "Batalla de Junín",
+    "Batalla de Ayacucho",
+    "Grito de Independencia",
+    "Revolución de Mayo",
+    "Tratado de Córdoba",
+    "Constitución de Cádiz",
+    "Congreso de Angostura",
+    "Congreso de Cúcuta",
+    "Guerra a Muerte",
+    "Reconquista",
+    "Patria Boba",
+    "Emancipación"
+  ],
+  "palabras_clave_eventos": [
+    "batalla",
+    "guerra",
+    "revolución",
+    "independencia",
+    "tratado",
+    "conquista",
+    "rebelión",
+    "sublevación",
+    "combate",
+    "toma",
+    "sitio",
+    "asalto",
+    "campaña",
+    "expedición",
+    "paz",
+    "acuerdo",
+    "constitución",
+    "acta",
+    "manifiesto",
+    "movimiento",
+    "alzamiento",
+    "congreso",
+    "decreto",
+    "proclamación",
+    "revuelta",
+    "insurrección",
+    "levantamiento",
+    "reforma",
+    "conspiración",
+    "asedio",
+    "defensa",
+    "rendición",
+    "masacre",
+    "execión",
+    "juicio",
+    "proceso",
+    "fusilamiento",
+    "deportación",
+    "exilio",
+    "refundación"
+  ],
   "conceptos_historicos": [
     "soberanía",
     "independencia",
@@ -1137,292 +528,270 @@
     "derechos",
     "patria",
     "nación",
+    "imperio",
+    "monarquía",
+    "oligarquía",
+    "aristocracia",
+    "tiranía",
+    "dictadura",
     "federalismo",
     "centralismo",
-    "esclavitud",
-    "abolición",
-    "monarquía",
-    "colonia",
-    "virreinato",
-    "ilustración",
+    "unitarismo",
     "liberalismo",
     "conservadurismo",
+    "socialismo",
+    "anarquismo",
+    "nacionalismo",
+    "internacionalismo",
+    "colonialismo",
+    "imperialismo",
+    "abolición",
+    "esclavitud",
+    "servidumbre",
+    "feudalismo",
+    "ilustración",
+    "racionalismo",
+    "positivismo",
+    "romanticismo",
+    "modernización",
+    "industrialización",
+    "urbanización",
+    "reforma",
+    "contrarreforma",
+    "laicismo",
+    " secularización",
+    "ciudadanía",
+    "sufragio",
+    "representación",
+    "parlamentarismo",
+    "presidencialismo",
+    "federalismo",
+    "autonomismo",
+    "diplomacia",
+    "neutralidad",
+    "alianza",
+    "tratado",
+    "arancel",
+    "proteccionismo",
+    "librecambismo",
+    "arqueología",
+    "antropología",
+    "historiografía",
+    "identidad",
+    "memoria",
+    "patrimonio",
     "caudillismo",
-    "militarismo",
-    "federal",
-    "unitario",
-    "republicano",
-    "monárquico",
     "patriota",
     "realista",
     "independentista",
     "emancipación",
-    "absolutismo",
-    "despotismo",
-    "constituyente",
-    "diputado",
-    "cortes",
-    "fueros",
-    "municipio",
-    "ayuntamiento",
-    "república",
-    "estado",
-    "territorio",
-    "provincia",
-    "confederación",
-    "unión",
-    "federación",
-    "ciudadano",
-    "soberano",
-    "pueblo",
-    "plebe",
-    "aristocracia",
-    "oligarquía",
-    "tiranía",
-    "dictadura",
-    "cacicazgo",
-    "encomienda",
-    "mita",
-    "resguardo",
-    "tributo",
-    "alcabala",
-    "diezmo",
-    "quinto real",
-    "estanco"
+    "virreinato",
+    "colonia"
   ],
-  "abreviaturas": {
-    "D.": "Don",
-    "Dª": "Doña",
-    "Da": "Doña",
-    "Dña": "Doña",
-    "Dn": "Don",
-    "Dr.": "Doctor",
-    "Dra.": "Doctora",
-    "Lic.": "Licenciado",
-    "Lcdo.": "Licenciado",
-    "Cap.": "Capitán",
-    "Cptn": "Capitán",
-    "Corl.": "Coronel",
-    "Cor.": "Coronel",
-    "Gral.": "General",
-    "Tte": "Teniente",
-    "Tnte": "Teniente",
-    "Sgto": "Sargento",
-    "Sargto": "Sargento",
-    "Excmo": "Excelentísimo",
-    "Ilmo": "Ilustrísimo",
-    "Rvd": "Reverendo",
-    "M. I.": "Muy Ilustre",
-    "Frai": "Fray",
-    "V. M.": "Vuestra Merced",
-    "Vra.": "Vuestra",
-    "S. M.": "Su Majestad",
-    "S. A.": "Su Alteza",
-    "S. E.": "Su Excelencia",
-    "V. S.": "Vuestra Señoría",
-    "V. E.": "Vuestra Excelencia",
-    "cap.": "capítulo",
-    "t.": "tomo",
-    "p.": "página",
-    "pp.": "páginas",
-    "fol.": "folio",
-    "v.": "véase",
-    "op. cit.": "obra citada",
-    "ibíd.": "ibídem",
-    "íd.": "ídem",
-    "et al.": "y otros",
-    "vs.": "versus",
-    "c.": "circa",
-    "ca.": "circa",
-    "s. f.": "sin fecha",
-    "s. l.": "sin lugar"
-  },
   "verbos_historicos": {
-    "decretó": {
-      "sujeto": "persona",
-      "objeto": "evento"
-    },
-    "proclamó": {
-      "sujeto": "persona",
-      "objeto": "evento"
-    },
-    "expidió": {
-      "sujeto": "persona",
-      "objeto": "documento"
-    },
-    "sancionó": {
-      "sujeto": "persona",
-      "objeto": "documento"
-    },
-    "declaró": {
-      "sujeto": "persona",
-      "objeto": "evento"
-    },
-    "independizó": {
-      "sujeto": "persona",
-      "objeto": "lugar"
-    },
-    "conquistó": {
-      "sujeto": "persona",
-      "objeto": "lugar"
-    },
-    "fundó": {
-      "sujeto": "persona",
-      "objeto": "institucion"
-    },
-    "estableció": {
-      "sujeto": "persona",
-      "objeto": "institucion"
-    },
-    "nombró": {
-      "sujeto": "persona",
-      "objeto": "persona"
-    },
-    "designó": {
-      "sujeto": "persona",
-      "objeto": "persona"
-    },
-    "presidió": {
-      "sujeto": "persona",
-      "objeto": "evento"
-    },
-    "capituló": {
-      "sujeto": "persona",
-      "objeto": "evento"
-    },
-    "triunfó": {
-      "sujeto": "persona",
-      "objeto": "evento"
-    },
-    "venció": {
-      "sujeto": "persona",
-      "objeto": "evento"
-    },
-    "derrotó": {
-      "sujeto": "persona",
-      "objeto": "persona"
-    },
-    "falleció": {
-      "sujeto": "persona"
-    },
-    "nació": {
-      "sujeto": "persona",
-      "objeto": "lugar"
-    },
-    "gobernó": {
-      "sujeto": "persona",
-      "objeto": "lugar"
-    },
-    "administró": {
-      "sujeto": "persona",
-      "objeto": "institucion"
-    }
+    "gobierno": [
+      "gobernó",
+      "administró",
+      "presidió",
+      "lideró",
+      "dirigió"
+    ],
+    "militar": [
+      "luchó",
+      "combatió",
+      "defendió",
+      "atacó",
+      "resistió",
+      "rendición"
+    ],
+    "diplomacia": [
+      "negoció",
+      "trató",
+      "acordó",
+      "firmó",
+      "ratificó"
+    ],
+    "jurídico": [
+      "dictó",
+      "sancionó",
+      "promulgó",
+      "decretó",
+      "legisló"
+    ],
+    "intelectual": [
+      "escribió",
+      "publicó",
+      "argumentó",
+      "propuso",
+      "criticó"
+    ],
+    "económico": [
+      "comerció",
+      "exportó",
+      "importó",
+      "produjo",
+      "extrajo"
+    ],
+    "social": [
+      "organizó",
+      "movilizó",
+      "protestó",
+      "rebeló",
+      "insurgió"
+    ]
   },
   "formas_coloniales": {
     "Yndias": "Indias",
-    "España": "España",
-    "españoles": "españoles",
-    "Méjico": "México",
-    "Gobierno": "Gobierno",
-    "fha": "fecha",
     "Yglesia": "Iglesia",
-    "Christo": "Cristo",
-    "Christianos": "Cristianos",
-    "Philipe": "Felipe",
+    "Xpoval": "Cristóbal",
     "Phelipe": "Felipe",
     "Joan": "Juan",
     "Joseph": "José",
     "Xptobal": "Cristóbal",
-    "Hernando": "Fernando",
-    "Francisco": "Francisco",
     "Thesoro": "Tesoro",
-    "Thesorero": "Tesorero",
-    "escriuano": "escribano",
-    "escrivanos": "escribanos",
     "Cappitan": "Capitán",
     "Gouernador": "Gobernador",
-    "auer": "haber",
+    "auer": "ahora",
     "aora": "ahora",
-    "digo": "digo",
-    "dixo": "dijo"
+    "dixo": "dijo",
+    "escriuano": "escribano"
   },
   "sinonimos": {
-    "patriotas": [
-      "independentistas",
-      "rebeldes",
-      "insurgentes",
-      "sublevados"
+    "patriota": [
+      "independentista",
+      "rebelde",
+      "insurgente"
     ],
-    "realistas": [
-      "españoles",
-      "monárquicos",
-      "godos"
+    "realista": [
+      "español",
+      "monárquico",
+      "godo"
     ],
     "independencia": [
       "emancipación",
       "liberación",
       "separación"
     ],
-    "colonia": [
-      "virreinato",
-      "posesión",
-      "dominio"
+    "batalla": [
+      "combate",
+      "acción",
+      "encuentro"
+    ],
+    "guerra": [
+      "conflicto",
+      "enfrentamiento",
+      "lucha"
     ],
     "revolución": [
       "insurrección",
       "levantamiento",
-      "alzamiento",
       "sublevación"
-    ],
-    "ejército": [
-      "tropas",
-      "fuerzas",
-      "huestes",
-      "milicias"
-    ],
-    "batalla": [
-      "combate",
-      "acción",
-      "encuentro",
-      "refriega"
-    ],
-    "presidente": [
-      "gobernante",
-      "mandatario",
-      "jefe de estado"
-    ],
-    "congreso": [
-      "asamblea",
-      "cámara",
-      "diputación",
-      "junta"
-    ],
-    "virrey": [
-      "gobernador",
-      "representante real",
-      "lugarteniente"
-    ],
-    "indio": [
-      "indígena",
-      "natural",
-      "aborigen"
-    ],
-    "esclavo": [
-      "siervo",
-      "cautivo"
-    ],
-    "libertad": [
-      "independencia",
-      "autonomía",
-      "soberanía",
-      "emancipación"
     ]
   },
-  "aprendido": {
-    "personas": {},
-    "lugares": {},
-    "instituciones": {}
+  "abreviaturas": {
+    "D.": "Don",
+    "Dª": "Doña",
+    "Dr.": "Doctor",
+    "Dra.": "Doctora",
+    "Prof.": "Profesor",
+    "Profª": "Profesora",
+    "Ing.": "Ingeniero",
+    "Lic.": "Licenciado",
+    "Arq.": "Arquitecto",
+    "t.": "tom",
+    "p.": "página",
+    "pp.": "páginas",
+    "vol.": "volumen",
+    "núm.": "número",
+    "n.": "nacimiento",
+    "m.": "muerte",
+    "s.": "siglo",
+    "ss.": "siglos",
+    "ibid.": "ibidem",
+    "op. cit.": "opere citato",
+    "et al.": "et alii",
+    "etc.": "et cetera",
+    "cf.": "confer",
+    "vid.": "vide",
+    "fl.": "floruit"
   },
+  "palabras_clave_contexto": {
+    "persona": [
+      "don",
+      "señor",
+      "señora",
+      "doctor",
+      "doctora",
+      "profesor",
+      "ingenieur",
+      "padre",
+      "madre"
+    ],
+    "lugar": [
+      "ciudad",
+      "villa",
+      "pueblo",
+      "provincia",
+      "región",
+      "país",
+      "nación",
+      "territorio",
+      "isla",
+      "montaña",
+      "río",
+      "valle"
+    ],
+    "institucion": [
+      "universidad",
+      "colegio",
+      "instituto",
+      "ministerio",
+      "consejo",
+      "tribunal",
+      "banco",
+      "compañía"
+    ],
+    "evento": [
+      "batalla",
+      "guerra",
+      "revolución",
+      "tratado",
+      "congreso",
+      "decreto",
+      "reforma",
+      "levantaiento"
+    ],
+    "cargo": [
+      "nombrado",
+      "ejerció",
+      "cargo",
+      "nombramiento",
+      "designado",
+      "electo",
+      "ascendido"
+    ],
+    "concepto": [
+      "derecho",
+      "ley",
+      "principio",
+      "idea",
+      "doctrina",
+      "teoría",
+      "sistema",
+      "régimen"
+    ],
+    "fecha": [
+      "año",
+      "fecha",
+      "período",
+      "época",
+      "siglo",
+      "década",
+      "mes",
+      "día"
+    ]
+  },
+  "aprendido": {},
   "descartados": {
     "tacón": {
       "tipos": [
@@ -1430,17 +799,36 @@
       ],
       "frecuencia": 1
     },
-    "virrey amar": {
+    "don miguel tacón capitán": {
       "tipos": [
         "persona"
       ],
       "frecuencia": 1
     },
-    "comandante general de la provincia": {
+    "general de popayán": {
+      "tipos": [
+        "persona"
+      ],
+      "frecuencia": 1
+    },
+    "montufar": {
+      "tipos": [
+        "lugar"
+      ],
+      "frecuencia": 2
+    },
+    "teniente coronel don carlos montufar": {
+      "tipos": [
+        "lugar"
+      ],
+      "frecuencia": 1
+    },
+    "39r][26 de septiembre": {
       "tipos": [
         "lugar"
       ],
       "frecuencia": 1
     }
-  }
+  },
+  "descripcion": "Módulo de apoyo para el estudio de la era independentista latinoamericana (1810-1830)"
 }

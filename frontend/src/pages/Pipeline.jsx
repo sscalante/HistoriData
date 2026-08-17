@@ -11,15 +11,18 @@ export default function PipelinePage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [selectedEntity, setSelectedEntity] = useState(null);
+  const [documentoId, setDocumentoId] = useState(null);
 
   const handleProcess = async () => {
     if (!texto.trim()) return;
     setLoading(true);
     setError(null);
     setEntities([]);
+    setDocumentoId(null);
     try {
       const res = await processText(texto);
       setEntities(res.entidades || []);
+      setDocumentoId(res.documento_id || null);
     } catch (err) {
       setError(err.response?.data?.detail || err.message);
     } finally {
@@ -29,7 +32,7 @@ export default function PipelinePage() {
 
   const handleFeedback = async (docId, accion, entity) => {
     try {
-      await submitFeedback(1, { texto: entity.texto, accion, entity });
+      await submitFeedback(documentoId, { texto: entity.texto, accion, entity });
     } catch (err) {
       console.error(err);
     }
@@ -41,11 +44,11 @@ export default function PipelinePage() {
   return (
     <div className="space-y-6">
       <div className="bg-white rounded-xl border border-slate-200 p-6">
-        <h3 className="font-semibold text-slate-800 mb-3">Procesar texto</h3>
+        <h3 className="font-semibold text-slate-800 mb-3">Análisis directo de texto</h3>
         <textarea
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
-          placeholder="Pega aquí el texto histórico (1810-1830)..."
+          placeholder="Pega aquí el texto de tu fuente primaria..."
           rows={8}
           className="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 resize-y font-mono"
         />
@@ -65,7 +68,7 @@ export default function PipelinePage() {
             <EntityTable entities={entities} onDelete={handleDelete} onSelect={handleSelect} />
           </div>
           <div className="space-y-4">
-            <FeedbackPanel entity={selectedEntity} documentoId={1} onSubmit={handleFeedback} />
+            <FeedbackPanel entity={selectedEntity} documentoId={documentoId} onSubmit={handleFeedback} />
             {selectedEntity && (
               <div className="bg-white rounded-xl border border-slate-200 p-4">
                 <h4 className="font-medium text-sm text-slate-800 mb-2">Detalle</h4>

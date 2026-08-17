@@ -1,8 +1,11 @@
 from fastapi import APIRouter, Depends, Query, HTTPException
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 from sqlalchemy import func, text, and_, desc
 from typing import Optional
+import csv
+import io
 
 from app.db.session import get_session
 import app.models as models
@@ -49,7 +52,9 @@ def cooccurrence(tipo: str = Query("personas"), limit: int = Query(30, ge=1, le=
         ids.add(r.id_a)
         ids.add(r.id_b)
     entities = {e.id: str(getattr(e, name_col, e.id)) for e in session.query(modelo).filter(modelo.id.in_(ids)).all()}
-    return [{"source": r.id_a, "target": r.id_b, "weight": r.peso, "source_name": entities.get(r.id_a, f"#{r.id_a}"), "target_name": entities.get(r.id_b, f"#{r.id_b}")} for r in rows]
+    nodos = [{"id": eid, "name": entities.get(eid, f"#{eid}"), "group": 1} for eid in ids]
+    enlaces = [{"source": r.id_a, "target": r.id_b, "weight": r.peso} for r in rows]
+    return {"nodos": nodos, "enlaces": enlaces}
 
 
 @router.get("/top-entities")
@@ -113,3 +118,72 @@ def entities_table(tipo: Optional[str] = Query(None), search: str = Query(""), l
                     lugar = str(val)
             resultados.append({"id": ent.id, "nombre": nombre_completo, "tipo": tipo_key, "anios": anios, "lugar": lugar, "menciones": total})
     return resultados
+
+
+@router.get("/timeline")
+def timeline(session: Session = Depends(get_session)):
+    from app.models.entidad_extraida import EntidadExtraida
+    import re
+    import json
+
+    fechas_extraidas = session.query(EntidadExtraida.texto, EntidadExtraida.metadata_json) \
+        .filter(EntidadExtraida.tipo == "fecha").all()
+
+    timeline_data = []
+    for texto, meta in fechas_extraidas:
+        anio_match = re.search(r"\b(\d{4})\b", texto)
+        if anio_match:
+            anio = int(anio_match.group(1))
+            if 1000 <= anio <= 2100:
+                timeline_data.append({"texto": texto, "anio": anio})
+
+    timeline_data.sort(key=lambda x: x["anio"])
+
+    anios_conteo = {}
+    for item in timeline_data:
+        anio = item["anio"]
+        if anio not in anios_conteo:
+            anios_conteo[anio] = 0
+        anios_conteo[anio] += 1
+
+    return {
+        "fechas": timeline_data,
+        "por_anio": [{"anio": a, "cantidad": c} for a, c in sorted(anios_conteo.items())],
+        "total_fechas": len(timeline_data),
+    }
+
+
+@router.get("/export-entities")
+def export_entities_csv(
+    tipo: Optional[str] = Query(None),
+    session: Session = Depends(get_session)
+):
+    from app.models.entidad_extraida import EntidadExtraida
+
+    query = session.query(EntidadExtraida)
+    if tipo:
+        query = query.filter(EntidadExtraida.tipo == tipo)
+    entidades = query.order_by(EntidadExtraida.tipo, EntidadExtraida.texto).all()
+
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow(["ID", "Tipo", "Texto", "Confianza", "Frecuencia", "Contexto", "Estrategias", "Documento"])
+
+    for e in entidades:
+        writer.writerow([
+            e.id,
+            e.tipo,
+            e.texto,
+            round(e.confianza, 4) if e.confianza else "",
+            e.frecuencia or "",
+            (e.contexto or "")[:200],
+            e.estrategias or "",
+            e.documento_nombre if hasattr(e, 'documento_nombre') else "",
+        ])
+
+    output.seek(0)
+    return StreamingResponse(
+        iter([output.getvalue()]),
+        media_type="text/csv",
+        headers={"Content-Disposition": f"attachment; filename=entidades_{tipo or 'todas'}.csv"}
+    )

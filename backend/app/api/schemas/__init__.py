@@ -7,6 +7,9 @@ from app.api.schemas.autor import AutorCreate, AutorResponse
 from app.api.schemas.cita import CitaCreate, CitaResponse
 from app.api.schemas.concepto import ConceptoCreate, ConceptoResponse
 from app.api.schemas.etiqueta import EtiquetaCreate, EtiquetaResponse
+from app.api.schemas.relacion import RelacionCreate, RelacionResponse
+from app.api.schemas.nota import NotaCreate, NotaResponse
+from app.api.schemas.documento import DocumentoCreate, DocumentoResponse
 
 __all__ = [
     "PersonaCreate", "PersonaResponse",
@@ -18,4 +21,7 @@ __all__ = [
     "CitaCreate", "CitaResponse",
     "ConceptoCreate", "ConceptoResponse",
     "EtiquetaCreate", "EtiquetaResponse",
+    "RelacionCreate", "RelacionResponse",
+    "NotaCreate", "NotaResponse",
+    "DocumentoCreate", "DocumentoResponse",
 ]

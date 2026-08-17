@@ -1,0 +1,84 @@
+{
+  "descripcion": "Módulo de apoyo para el estudio de la era independentista latinoamericana (1810-1830)",
+  "personas_conocidas": {
+    "Simón Bolívar": { "variantes": ["Bolivar", "El Libertador"], "cargos": ["Presidente"], "eventos": ["Independencia"] },
+    "José de San Martín": { "variantes": ["San Martin"], "cargos": ["General"], "eventos": ["Independencia del Perú"] },
+    "Antonio José de Sucre": { "variantes": ["Sucre"], "cargos": ["General", "Presidente"], "eventos": ["Batalla de Ayacucho"] },
+    "Francisco de Paula Santander": { "variantes": ["Santander"], "cargos": ["Vicepresidente", "Presidente"], "eventos": ["Independencia de la Gran Colombia"] },
+    "Bernardo O'Higgins": { "variantes": ["O'Higgins"], "cargos": ["Director Supremo"], "eventos": ["Independencia de Chile"] },
+    "José Gervasio Artigas": { "variantes": ["Artigas"], "cargos": ["Protector"], "eventos": ["Revolución de Mayo"] },
+    "Miguel Hidalgo": { "variantes": ["Hidalgo"], "cargos": ["Cura"], "eventos": ["Independencia de México"] },
+    "Agustín de Iturbide": { "variantes": ["Iturbide"], "cargos": ["Emperador"], "eventos": ["Independencia de México"] },
+    "Manuela Sáenz": { "variantes": ["Sáenz", "Manuelita"], "cargos": [], "eventos": ["Independencia"] },
+    "Francisco de Miranda": { "variantes": ["Miranda"], "cargos": ["General"], "eventos": ["Independencia de Venezuela"] }
+  },
+  "lugares": {
+    "Bogotá": { "tipo": "ciudad", "region": "Colombia" },
+    "Quito": { "tipo": "ciudad", "region": "Ecuador" },
+    "Lima": { "tipo": "ciudad", "region": "Perú" },
+    "Caracas": { "tipo": "ciudad", "region": "Venezuela" },
+    "Buenos Aires": { "tipo": "ciudad", "region": "Argentina" },
+    "Santiago": { "tipo": "ciudad", "region": "Chile" },
+    "México": { "tipo": "ciudad", "region": "México" },
+    "Popayán": { "tipo": "ciudad", "region": "Colombia" },
+    "Cartagena": { "tipo": "ciudad", "region": "Colombia" },
+    "Cúcuta": { "tipo": "ciudad", "region": "Colombia" },
+    "Angostura": { "tipo": "ciudad", "region": "Venezuela" },
+    "Boyacá": { "tipo": "región", "region": "Colombia" },
+    "Pichincha": { "tipo": "montaña", "region": "Ecuador" },
+    "Junín": { "tipo": "región", "region": "Perú" },
+    "Ayacucho": { "tipo": "región", "region": "Perú" },
+    "Carabobo": { "tipo": "región", "region": "Venezuela" }
+  },
+  "instituciones": {
+    "Congreso de Angostura": { "tipo": "legislativo" },
+    "Congreso de Cúcuta": { "tipo": "legislativo" },
+    "Cortes de Cádiz": { "tipo": "legislativo" },
+    "Real Audiencia": { "tipo": "judicial" },
+    "Consejo de Indias": { "tipo": "administrativo" },
+    "Casa de Contratación": { "tipo": "comercial" },
+    "Virreinato de Nueva Granada": { "tipo": "territorial" },
+    "Virreinato del Perú": { "tipo": "territorial" },
+    "Capitanía General de Venezuela": { "tipo": "militar" }
+  },
+  "eventos_historicos": [
+    "Independencia",
+    "Batalla de Boyacá",
+    "Batalla de Carabobo",
+    "Batalla de Pichincha",
+    "Batalla de Junín",
+    "Batalla de Ayacucho",
+    "Grito de Independencia",
+    "Revolución de Mayo",
+    "Tratado de Córdoba",
+    "Constitución de Cádiz",
+    "Congreso de Angostura",
+    "Congreso de Cúcuta",
+    "Guerra a Muerte",
+    "Reconquista",
+    "Patria Boba",
+    "Emancipación"
+  ],
+  "conceptos_historicos": [
+    "soberanía", "independencia", "libertad", "república",
+    "federalismo", "centralismo", "unitarismo",
+    "caudillismo", "patriota", "realista", "independentista",
+    "emancipación", "virreinato", "colonia",
+    "esclavitud", "abolición"
+  ],
+  "formas_coloniales": {
+    "Yndias": "Indias", "Yglesia": "Iglesia", "Xpoval": "Cristóbal",
+    "Phelipe": "Felipe", "Joan": "Juan", "Joseph": "José",
+    "Xptobal": "Cristóbal", "Thesoro": "Tesoro", "Cappitan": "Capitán",
+    "Gouernador": "Gobernador", "auer": "ahora", "aora": "ahora",
+    "dixo": "dijo", "escriuano": "escribano"
+  },
+  "sinonimos": {
+    "patriota": ["independentista", "rebelde", "insurgente"],
+    "realista": ["español", "monárquico", "godo"],
+    "independencia": ["emancipación", "liberación", "separación"],
+    "batalla": ["combate", "acción", "encuentro"],
+    "guerra": ["conflicto", "enfrentamiento", "lucha"],
+    "revolución": ["insurrección", "levantamiento", "sublevación"]
+  }
+}

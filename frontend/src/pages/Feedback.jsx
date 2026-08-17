@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getFeedbackStats, getEntities } from '../api/client';
+import { getFeedbackStats, getExtractedEntities } from '../api/client';
 import FeedbackPanel from '../components/FeedbackPanel';
 import { submitFeedback } from '../api/client';
 import { MessageSquare, RefreshCw } from 'lucide-react';
@@ -17,9 +17,9 @@ export default function FeedbackPage() {
   const loadEntities = async () => {
     setLoading(true);
     try {
-      const data = await getEntities('persona', { limit: 100 });
+      const data = await getExtractedEntities({ per_page: 100 });
       const items = Array.isArray(data) ? data : data?.items || [];
-      const filtered = items.filter((e) => e.confianza < 0.9 && e.confianza > 0.2).slice(0, 20);
+      const filtered = items.filter((e) => e.confianza < 0.9 && e.confianza > 0.2);
       setEntities(filtered.length ? filtered : items.slice(0, 20));
       setCurrentIdx(0);
     } catch { }
@@ -42,7 +42,7 @@ export default function FeedbackPage() {
       <div className="flex items-center justify-between">
         <div>
           <h3 className="font-semibold text-slate-800">Corrección de entidades</h3>
-          <p className="text-sm text-slate-500">Ayuda a mejorar el modelo confirmando o corrigiendo entidades</p>
+          <p className="text-sm text-slate-500">Mejora la extracción confirmando o corrigiendo entidades detectadas</p>
         </div>
         <button onClick={loadEntities} disabled={loading} className="flex items-center gap-2 px-4 py-2 bg-amber-500 hover:bg-amber-600 disabled:bg-amber-300 text-white rounded-xl text-sm font-medium transition-colors">
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -70,7 +70,7 @@ export default function FeedbackPage() {
           <div className="text-xs text-slate-400 mb-3">
             Entidad {currentIdx + 1} de {entities.length}
           </div>
-          <FeedbackPanel entity={current} documentoId={current.documento_id || 1} onSubmit={handleFeedback} />
+          <FeedbackPanel entity={current} documentoId={current.documento_id} onSubmit={handleFeedback} />
         </div>
       ) : (
         <div className="text-center py-12 bg-white rounded-xl border border-slate-200">

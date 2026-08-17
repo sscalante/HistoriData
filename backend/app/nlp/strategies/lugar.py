@@ -8,7 +8,7 @@ class EstrategiaLugar(Estrategia):
         r"(?:en\s+)?(?:la\s+)?(?:ciudad\s+de\s+)?([A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]{3,})",
         r"(?:de\s+)?(?:los\s+)?(?:llanos\s+de\s+)?([A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+\s+(?:del|de\s+la|de\s+los)\s+[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+)",
     ]
-    NO_LUGARES = {"General", "Señor", "Don", "Doña", "Doctor", "Coronel", "Capitán", "Virrey", "Rey", "Reina", "Presidente"}
+    NO_LUGARES = {"General", "Señor", "Don", "Doña", "Doctor", "Presidente", "Ministro", "Secretario", "Director"}
 
     def extraer(self, texto: str, contexto: dict = None) -> list[EntityCandidate]:
         candidatos = []

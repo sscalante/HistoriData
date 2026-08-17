@@ -4,21 +4,21 @@ from app.nlp.knowledge import kb
 def generar_variantes(texto: str) -> list[dict]:
     variantes = [{"texto": texto, "tipo": "original"}]
 
-    sinonimos = kb.obtener_sinonimos()
     coloniales = kb.obtener_formas_coloniales()
-
     for original, sustituto in coloniales.items():
         if original.lower() in texto.lower():
             nuevo = texto.replace(original, sustituto)
             if nuevo != texto:
                 variantes.append({"texto": nuevo, "tipo": "colonial"})
 
+    sinonimos = kb.obtener_sinonimos()
     for original, sustitutos in sinonimos.items():
-        for s in sustitutos:
-            if original.lower() in texto.lower():
-                nuevo = texto.replace(original, s)
-                if nuevo != texto:
-                    variantes.append({"texto": nuevo, "tipo": "sinonimo"})
+        if isinstance(sustitutos, list):
+            for s in sustitutos:
+                if original.lower() in texto.lower():
+                    nuevo = texto.replace(original, s)
+                    if nuevo != texto:
+                        variantes.append({"texto": nuevo, "tipo": "sinonimo"})
 
     variantes_ortograficas = _generar_ortograficas(texto)
     variantes.extend(variantes_ortograficas)
@@ -42,6 +42,12 @@ def _generar_ortograficas(texto: str) -> list[dict]:
         "th": ["t"],
         "ch": ["c"],
         "qu": ["c"],
+        "gue": ["ge"],
+        "ge": ["gue"],
+        "gui": ["gi"],
+        "gi": ["gui"],
+        "ll": ["y"],
+        "ñ": ["ni"],
     }
     for letra, reemplazos in sustituciones.items():
         for r in reemplazos:

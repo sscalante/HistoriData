@@ -16,7 +16,7 @@ router = APIRouter(prefix="/api")
 
 @router.get("/health")
 def health():
-    return {"status": "ok", "project": "HistoriData", "version": "0.2"}
+    return {"status": "ok", "project": "HistoriData", "version": "0.3"}
 
 
 @router.post("/upload")
@@ -135,3 +135,41 @@ def listar_lotes(db: Session = Depends(get_session)):
     from app.models import Documento
     docs = db.query(Documento).order_by(Documento.creado.desc()).limit(20).all()
     return [{"id": d.id, "nombre": d.nombre, "procesado": d.procesado, "creado": str(d.creado)} for d in docs]
+
+
+@router.get("/kb/modulos")
+def listar_modulos_kb():
+    from app.nlp.knowledge import kb as kb_instance
+    return kb_instance.listar_modulos_disponibles()
+
+
+@router.post("/kb/modulos/{nombre}")
+def activar_modulo_kb(nombre: str):
+    from app.nlp.knowledge import kb as kb_instance
+    exito = kb_instance.cargar_modulo(nombre)
+    if not exito:
+        raise HTTPException(404, f"Módulo '{nombre}' no encontrado")
+    return {"exito": True, "mensaje": f"Módulo '{nombre}' activado"}
+
+
+@router.post("/kb/recargar")
+def recargar_kb():
+    from app.nlp.knowledge import kb as kb_instance
+    kb_instance.recargar()
+    return {"exito": True, "mensaje": "Base de conocimiento recargada"}
+
+
+@router.get("/kb/info")
+def info_kb():
+    from app.nlp.knowledge import kb as kb_instance
+    data = kb_instance._cargar()
+    return {
+        "tratamientos": len(data.get("tratamientos", [])),
+        "cargos": len(data.get("cargos", {})),
+        "personas_conocidas": len(data.get("personas_conocidas", {})),
+        "lugares": len(data.get("lugares", {})),
+        "instituciones": len(data.get("instituciones", {})),
+        "eventos_historicos": len(data.get("eventos_historicos", [])),
+        "conceptos_historicos": len(data.get("conceptos_historicos", [])),
+        "modulos_activos": kb_instance._modulos_activos,
+    }

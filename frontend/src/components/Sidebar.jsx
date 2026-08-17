@@ -1,13 +1,14 @@
 import { NavLink } from 'react-router-dom';
-import { ScrollText, LayoutDashboard, Upload, Cpu, Database, MessageSquare } from 'lucide-react';
+import { ScrollText, LayoutDashboard, Upload, Cpu, Database, MessageSquare, Layers } from 'lucide-react';
 
 const links = [
   { to: '/', label: 'Inicio', icon: LayoutDashboard },
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/upload', label: 'Importar', icon: Upload },
-  { to: '/pipeline', label: 'Pipeline', icon: Cpu },
+  { to: '/pipeline', label: 'Análisis', icon: Cpu },
   { to: '/entidades', label: 'Entidades', icon: Database },
   { to: '/feedback', label: 'Feedback', icon: MessageSquare },
+  { to: '/kb', label: 'Base Conocimiento', icon: Layers },
 ];
 
 export default function Sidebar() {
@@ -18,7 +19,7 @@ export default function Sidebar() {
           <ScrollText className="w-6 h-6 text-amber-400" />
           <span className="font-bold text-lg">HistoriData</span>
         </div>
-        <p className="text-xs text-slate-400 mt-1">Extracción de entidades</p>
+        <p className="text-xs text-slate-400 mt-1">Análisis de fuentes históricas</p>
       </div>
       <nav className="flex-1 p-2 space-y-1">
         {links.map((l) => (
@@ -38,7 +39,7 @@ export default function Sidebar() {
         ))}
       </nav>
       <div className="p-4 border-t border-slate-700 text-xs text-slate-500">
-        v0.2 &middot; NLP Histórico
+        v0.3 &middot; Análisis de Fuentes
       </div>
     </aside>
   );

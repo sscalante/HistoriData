@@ -1,17 +1,24 @@
 import re
 from app.nlp.strategies.base import Estrategia
 from app.nlp.entidad_candidato import EntityCandidate
+from app.nlp.knowledge import kb
 
 
 class EstrategiaInstitucion(Estrategia):
-    PATRONES = [
-        r"(?:Real\s+)?(?:Audiencia|Cancillería|Contaduría|Casa|Junta|Tribunal|Consejo|Secretaría|Cámara|Comisión|Academia|Universidad|Colegio|Convento|Monasterio|Iglesia|Catedral|Parroquia|Cabildo|Ayuntamiento|Gobernación|Capitanía|Virreinato|Provincia|Intendencia)\s+(?:de\s+)?(?:la\s+)?(?:Nueva\s+)?(?:Granada|España|Indias|Santafé|Quito|Lima|México|Bogotá|Popayán|Cartagena|Panamá|Caracas|Buenos\s+Aires|Santiago|La\s+Habana|Santo\s+Domingo)?",
-        r"(?:Ministerio|Dirección|Instituto|Centro|Fundación)\s+(?:de\s+)?(?:la\s+)?(?:Nacional|General|Real|Superior|Técnica|Cultural|Histórica)\s+(?:de\s+)?(?:Colombia|España|Indias|América)?",
-    ]
+    def _obtener_patrones(self) -> list[str]:
+        return kb.obtener("patrones_instituciones", [
+            r"(?:Universidad|Colegio|Instituto|Academia|Escuela)\s+(?:de\s+)?(?:la\s+)?[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+(?:\s+(?:de\s+)?[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+)*",
+            r"(?:Ministerio|Dirección|Secretaría|Consejo|Comisión|Tribunal|Junta|Cámara|Centro|Fundación)\s+(?:de\s+)?(?:la\s+)?(?:[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+\s*){0,3}",
+            r"(?:Iglesia|Catedral|Parroquia|Convento|Monasterio|Templo|Santuario)\s+(?:de\s+)?(?:la\s+)?(?:[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+\s*){0,2}",
+            r"(?:Real\s+)?(?:Audiencia|Cancillería|Tribunal|Consejo)\s+(?:de\s+)?(?:la\s+)?(?:[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+\s*){0,3}",
+            r"(?:Gobierno|Gobernación|Presidencia|Municipalidad|Ayuntamiento|Cabildo)\s+(?:de\s+)?(?:la\s+)?(?:[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+\s*){0,2}",
+            r"(?:Banco|Compañía|Empresa|Corporación|Sociedad)\s+(?:de\s+)?(?:la\s+)?(?:[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+\s*){0,3}",
+        ])
 
     def extraer(self, texto: str, contexto: dict = None) -> list[EntityCandidate]:
         candidatos = []
-        for patron in self.PATRONES:
+        patrones = self._obtener_patrones()
+        for patron in patrones:
             for match in re.finditer(patron, texto, re.IGNORECASE):
                 nombre = match.group().strip()
                 if len(nombre) > 5:

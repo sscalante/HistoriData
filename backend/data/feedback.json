@@ -238,5 +238,857 @@
       "contexto": null
     },
     "timestamp": "2026-08-12 15:19:38.466548"
+  },
+  {
+    "documento_id": 22,
+    "texto": "Simon Bolivar",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Simon Bolivar",
+      "tipo": "persona",
+      "confianza": 0.9,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:13:52.388736"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Popayán",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Popayán",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:15:53.680654"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Quito",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Quito",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:15:54.991341"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Pasto",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Pasto",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:15:55.822674"
+  },
+  {
+    "documento_id": 23,
+    "texto": "teniente coronel",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "teniente coronel",
+      "tipo": "cargo",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:15:57.791762"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Valle de Cauca",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Valle de Cauca",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:15:59.047522"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Don Miguel Tacón",
+    "accion": "corregir",
+    "entity": {
+      "texto": "Don Miguel Tacón",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:16:07.719841"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Don Gregorio Angulo",
+    "accion": "corregir",
+    "entity": {
+      "texto": "Don Gregorio Angulo",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:16:25.415820"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Don Juan Pio Montufar",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Don Juan Pio Montufar",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:16:29.264061"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Don Tomas Santacruz",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Don Tomas Santacruz",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:16:33.960582"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Teniente Coronel Don Carlos Montufar",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Teniente Coronel Don Carlos Montufar",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:16:41.399637"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Doctor Don Joaquín Caicedo",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Doctor Don Joaquín Caicedo",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:16:44.231824"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Don Manuel Zambrano",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Don Manuel Zambrano",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:16:45.647570"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Don Francisco Javier Ascásubi",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Don Francisco Javier Ascásubi",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:16:46.919609"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Don Miguel Nieto Polo",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Don Miguel Nieto Polo",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:16:49.512529"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Doctor Don Andrés Marcelino Pérez",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Doctor Don Andrés Marcelino Pérez",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:16:50.768113"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Doctor Don Antonio Arboleda",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Doctor Don Antonio Arboleda",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:16:52.535199"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Don Mariano Lemos",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Don Mariano Lemos",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:16:53.576704"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Don Manuel Dueñas",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Don Manuel Dueñas",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:16:54.576774"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Don Ignacio Torres",
+    "accion": "corregir",
+    "entity": {
+      "texto": "Don Ignacio Torres",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:02.832904"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Doctor Castro",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Doctor Castro",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:05.561031"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Gobernador Comandante General",
+    "accion": "eliminar",
+    "entity": {
+      "texto": "Gobernador Comandante General",
+      "tipo": "persona",
+      "confianza": null,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:09.031892"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Fray Juan de Dolores",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Fray Juan de Dolores",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:12.144111"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Doctor Don José María Mosquera",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Doctor Don José María Mosquera",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:14.640720"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Doctor Grueso",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Doctor Grueso",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:17.473119"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Cabildos",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Cabildos",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:19.440663"
+  },
+  {
+    "documento_id": 23,
+    "texto": "18 de agosto de 1809",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "18 de agosto de 1809",
+      "tipo": "fecha",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:20.920858"
+  },
+  {
+    "documento_id": 23,
+    "texto": "diputado",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "diputado",
+      "tipo": "cargo",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:22.584502"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Nuevo Reino de Granada",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Nuevo Reino de Granada",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:23.921796"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Cartago",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Cartago",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:25.449071"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Cali",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Cali",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:26.209043"
+  },
+  {
+    "documento_id": 23,
+    "texto": "provincia de",
+    "accion": "eliminar",
+    "entity": {
+      "texto": "provincia de",
+      "tipo": "lugar",
+      "confianza": null,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:27.776602"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Marqués de Selva Alegre",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Marqués de Selva Alegre",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:32.393691"
+  },
+  {
+    "documento_id": 23,
+    "texto": "julio de 1810",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "julio de 1810",
+      "tipo": "fecha",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:33.785046"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Gobernador",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Gobernador",
+      "tipo": "cargo",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:34.825161"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Guayaquil",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Guayaquil",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:47.705734"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Don Francisco Javier de Ascásubi",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Don Francisco Javier de Ascásubi",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:49.309283"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Cartagena",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Cartagena",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:50.089517"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Antioquia",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Antioquia",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:52.122838"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Neiva",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Neiva",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:52.994388"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Choco",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Choco",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:53.882713"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Casanare",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Casanare",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:54.561419"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Caloto",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Caloto",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:57.129615"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Jesús",
+    "accion": "eliminar",
+    "entity": {
+      "texto": "Jesús",
+      "tipo": "lugar",
+      "confianza": null,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:17:59.345712"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Doctor Caicedo",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Doctor Caicedo",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:18:02.145944"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Cabales Tuto",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Cabales Tuto",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:18:04.521824"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Capitán de fragata",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Capitán de fragata",
+      "tipo": "cargo",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:18:07.330019"
+  },
+  {
+    "documento_id": 23,
+    "texto": "comisario",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "comisario",
+      "tipo": "cargo",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:18:09.329898"
+  },
+  {
+    "documento_id": 23,
+    "texto": "San Francisco Fray Antonio Gutiérrez",
+    "accion": "eliminar",
+    "entity": {
+      "texto": "San Francisco Fray Antonio Gutiérrez",
+      "tipo": "lugar",
+      "confianza": null,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:18:13.530583"
+  },
+  {
+    "documento_id": 23,
+    "texto": "la Nueva Granada",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "la Nueva Granada",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:18:15.218229"
+  },
+  {
+    "documento_id": 23,
+    "texto": "Teniente Coronel Don Carlos Montufar",
+    "accion": "eliminar",
+    "entity": {
+      "texto": "Teniente Coronel Don Carlos Montufar",
+      "tipo": "lugar",
+      "confianza": null,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:18:20.026489"
+  },
+  {
+    "documento_id": 26,
+    "texto": "Popayán",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Popayán",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:52:42.433064"
+  },
+  {
+    "documento_id": 26,
+    "texto": "Tacón",
+    "accion": "eliminar",
+    "entity": {
+      "texto": "Tacón",
+      "tipo": "lugar",
+      "confianza": null,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:52:43.424152"
+  },
+  {
+    "documento_id": 26,
+    "texto": "Quito",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Quito",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:52:44.888882"
+  },
+  {
+    "documento_id": 26,
+    "texto": "Pasto",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Pasto",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:52:45.703916"
+  },
+  {
+    "documento_id": 26,
+    "texto": "General",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "General",
+      "tipo": "cargo",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:52:46.815844"
+  },
+  {
+    "documento_id": 26,
+    "texto": "Valle de Cauca",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Valle de Cauca",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:52:48.823736"
+  },
+  {
+    "documento_id": 26,
+    "texto": "Doctor",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Doctor",
+      "tipo": "cargo",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:52:50.751991"
+  },
+  {
+    "documento_id": 26,
+    "texto": "Don Miguel Tacón Capitán",
+    "accion": "eliminar",
+    "entity": {
+      "texto": "Don Miguel Tacón Capitán",
+      "tipo": "persona",
+      "confianza": null,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:52:54.319947"
+  },
+  {
+    "documento_id": 26,
+    "texto": "Don Gregorio Angulo",
+    "accion": "corregir",
+    "entity": {
+      "texto": "Don Gregorio Angulo",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:53:08.137170"
+  },
+  {
+    "documento_id": 26,
+    "texto": "General de Popayán",
+    "accion": "eliminar",
+    "entity": {
+      "texto": "General de Popayán",
+      "tipo": "persona",
+      "confianza": null,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:53:11.193461"
+  },
+  {
+    "documento_id": 26,
+    "texto": "Don Juan Pio Montufar",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Don Juan Pio Montufar",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:53:14.072117"
+  },
+  {
+    "documento_id": 26,
+    "texto": "Don Tomas Santacruz",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Don Tomas Santacruz",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:53:16.304355"
+  },
+  {
+    "documento_id": 27,
+    "texto": "Montufar",
+    "accion": "eliminar",
+    "entity": {
+      "texto": "Montufar",
+      "tipo": "lugar",
+      "confianza": 0.55,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:54:25.995002"
+  },
+  {
+    "documento_id": 27,
+    "texto": "Montufar",
+    "accion": "eliminar",
+    "entity": {
+      "texto": "Montufar",
+      "tipo": "lugar",
+      "confianza": 0.55,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 21:54:28.355135"
+  },
+  {
+    "documento_id": 35,
+    "texto": "Teniente Coronel Don Carlos Montufar",
+    "accion": "eliminar",
+    "entity": {
+      "texto": "Teniente Coronel Don Carlos Montufar",
+      "tipo": "lugar",
+      "confianza": null,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 22:14:04.210098"
+  },
+  {
+    "documento_id": 21,
+    "texto": "20 de Agosto de 1809",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "20 de Agosto de 1809",
+      "tipo": "fecha",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 22:14:38.850768"
+  },
+  {
+    "documento_id": 21,
+    "texto": "20 de Agosto de 1809",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "20 de Agosto de 1809",
+      "tipo": "fecha",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 22:14:48.361819"
+  },
+  {
+    "documento_id": 21,
+    "texto": "39r][26 de Septiembre",
+    "accion": "eliminar",
+    "entity": {
+      "texto": "39r][26 de Septiembre",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 22:14:52.504617"
+  },
+  {
+    "documento_id": 12,
+    "texto": "5 de mayo de 1810",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "5 de mayo de 1810",
+      "tipo": "fecha",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 22:14:57.202815"
+  },
+  {
+    "documento_id": 17,
+    "texto": "5 de mayo de 1810",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "5 de mayo de 1810",
+      "tipo": "fecha",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-16 22:15:00.130189"
   }
 ]

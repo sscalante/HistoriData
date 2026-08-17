@@ -107,4 +107,59 @@ export async function promoteEntitiesBatch(entidades) {
   return data;
 }
 
+export async function getKBInfo() {
+  const { data } = await API.get('/kb/info');
+  return data;
+}
+
+export async function getKBModules() {
+  const { data } = await API.get('/kb/modulos');
+  return data;
+}
+
+export async function activateKBModule(nombre) {
+  const { data } = await API.post(`/kb/modulos/${nombre}`);
+  return data;
+}
+
+export async function reloadKB() {
+  const { data } = await API.post('/kb/recargar');
+  return data;
+}
+
+export async function getCooccurrence(tipo = 'personas', limit = 30) {
+  const { data } = await API.get('/analytics/cooccurrence', { params: { tipo, limit } });
+  return data;
+}
+
+export async function exportEntitiesCSV(params = {}) {
+  const { data } = await API.get('/entidades-extraidas', { params: { ...params, per_page: 9999 } });
+  return data;
+}
+
+export async function getTimeline() {
+  const { data } = await API.get('/analytics/timeline');
+  return data;
+}
+
+export async function getProyectos() {
+  const { data } = await API.get('/proyectos/');
+  return data;
+}
+
+export async function createProyecto(payload) {
+  const { data } = await API.post('/proyectos/', payload);
+  return data;
+}
+
+export async function getProyecto(id) {
+  const { data } = await API.get(`/proyectos/${id}`);
+  return data;
+}
+
+export async function deleteProyecto(id) {
+  const { data } = await API.delete(`/proyectos/${id}`);
+  return data;
+}
+
 export default API;

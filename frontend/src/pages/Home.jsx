@@ -6,10 +6,10 @@ import { FileText, Database, Cpu, MessageSquare } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const cards = [
-  { to: '/upload', icon: FileText, title: 'Importar documentos', desc: 'Sube archivos .docx o .json para procesar', color: 'bg-blue-50 text-blue-600' },
-  { to: '/pipeline', icon: Cpu, title: 'Pipeline NLP', desc: 'Ejecuta el proceso de extracción', color: 'bg-amber-50 text-amber-600' },
+  { to: '/upload', icon: FileText, title: 'Importar fuentes', desc: 'Sube documentos (.docx, .pdf, .txt, .json) para procesar', color: 'bg-blue-50 text-blue-600' },
+  { to: '/pipeline', icon: Cpu, title: 'Análisis de texto', desc: 'Procesa texto directo y extrae entidades', color: 'bg-amber-50 text-amber-600' },
   { to: '/entidades', icon: Database, title: 'Explorar entidades', desc: 'Revisa y gestiona las entidades extraídas', color: 'bg-purple-50 text-purple-600' },
-  { to: '/feedback', icon: MessageSquare, title: 'Feedback', desc: 'Corrige y mejora el modelo', color: 'bg-green-50 text-green-600' },
+  { to: '/feedback', icon: MessageSquare, title: 'Retroalimentación', desc: 'Corrige y mejora la extracción del modelo', color: 'bg-green-50 text-green-600' },
 ];
 
 export default function Home() {
@@ -27,7 +27,7 @@ export default function Home() {
     <div className="space-y-6">
       <div>
         <h2 className="text-2xl font-bold text-slate-800">Bienvenido a HistoriData</h2>
-        <p className="text-slate-500 mt-1">Extracción de entidades en textos históricos (1810-1830)</p>
+        <p className="text-slate-500 mt-1">Sistematización y análisis de entidades en fuentes históricas</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">

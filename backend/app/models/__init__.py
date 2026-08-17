@@ -13,11 +13,14 @@ from app.models.relacion import Relacion
 from app.models.nota import Nota
 from app.models.documento import Documento
 from app.models.entidad_extraida import EntidadExtraida
+from app.models.proyecto import Proyecto
+from app.models.cargo import Cargo
+from app.models.fecha import Fecha
 import app.models.associations
 
 __all__ = [
     "Base",
     "Persona", "Fuente", "Evento", "Lugar", "Institucion",
     "Autor", "Cita", "Concepto", "Etiqueta", "Relacion", "Nota",
-    "Documento", "EntidadExtraida",
+    "Documento", "EntidadExtraida", "Proyecto", "Cargo", "Fecha",
 ]

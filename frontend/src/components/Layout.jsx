@@ -5,10 +5,11 @@ import Topbar from './Topbar';
 const titles = {
   '/': 'Panel Principal',
   '/dashboard': 'Dashboard Analítico',
-  '/upload': 'Importar Documentos',
-  '/pipeline': 'Pipeline de Procesamiento',
+  '/upload': 'Importar Fuentes',
+  '/pipeline': 'Análisis de Texto',
   '/entidades': 'Gestión de Entidades',
-  '/feedback': 'Feedback y Correcciones',
+  '/feedback': 'Retroalimentación',
+  '/kb': 'Base de Conocimiento',
 };
 
 export default function Layout() {

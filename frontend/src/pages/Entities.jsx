@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getExtractedEntitiesAgrupadas, getExtractedStats, promoteEntity } from '../api/client';
-import { Database, Filter, Upload, CheckCircle, XCircle, BarChart3, FileText } from 'lucide-react';
+import { Database, Filter, Upload, CheckCircle, XCircle, BarChart3, FileText, Download } from 'lucide-react';
 
 export default function EntitiesPage() {
   const [tipo, setTipo] = useState('');
@@ -128,6 +128,20 @@ export default function EntitiesPage() {
             Cargar
           </button>
         </div>
+        {entities.length > 0 && (
+          <button onClick={() => {
+            const headers = ['Entidad', 'Tipo', 'Ocurrencias', 'Documentos', 'Confianza'];
+            const rows = entities.map(e => [e.texto, e.tipo, e.total_ocurrencias, e.total_documentos, (e.confianza * 100).toFixed(1) + '%']);
+            const csv = [headers, ...rows].map(r => r.join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = `entidades_${tipo || 'todas'}.csv`; a.click();
+            URL.revokeObjectURL(url);
+          }} className="flex items-center gap-2 px-4 py-2 border border-slate-200 rounded-xl text-sm text-slate-600 hover:bg-slate-50 transition-colors">
+            <Download className="w-4 h-4" /> Exportar CSV
+          </button>
+        )}
       </div>
 
       {error && <p className="text-sm text-red-500">{error}</p>}

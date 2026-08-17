@@ -2,11 +2,21 @@ import re
 from app.nlp.strategies.base import Estrategia
 from app.nlp.entidad_candidato import EntityCandidate
 from app.nlp.knowledge import kb
+from app.nlp.historical.variant_generator import _generar_ortograficas
 
 
 class EstrategiaDiccionario(Estrategia):
     def __init__(self):
         self._patrones = None
+
+    def _variantes_palabra(self, palabra: str) -> list[str]:
+        variantes = [palabra]
+        ort = _generar_ortograficas(palabra)
+        for v in ort:
+            t = v.get("texto", "")
+            if t and t != palabra.lower():
+                variantes.append(t)
+        return variantes
 
     def _build_patterns(self):
         if self._patrones is not None:
@@ -19,19 +29,22 @@ class EstrategiaDiccionario(Estrategia):
         for nombre, datos in personas.items():
             variantes = [nombre] + datos.get("variantes", [])
             for v in variantes:
-                vn = v.lower()
-                persona_variantes.append(re.escape(v))
-                persona_meta[vn] = {"kb": True, "fuente": datos.get("fuente", "kb")}
+                for var in self._variantes_palabra(v):
+                    vn = var.lower()
+                    persona_variantes.append(re.escape(var))
+                    persona_meta[vn] = {"kb": True, "fuente": datos.get("fuente", "kb")}
 
         lugares = kb.obtener_lugares()
         lugar_variantes = []
         for nombre in lugares:
-            lugar_variantes.append(re.escape(nombre))
+            for var in self._variantes_palabra(nombre):
+                lugar_variantes.append(re.escape(var))
 
         instituciones = kb.obtener_instituciones()
         inst_variantes = []
         for nombre in instituciones:
-            inst_variantes.append(re.escape(nombre))
+            for var in self._variantes_palabra(nombre):
+                inst_variantes.append(re.escape(var))
 
         if persona_variantes:
             persona_variantes.sort(key=len, reverse=True)

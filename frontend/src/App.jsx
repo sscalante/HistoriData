@@ -8,6 +8,7 @@ import Upload from './pages/Upload';
 import Pipeline from './pages/Pipeline';
 import Entities from './pages/Entities';
 import Feedback from './pages/Feedback';
+import KBModules from './pages/KBModules';
 
 export default function App() {
   return (
@@ -22,6 +23,7 @@ export default function App() {
               <Route path="/pipeline" element={<Pipeline />} />
               <Route path="/entidades" element={<Entities />} />
               <Route path="/feedback" element={<Feedback />} />
+              <Route path="/kb" element={<KBModules />} />
             </Route>
           </Routes>
         </DocumentProvider>

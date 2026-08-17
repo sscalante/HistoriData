@@ -42,7 +42,6 @@ def listar_entidades(
                     d[campo] = json.loads(d[campo])
                 except (json.JSONDecodeError, TypeError):
                     pass
-        d.pop("metadata_json", None)
         items.append(d)
     return {"items": items, "total": total, "page": page, "per_page": per_page}
 
@@ -243,6 +242,28 @@ def _promover(texto: str, tipo: str, db: Session):
         ).first()
         if not existente:
             obj = models.Concepto(termino=texto)
+            db.add(obj)
+            db.flush()
+            return {"promovido": True, "tipo": tipo, "id": obj.id, "nombre": texto}
+        return {"promovido": False, "tipo": tipo, "id": existente.id, "nombre": texto, "motivo": "ya existe"}
+
+    elif tipo == "cargo":
+        existente = db.query(models.Cargo).filter(
+            models.Cargo.nombre.ilike(texto)
+        ).first()
+        if not existente:
+            obj = models.Cargo(nombre=texto)
+            db.add(obj)
+            db.flush()
+            return {"promovido": True, "tipo": tipo, "id": obj.id, "nombre": texto}
+        return {"promovido": False, "tipo": tipo, "id": existente.id, "nombre": texto, "motivo": "ya existe"}
+
+    elif tipo == "fecha":
+        existente = db.query(models.Fecha).filter(
+            models.Fecha.texto.ilike(texto)
+        ).first()
+        if not existente:
+            obj = models.Fecha(texto=texto)
             db.add(obj)
             db.flush()
             return {"promovido": True, "tipo": tipo, "id": obj.id, "nombre": texto}

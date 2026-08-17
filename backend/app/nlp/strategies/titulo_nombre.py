@@ -10,10 +10,11 @@ class EstrategiaTituloNombre(Estrategia):
         tratamientos = kb.obtener_tratamientos()
         if not tratamientos:
             tratamientos = [
-                "Don", "Doña", "Doctor", "Doctora", "Dr\\.", "Señor", "Señora",
-                "Capitán", "Teniente Coronel", "Coronel", "General",
-                "Marqués", "Marquesa", "Comandante", "Vicario",
-                "Padre", "Fray", "Monseñor", "Obispo",
+                "Don", "Doña", "Doctor", "Doctora", "Señor", "Señora",
+                "Profesor", "Profesora", "Ingeniero", "Ingeniera",
+                "Licenciado", "Licenciada", "Arquitecto", "Arquitecta",
+                "Padre", "Madre", "Reverendo", "Ilustrísimo",
+                "Señoría", "Majestad", "Alteza", "Excelencia",
             ]
         patron_tratamiento = r"(?:" + "|".join(tratamientos) + r")\s+([A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+(?:\s+(?:de|del|de la|de los|de las|y)\s+[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+)*(?:\s+[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+)*)"
         for match in re.finditer(patron_tratamiento, texto):

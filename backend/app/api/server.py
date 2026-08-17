@@ -8,6 +8,7 @@ from app.api.endpoints.importacion import router as import_router
 from app.api.endpoints.analytics import router as analytics_router
 from app.api.endpoints.crud import router as crud_router
 from app.api.endpoints.entidades_extraidas import router as entidades_router
+from app.api.endpoints.proyectos import router as proyectos_router
 from app.db.session import init_db
 from app.nlp.engine import engine
 from app.nlp.knowledge import kb
@@ -51,3 +52,4 @@ app.include_router(crud_router)
 app.include_router(import_router)
 app.include_router(analytics_router)
 app.include_router(entidades_router)
+app.include_router(proyectos_router)

@@ -8,6 +8,7 @@ from app.models import Documento
 from app.nlp.engine import EngineNLP, engine as _engine_nlp
 from app.nlp.learning.active_learner import ActiveLearner
 from app.nlp.knowledge import kb
+from app.nlp.relacion_extractor import relacion_extractor
 from app.services.doc_service import DocService
 
 logger = logging.getLogger(__name__)
@@ -42,6 +43,9 @@ class PipelineOrchestrator:
             entidades = self.engine.extraer(texto)
             resultado = self._persistir_entidades(session, documento_id, entidades)
 
+            relaciones = relacion_extractor.extraer_relaciones(texto, entidades)
+            self._persistir_relaciones(session, documento_id, relaciones)
+
             doc.procesado = True
             doc.fecha_procesamiento = datetime.now()
             session.commit()
@@ -50,6 +54,7 @@ class PipelineOrchestrator:
                 "exito": True,
                 "documento_id": documento_id,
                 "entidades": entidades,
+                "relaciones": relaciones,
                 "resumen": resultado,
                 "requiere_ocr": bool(metadatos.get("requiere_ocr")),
                 "pdf_type": metadatos.get("pdf_type"),
@@ -66,8 +71,39 @@ class PipelineOrchestrator:
         if not texto.strip():
             return {"exito": False, "error": "Texto vacío"}
 
-        entidades = self.engine.extraer(texto)
-        return {"exito": True, "entidades": entidades, "total": len(entidades), "metadata": metadata or {}}
+        session = next(get_session())
+        try:
+            doc = Documento(
+                nombre="[texto directo]",
+                contenido_texto=texto,
+                procesado=True,
+                fecha_procesamiento=datetime.now(),
+            )
+            session.add(doc)
+            session.flush()
+
+            entidades = self.engine.extraer(texto)
+            self._persistir_entidades(session, doc.id, entidades)
+
+            relaciones = relacion_extractor.extraer_relaciones(texto, entidades)
+            self._persistir_relaciones(session, doc.id, relaciones)
+
+            session.commit()
+
+            return {
+                "exito": True,
+                "documento_id": doc.id,
+                "entidades": entidades,
+                "relaciones": relaciones,
+                "total": len(entidades),
+                "metadata": metadata or {},
+            }
+        except Exception as e:
+            session.rollback()
+            logger.error("Error procesando texto directo: %s", e, exc_info=True)
+            return {"exito": False, "error": str(e)}
+        finally:
+            session.close()
 
     def _extraer_texto(self, doc: Documento) -> str:
         texto, _ = self._extraer_info(doc)
@@ -157,6 +193,29 @@ class PipelineOrchestrator:
                 continue
         session.flush()
         return contadores
+
+    def _persistir_relaciones(self, session, documento_id: int, relaciones: list[dict]):
+        from app.models.relacion import Relacion
+        for rel in relaciones:
+            existente = session.query(Relacion).filter(
+                Relacion.tipo_a == rel["tipo_a"],
+                Relacion.id_a == 0,
+                Relacion.tipo_b == rel["tipo_b"],
+                Relacion.id_b == 0,
+                Relacion.tipo_relacion == rel["categoria"],
+            ).first()
+            if existente:
+                existente.peso = (existente.peso or 1) + 1
+            else:
+                session.add(Relacion(
+                    tipo_a=rel["tipo_a"],
+                    id_a=0,
+                    tipo_b=rel["tipo_b"],
+                    id_b=0,
+                    tipo_relacion=rel["categoria"],
+                    peso=1,
+                ))
+        session.flush()
 
     def registrar_feedback(self, documento_id: int, texto: str, accion: str, entity: dict):
         self.learner.registrar_correccion(documento_id, texto, accion, entity)

@@ -66,7 +66,7 @@ class ActiveLearner:
             if nombre:
                 kb.descartar(tipo, nombre)
 
-        if len(self._feedback) >= MIN_CORRECCIONES_RETRAIN:
+        if len(self._pending_learn) >= MIN_CORRECCIONES_RETRAIN:
             self._entrenar()
 
     def obtener_estadisticas(self) -> dict:

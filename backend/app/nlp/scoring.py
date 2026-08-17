@@ -1,4 +1,5 @@
 from app.nlp.entidad_candidato import EntityCandidate
+from app.nlp.knowledge import kb
 
 
 def puntuar(candidato: EntityCandidate, contexto: str = "") -> float:
@@ -24,15 +25,9 @@ def puntuar(candidato: EntityCandidate, contexto: str = "") -> float:
 
     if contexto:
         ctx_lower = contexto.lower()
-        palabras_clave = {
-            "persona": ["don", "señor", "general", "coronel", "capitán", "doctor", "virrey"],
-            "lugar": ["ciudad", "villa", "pueblo", "provincia", "reino", "país"],
-            "institucion": ["real", "audiencia", "consejo", "junta", "ministerio"],
-            "evento": ["batalla", "guerra", "revolución", "independencia", "tratado"],
-            "cargo": ["nombrado", "ejerció", "cargo", "nombramiento", "como"],
-        }
+        palabras_clave = kb.obtener_palabras_clave_contexto()
         relevancia = palabras_clave.get(candidato.tipo, [])
-        if any(p in ctx_lower for p in relevancia):
+        if any(p.lower() in ctx_lower for p in relevancia):
             confianza = min(1.0, confianza + 0.05)
 
     return round(min(max(confianza, 0.0), 1.0), 4)

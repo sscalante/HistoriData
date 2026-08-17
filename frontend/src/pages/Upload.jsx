@@ -44,7 +44,7 @@ export default function UploadPage() {
   const handleDrop = (e) => {
     e.preventDefault();
     const f = e.dataTransfer.files[0];
-    if (f && (f.name.endsWith('.docx') || f.name.endsWith('.doc') || f.name.endsWith('.pdf') || f.name.endsWith('.json'))) setFile(f);
+    if (f && (f.name.endsWith('.docx') || f.name.endsWith('.doc') || f.name.endsWith('.pdf') || f.name.endsWith('.json') || f.name.endsWith('.txt'))) setFile(f);
   };
 
   const handleUpload = async () => {
@@ -115,7 +115,9 @@ export default function UploadPage() {
     setGuardando(true);
     setError(null);
     try {
-      const entidades = result.entities.map((e) => ({ texto: e.texto, tipo: e.tipo }));
+      const entidades = result.entities
+        .filter((_, i) => !feedback[i] || feedback[i].accion !== 'eliminar')
+        .map((e) => ({ texto: e.texto, tipo: e.tipo }));
       const res = await promoteEntitiesBatch(entidades);
       setGuardado(res);
     } catch (err) {
@@ -135,7 +137,7 @@ export default function UploadPage() {
           file ? 'border-amber-400 bg-amber-50' : 'border-slate-300 hover:border-amber-400 bg-white'
         }`}
       >
-        <input ref={fileRef} type="file" accept=".doc,.docx,.json,.pdf" className="hidden" onChange={(e) => setFile(e.target.files[0])} />
+        <input ref={fileRef} type="file" accept=".doc,.docx,.json,.pdf,.txt" className="hidden" onChange={(e) => setFile(e.target.files[0])} />
         {file ? (
           <div className="flex items-center justify-center gap-3">
             <FileText className="w-8 h-8 text-amber-500" />
@@ -147,8 +149,8 @@ export default function UploadPage() {
         ) : (
           <>
             <UploadIcon className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-            <p className="text-slate-600 font-medium">Arrastra un archivo aquí o haz clic para seleccionar</p>
-            <p className="text-sm text-slate-400 mt-1">Soporta .doc, .docx, .json y .pdf</p>
+    <p className="text-slate-600 font-medium">Arrastra un archivo aquí o haz clic para seleccionar</p>
+            <p className="text-sm text-slate-400 mt-1">Soporta .doc, .docx, .pdf, .json y .txt</p>
           </>
         )}
       </div>

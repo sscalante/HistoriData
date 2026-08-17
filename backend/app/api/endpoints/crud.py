@@ -10,6 +10,9 @@ from app.api.schemas import (
     CitaCreate, CitaResponse,
     ConceptoCreate, ConceptoResponse,
     EtiquetaCreate, EtiquetaResponse,
+    RelacionCreate, RelacionResponse,
+    NotaCreate, NotaResponse,
+    DocumentoCreate, DocumentoResponse,
 )
 import app.models as models
 
@@ -25,6 +28,9 @@ cruds = [
     (models.Cita, CitaCreate, CitaResponse, "citas"),
     (models.Concepto, ConceptoCreate, ConceptoResponse, "conceptos"),
     (models.Etiqueta, EtiquetaCreate, EtiquetaResponse, "etiquetas"),
+    (models.Relacion, RelacionCreate, RelacionResponse, "relaciones"),
+    (models.Nota, NotaCreate, NotaResponse, "notas"),
+    (models.Documento, DocumentoCreate, DocumentoResponse, "documentos"),
 ]
 
 for model, create_schema, response_schema, prefix in cruds:
