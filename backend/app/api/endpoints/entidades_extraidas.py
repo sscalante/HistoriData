@@ -135,7 +135,44 @@ def eliminar_entidad(entidad_id: int, db: Session = Depends(get_session)):
 
 @router.post("/promover")
 def promover_por_texto(texto: str = Query(...), tipo: str = Query(...), db: Session = Depends(get_session)):
-    return _promover(texto.strip(), tipo.lower(), db)
+    resultado = _promover(texto.strip(), tipo.lower(), db)
+    db.commit()
+    return resultado
+
+
+@router.post("/promover-lote")
+def promover_lote(body: dict, db: Session = Depends(get_session)):
+    entidades = body.get("entidades", []) or []
+    if not entidades:
+        raise HTTPException(400, "Sin entidades para promover")
+
+    vistos = set()
+    resultados = []
+    for ent in entidades:
+        if not isinstance(ent, dict):
+            continue
+        texto = (ent.get("texto") or "").strip()
+        tipo = (ent.get("tipo") or "").strip().lower()
+        if not texto or not tipo:
+            continue
+        clave = (tipo, texto)
+        if clave in vistos:
+            continue
+        vistos.add(clave)
+        try:
+            res = _promover(texto, tipo, db)
+            resultados.append({"texto": texto, "tipo": tipo, **res})
+        except HTTPException:
+            resultados.append({"texto": texto, "tipo": tipo, "promovido": False, "motivo": "tipo_no_soportado"})
+
+    db.commit()
+    return {
+        "procesadas": len(resultados),
+        "promovidas": sum(1 for r in resultados if r.get("promovido")),
+        "ya_existen": sum(1 for r in resultados if r.get("motivo") == "ya existe"),
+        "no_soportadas": sum(1 for r in resultados if r.get("motivo") == "tipo_no_soportado"),
+        "resultados": resultados,
+    }
 
 
 @router.post("/{entidad_id}/promover")
@@ -143,7 +180,9 @@ def promover_entidad(entidad_id: int, db: Session = Depends(get_session)):
     ent = db.query(EntidadExtraida).filter(EntidadExtraida.id == entidad_id).first()
     if not ent:
         raise HTTPException(404, "Entidad no encontrada")
-    return _promover(ent.texto.strip(), ent.tipo.lower(), db)
+    resultado = _promover(ent.texto.strip(), ent.tipo.lower(), db)
+    db.commit()
+    return resultado
 
 
 def _promover(texto: str, tipo: str, db: Session):

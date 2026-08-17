@@ -36,6 +36,9 @@ class ActiveLearner:
             logger.error("No se pudo guardar feedback en %s: %s", FEEDBACK_PATH, e, exc_info=True)
 
     def registrar_correccion(self, documento_id: int, texto: str, accion: str, entity: dict):
+        if entity is not None and not isinstance(entity, dict):
+            entity = entity.model_dump() if hasattr(entity, "model_dump") else dict(entity)
+        entity = entity or {}
         record = {
             "documento_id": documento_id,
             "texto": texto,
@@ -46,11 +49,22 @@ class ActiveLearner:
         self._feedback.append(record)
         self._guardar()
 
+        tipo = entity.get("tipo", "desconocido")
+        nombre = (entity.get("texto") or texto).strip()
+
         if accion == "confirmar":
-            tipo = entity.get("tipo", "desconocido")
-            nombre = entity.get("texto", texto)
             metadata = {"documento_id": documento_id, "confianza": entity.get("confianza", 0.9)}
-            self._pending_learn.append((tipo, nombre, metadata))
+            if nombre:
+                self._pending_learn.append((tipo, nombre, metadata))
+        elif accion == "corregir":
+            if nombre:
+                self._pending_learn.append((tipo, nombre, {"documento_id": documento_id, "fuente": "corregido"}))
+        elif accion == "agregar":
+            if nombre:
+                self._pending_learn.append((tipo, nombre, {"documento_id": documento_id, "fuente": "agregado"}))
+        elif accion == "eliminar":
+            if nombre:
+                kb.descartar(tipo, nombre)
 
         if len(self._feedback) >= MIN_CORRECCIONES_RETRAIN:
             self._entrenar()

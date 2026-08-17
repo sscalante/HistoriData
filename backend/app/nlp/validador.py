@@ -14,6 +14,12 @@ class Validador:
         tipo = entity.get("tipo", "")
         confianza = entity.get("confianza", 0.0)
 
+        if kb.es_descartado(tipo, texto):
+            entity["confianza"] = 0.0
+            entity["metadata"] = entity.get("metadata", {})
+            entity["metadata"]["descartado"] = "blacklist"
+            return entity
+
         if self._es_stop(texto):
             entity["confianza"] = 0.0
             entity["metadata"] = entity.get("metadata", {})

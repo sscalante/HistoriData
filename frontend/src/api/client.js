@@ -102,4 +102,9 @@ export async function promoteEntity(texto, tipo) {
   return data;
 }
 
+export async function promoteEntitiesBatch(entidades) {
+  const { data } = await API.post('/entidades-extraidas/promover-lote', { entidades });
+  return data;
+}
+
 export default API;

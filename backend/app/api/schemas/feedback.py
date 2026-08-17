@@ -11,6 +11,6 @@ class FeedbackSpan(BaseModel):
 
 class FeedbackCreate(BaseModel):
     texto: str
-    accion: Literal["confirmar", "corregir", "eliminar"]
+    accion: Literal["confirmar", "corregir", "eliminar", "agregar"]
     entity: Optional[FeedbackSpan] = None
     documento_id: Optional[int] = None

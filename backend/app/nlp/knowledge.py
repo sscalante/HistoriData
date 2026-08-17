@@ -137,5 +137,28 @@ class KnowledgeBase:
                 if nombre.strip():
                     self.aprender(tipo, nombre.strip())
 
+    def descartar(self, tipo: str, texto: str):
+        kb_data = self._cargar()
+        clave = texto.lower().strip()
+        if not clave:
+            return
+        if "descartados" not in kb_data:
+            kb_data["descartados"] = {}
+        entry = kb_data["descartados"].setdefault(clave, {"tipos": [], "frecuencia": 0})
+        if tipo and tipo not in entry["tipos"]:
+            entry["tipos"].append(tipo)
+        entry["frecuencia"] = entry.get("frecuencia", 0) + 1
+        self._guardar()
+        self.recargar()
+
+    def es_descartado(self, tipo: str, texto: str) -> bool:
+        kb_data = self._cargar()
+        clave = texto.lower().strip()
+        entry = (kb_data or {}).get("descartados", {}).get(clave)
+        if not entry:
+            return False
+        tipos = entry.get("tipos") or []
+        return not tipos or tipo in tipos
+
 
 kb = KnowledgeBase()

@@ -26,8 +26,17 @@ class PipelineOrchestrator:
             if not doc:
                 return {"exito": False, "error": f"Documento {documento_id} no encontrado"}
 
-            texto = self._extraer_texto(doc)
+            texto, metadatos = self._extraer_info(doc)
             if not texto.strip():
+                if metadatos.get("requiere_ocr"):
+                    return {
+                        "exito": True,
+                        "documento_id": documento_id,
+                        "entidades": [],
+                        "resumen": {},
+                        "requiere_ocr": True,
+                        "pdf_type": metadatos.get("pdf_type"),
+                    }
                 return {"exito": False, "error": "Documento vacío"}
 
             entidades = self.engine.extraer(texto)
@@ -37,7 +46,14 @@ class PipelineOrchestrator:
             doc.fecha_procesamiento = datetime.now()
             session.commit()
 
-            return {"exito": True, "documento_id": documento_id, "entidades": entidades, "resumen": resultado}
+            return {
+                "exito": True,
+                "documento_id": documento_id,
+                "entidades": entidades,
+                "resumen": resultado,
+                "requiere_ocr": bool(metadatos.get("requiere_ocr")),
+                "pdf_type": metadatos.get("pdf_type"),
+            }
 
         except Exception as e:
             session.rollback()
@@ -54,32 +70,36 @@ class PipelineOrchestrator:
         return {"exito": True, "entidades": entidades, "total": len(entidades), "metadata": metadata or {}}
 
     def _extraer_texto(self, doc: Documento) -> str:
+        texto, _ = self._extraer_info(doc)
+        return texto
+
+    def _extraer_info(self, doc: Documento) -> tuple[str, dict]:
         if doc.contenido_texto:
-            return doc.contenido_texto
+            return doc.contenido_texto, {}
         if doc.ruta_archivo:
             ruta = str(doc.ruta_archivo)
             ext = Path(ruta).suffix.lower()
             try:
-                if ext in (".docx", ".doc"):
+                if ext in (".docx", ".doc", ".pdf"):
                     resultado = self.doc_service.procesar(ruta)
                     texto = resultado.get("texto_completo", "")
-                    if texto:
-                        return texto
+                    if texto or resultado.get("pdf_type"):
+                        return texto, resultado
                 elif ext == ".txt":
                     with open(ruta, "r", encoding="utf-8", errors="ignore") as f:
-                        return f.read()
+                        return f.read(), {}
                 elif ext == ".json":
                     with open(ruta, "r", encoding="utf-8", errors="ignore") as f:
                         import json
                         data = json.load(f)
                         if isinstance(data, str):
-                            return data
+                            return data, {}
                         if isinstance(data, dict):
-                            return json.dumps(data, ensure_ascii=False)
-                        return str(data)
+                            return json.dumps(data, ensure_ascii=False), {}
+                        return str(data), {}
             except Exception as e:
                 logger.warning("Error extrayendo texto de %s: %s", ruta, e, exc_info=True)
-        return doc.contenido_texto or ""
+        return doc.contenido_texto or "", {}
 
     def _persistir_entidades(self, session, documento_id: int, entidades: list[dict]) -> dict:
         from app.models.entidad_extraida import EntidadExtraida

@@ -22,8 +22,8 @@ def health():
 @router.post("/upload")
 async def upload_documento(file: UploadFile = File(...)):
     ext = Path(file.filename).suffix.lower()
-    if ext not in (".doc", ".docx", ".txt", ".json"):
-        raise HTTPException(400, detail="Solo .doc, .docx, .txt, .json")
+    if ext not in (".doc", ".docx", ".txt", ".json", ".pdf"):
+        raise HTTPException(400, detail="Solo .doc, .docx, .txt, .json, .pdf")
 
     ruta = DATA_PATH / "uploads" / file.filename
     ruta.parent.mkdir(parents=True, exist_ok=True)

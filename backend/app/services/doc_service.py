@@ -4,14 +4,21 @@ import os
 from pathlib import Path
 from docx import Document
 
+from app.services.pdf_service import PdfService
+
 
 class DocService:
+    def __init__(self):
+        self.pdf_service = PdfService()
+
     def procesar(self, ruta: str) -> dict:
         ext = Path(ruta).suffix.lower()
         if ext == ".docx":
             return self._procesar_docx(ruta)
         elif ext == ".doc":
             return self._procesar_doc(ruta)
+        elif ext == ".pdf":
+            return self.pdf_service.procesar(ruta)
         return {"texto_completo": ""}
 
     def _procesar_docx(self, ruta: str) -> dict:

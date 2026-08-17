@@ -1,0 +1,242 @@
+[
+  {
+    "documento_id": 19,
+    "texto": "Popayán",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Popayán",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:12:14.638660"
+  },
+  {
+    "documento_id": 19,
+    "texto": "Tacón",
+    "accion": "eliminar",
+    "entity": {
+      "texto": "Tacón",
+      "tipo": "lugar",
+      "confianza": null,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:12:18.163027"
+  },
+  {
+    "documento_id": 19,
+    "texto": "Quito",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Quito",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:12:20.096455"
+  },
+  {
+    "documento_id": 19,
+    "texto": "Pasto",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Pasto",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:12:27.518333"
+  },
+  {
+    "documento_id": 19,
+    "texto": "Teniente Coronel",
+    "accion": "corregir",
+    "entity": {
+      "texto": "Teniente Coronel",
+      "tipo": "cargo",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:12:40.187336"
+  },
+  {
+    "documento_id": 19,
+    "texto": "Valle de Cauca",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Valle de Cauca",
+      "tipo": "lugar",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:12:43.943592"
+  },
+  {
+    "documento_id": 19,
+    "texto": "Don Miguel Tacón Capitán",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Don Miguel Tacón Capitán",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:12:47.423053"
+  },
+  {
+    "documento_id": 19,
+    "texto": "Don Gregorio Angulo",
+    "accion": "corregir",
+    "entity": {
+      "texto": "Don Gregorio Angulo",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:13:03.348263"
+  },
+  {
+    "documento_id": 19,
+    "texto": "Don Juan Pio Montufar",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Don Juan Pio Montufar",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:13:06.298213"
+  },
+  {
+    "documento_id": 19,
+    "texto": "Don Tomas Santacruz",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Don Tomas Santacruz",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:13:08.191550"
+  },
+  {
+    "documento_id": 19,
+    "texto": "Don Carlos Montufar",
+    "accion": "corregir",
+    "entity": {
+      "texto": "Don Carlos Montufar",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:13:23.825931"
+  },
+  {
+    "documento_id": 19,
+    "texto": "Doctor Don Joaquín Caicedo",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Doctor Don Joaquín Caicedo",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:13:28.214320"
+  },
+  {
+    "documento_id": 19,
+    "texto": "Don Manuel Zambrano",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Don Manuel Zambrano",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:13:29.897455"
+  },
+  {
+    "documento_id": 19,
+    "texto": "Don Francisco Javier Ascásubi",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Don Francisco Javier Ascásubi",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:13:32.685245"
+  },
+  {
+    "documento_id": 19,
+    "texto": "Don Miguel Nieto Polo",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Don Miguel Nieto Polo",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:13:34.591509"
+  },
+  {
+    "documento_id": 19,
+    "texto": "Virrey Amar",
+    "accion": "eliminar",
+    "entity": {
+      "texto": "Virrey Amar",
+      "tipo": "persona",
+      "confianza": null,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:13:37.121197"
+  },
+  {
+    "documento_id": 19,
+    "texto": "Doctor Don Andrés Marcelino Pérez",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Doctor Don Andrés Marcelino Pérez",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:13:41.337247"
+  },
+  {
+    "documento_id": 19,
+    "texto": "Doctor Don Antonio Arboleda",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Doctor Don Antonio Arboleda",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:13:43.045465"
+  },
+  {
+    "documento_id": 19,
+    "texto": "Don Mariano Lemos",
+    "accion": "confirmar",
+    "entity": {
+      "texto": "Don Mariano Lemos",
+      "tipo": "persona",
+      "confianza": 1.0,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:13:45.535368"
+  },
+  {
+    "documento_id": 21,
+    "texto": "Comandante General de la Provincia",
+    "accion": "eliminar",
+    "entity": {
+      "texto": "Comandante General de la Provincia",
+      "tipo": "lugar",
+      "confianza": null,
+      "contexto": null
+    },
+    "timestamp": "2026-08-12 15:19:38.466548"
+  }
+]
