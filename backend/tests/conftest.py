@@ -1,0 +1,35 @@
+import os
+import sys
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+import pytest
+from fastapi.testclient import TestClient
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+os.environ["HISTORIDATA_DB"] = ""
+
+
+@pytest.fixture
+def tmp_db(tmp_path):
+    import app.config as cfg
+    original = cfg.DATABASE
+    db_path = tmp_path / "test.db"
+    cfg.DATABASE = db_path
+
+    from app.db.session import engine, Base
+    import app.models  # noqa
+    Base.metadata.create_all(bind=engine)
+
+    yield db_path
+
+    Base.metadata.drop_all(bind=engine)
+    cfg.DATABASE = original
+
+
+@pytest.fixture
+def client(tmp_db):
+    from app.api.server import app
+    with TestClient(app) as c:
+        yield c

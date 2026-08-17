@@ -1,7 +1,7 @@
-from fastapi import Depends, HTTPException, Query
+from fastapi import Depends, HTTPException, Query, Body
 from sqlalchemy.orm import Session
 from sqlalchemy import or_
-from typing import Any
+from typing import Any, Callable
 
 from app.db.session import get_session
 
@@ -42,22 +42,37 @@ class CRUDBase:
             raise HTTPException(404, f"{self.prefix} no encontrado")
         return item
 
-    def create_one(self, data: Any, db: Session = Depends(get_session)):
-        item = self.model(**data.model_dump())
-        db.add(item)
-        db.commit()
-        db.refresh(item)
-        return item
+    def _make_create_fn(self) -> Callable:
+        schema = self.create_schema
+        model = self.model
 
-    def update_one(self, item_id: int, data: Any, db: Session = Depends(get_session)):
-        item = db.query(self.model).filter(self.model.id == item_id).first()
-        if not item:
-            raise HTTPException(404, f"{self.prefix} no encontrado")
-        for key, val in data.model_dump(exclude_unset=True).items():
-            setattr(item, key, val)
-        db.commit()
-        db.refresh(item)
-        return item
+        def create_one(data: schema = Body(...), db: Session = Depends(get_session)):
+            item = model(**data.model_dump())
+            db.add(item)
+            db.commit()
+            db.refresh(item)
+            return item
+
+        create_one.__name__ = f"create_{self.prefix}"
+        return create_one
+
+    def _make_update_fn(self) -> Callable:
+        schema = self.create_schema
+        model = self.model
+        prefix = self.prefix
+
+        def update_one(item_id: int, data: schema = Body(...), db: Session = Depends(get_session)):
+            item = db.query(model).filter(model.id == item_id).first()
+            if not item:
+                raise HTTPException(404, f"{prefix} no encontrado")
+            for key, val in data.model_dump(exclude_unset=True).items():
+                setattr(item, key, val)
+            db.commit()
+            db.refresh(item)
+            return item
+
+        update_one.__name__ = f"update_{self.prefix}"
+        return update_one
 
     def delete_one(self, item_id: int, db: Session = Depends(get_session)):
         item = db.query(self.model).filter(self.model.id == item_id).first()
@@ -81,14 +96,14 @@ class CRUDBase:
         )
         router.add_api_route(
             f"/{self.prefix}",
-            self.create_one,
+            self._make_create_fn(),
             methods=["POST"],
             response_model=self.response_schema,
             status_code=201,
         )
         router.add_api_route(
             f"/{self.prefix}/{{item_id}}",
-            self.update_one,
+            self._make_update_fn(),
             methods=["PUT"],
             response_model=self.response_schema,
         )

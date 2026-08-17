@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { ScrollText, LayoutDashboard, Upload, Cpu, Database, MessageSquare, Layers } from 'lucide-react';
+import { ScrollText, LayoutDashboard, Upload, Cpu, Database, MessageSquare, Layers, GitMerge, FileStack } from 'lucide-react';
 
 const links = [
   { to: '/', label: 'Inicio', icon: LayoutDashboard },
@@ -7,40 +7,60 @@ const links = [
   { to: '/upload', label: 'Importar', icon: Upload },
   { to: '/pipeline', label: 'Análisis', icon: Cpu },
   { to: '/entidades', label: 'Entidades', icon: Database },
+  { to: '/relaciones', label: 'Relaciones', icon: GitMerge },
   { to: '/feedback', label: 'Feedback', icon: MessageSquare },
   { to: '/kb', label: 'Base Conocimiento', icon: Layers },
+  { to: '/crud', label: 'Registros', icon: FileStack },
 ];
 
-export default function Sidebar() {
+export default function Sidebar({ open, onClose }) {
   return (
-    <aside className="w-64 bg-slate-900 text-white flex flex-col h-screen fixed left-0 top-0 z-40">
-      <div className="p-4 border-b border-slate-700">
-        <div className="flex items-center gap-2">
-          <ScrollText className="w-6 h-6 text-amber-400" />
-          <span className="font-bold text-lg">HistoriData</span>
+    <>
+      {open && (
+        <div
+          className="fixed inset-0 bg-black/50 z-40 sm:hidden"
+          onClick={onClose}
+        />
+      )}
+      <aside
+        className={`
+          fixed left-0 top-0 z-50 h-screen w-64 bg-slate-900 text-white flex flex-col
+          transition-transform duration-200
+          ${open ? 'translate-x-0' : '-translate-x-full'}
+          sm:translate-x-0 sm:z-40
+        `}
+      >
+        <div className="p-4 border-b border-slate-700 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <ScrollText className="w-6 h-6 text-amber-400" />
+            <span className="font-bold text-lg">HistoriData</span>
+          </div>
+          <button onClick={onClose} className="p-1 rounded hover:bg-slate-700 sm:hidden">
+            <X className="w-4 h-4" />
+          </button>
         </div>
-        <p className="text-xs text-slate-400 mt-1">Análisis de fuentes históricas</p>
-      </div>
-      <nav className="flex-1 p-2 space-y-1">
-        {links.map((l) => (
-          <NavLink
-            key={l.to}
-            to={l.to}
-            end={l.to === '/'}
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors ${
-                isActive ? 'bg-slate-700 text-amber-400' : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-              }`
-            }
-          >
-            <l.icon className="w-4 h-4" />
-            {l.label}
-          </NavLink>
-        ))}
-      </nav>
-      <div className="p-4 border-t border-slate-700 text-xs text-slate-500">
-        v0.3 &middot; Análisis de Fuentes
-      </div>
-    </aside>
+        <nav className="flex-1 p-2 space-y-1">
+          {links.map((l) => (
+            <NavLink
+              key={l.to}
+              to={l.to}
+              end={l.to === '/'}
+              onClick={onClose}
+              className={({ isActive }) =>
+                `flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors ${
+                  isActive ? 'bg-slate-700 text-amber-400' : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+                }`
+              }
+            >
+              <l.icon className="w-4 h-4" />
+              {l.label}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="p-4 border-t border-slate-700 text-xs text-slate-500">
+          v0.4 &middot; Análisis de Fuentes
+        </div>
+      </aside>
+    </>
   );
 }

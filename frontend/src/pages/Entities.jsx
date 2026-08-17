@@ -1,9 +1,12 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { getExtractedEntitiesAgrupadas, getExtractedStats, promoteEntity } from '../api/client';
 import { Database, Filter, Upload, CheckCircle, XCircle, BarChart3, FileText, Download } from 'lucide-react';
 
 export default function EntitiesPage() {
-  const [tipo, setTipo] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [tipo, setTipo] = useState(searchParams.get('tipo') || '');
+  const [search, setSearch] = useState(searchParams.get('search') || '');
   const [entities, setEntities] = useState([]);
   const [stats, setStats] = useState({ total_ocurrencias: 0, entidades_unicas: 0, documentos: 0 });
   const [loading, setLoading] = useState(false);
@@ -28,6 +31,7 @@ export default function EntitiesPage() {
     try {
       const params = { page, per_page: 50 };
       if (tipo) params.tipo = tipo;
+      if (search) params.search = search;
       const data = await getExtractedEntitiesAgrupadas(params);
       setEntities(Array.isArray(data.items) ? data.items : []);
       setStats(data.stats || { total_ocurrencias: 0, entidades_unicas: 0, documentos: 0 });
@@ -37,7 +41,7 @@ export default function EntitiesPage() {
     } finally {
       setLoading(false);
     }
-  }, [tipo, page]);
+  }, [tipo, page, search]);
 
   useEffect(() => { fetchTipos(); }, []);
   useEffect(() => { fetchEntities(); }, [fetchEntities]);
@@ -113,8 +117,8 @@ export default function EntitiesPage() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="relative">
             <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <select value={tipo} onChange={(e) => { setTipo(e.target.value); setPage(1); }} className="pl-10 pr-8 py-2 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 appearance-none">
@@ -124,6 +128,13 @@ export default function EntitiesPage() {
               ))}
             </select>
           </div>
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+            placeholder="Buscar entidad..."
+            className="px-4 py-2 border border-slate-200 rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 w-48"
+          />
           <button onClick={fetchEntities} className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-sm font-medium transition-colors">
             Cargar
           </button>

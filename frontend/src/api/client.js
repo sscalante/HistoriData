@@ -162,4 +162,44 @@ export async function deleteProyecto(id) {
   return data;
 }
 
+export async function getRelaciones(params = {}) {
+  const { data } = await API.get('/relaciones/', { params });
+  return data;
+}
+
+export async function createRelacion(payload) {
+  const { data } = await API.post('/relaciones/', payload);
+  return data;
+}
+
+export async function deleteRelacion(id) {
+  const { data } = await API.delete(`/relaciones/${id}`);
+  return data;
+}
+
+export async function getNotas(params = {}) {
+  const { data } = await API.get('/notas/', { params });
+  return data;
+}
+
+export async function createNota(payload) {
+  const { data } = await API.post('/notas/', payload);
+  return data;
+}
+
+export async function deleteNota(id) {
+  const { data } = await API.delete(`/notas/${id}`);
+  return data;
+}
+
+export async function getDocumentos(params = {}) {
+  const { data } = await API.get('/documentos/', { params });
+  return data;
+}
+
+export async function deleteDocumento(id) {
+  const { data } = await API.delete(`/documentos/${id}`);
+  return data;
+}
+
 export default API;

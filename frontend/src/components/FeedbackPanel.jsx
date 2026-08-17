@@ -1,10 +1,16 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { ThumbsUp, Pencil, X, Check } from 'lucide-react';
 
 export default function FeedbackPanel({ entity, documentoId, onSubmit }) {
   const [accion, setAccion] = useState(null);
   const [textoCorregido, setTextoCorregido] = useState('');
   const [editando, setEditando] = useState(false);
+
+  useEffect(() => {
+    setAccion(null);
+    setEditando(false);
+    setTextoCorregido('');
+  }, [entity?.texto]);
 
   if (!entity) return null;
 
@@ -48,7 +54,7 @@ export default function FeedbackPanel({ entity, documentoId, onSubmit }) {
           autoFocus
         />
       )}
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <button onClick={() => handleAccion('confirmar')} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm transition-colors ${accion === 'confirmar' ? 'bg-green-600 text-white' : 'bg-green-50 text-green-600 hover:bg-green-100'}`}>
           <ThumbsUp className="w-4 h-4" /> Confirmar
         </button>
