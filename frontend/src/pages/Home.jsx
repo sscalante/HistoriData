@@ -6,7 +6,7 @@ import { FileText, Database, Cpu, MessageSquare } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const cards = [
-  { to: '/upload', icon: FileText, title: 'Importar fuentes', desc: 'Sube documentos (.docx, .pdf, .txt, .json) para procesar', color: 'bg-blue-50 text-blue-600' },
+  { to: '/upload', icon: FileText, title: 'Importar fuentes', desc: 'Sube documentos (Word, PDF, texto, Markdown, PPTX, XLSX, HTML) para procesar', color: 'bg-blue-50 text-blue-600' },
   { to: '/pipeline', icon: Cpu, title: 'Análisis de texto', desc: 'Procesa texto directo y extrae entidades', color: 'bg-amber-50 text-amber-600' },
   { to: '/entidades', icon: Database, title: 'Explorar entidades', desc: 'Revisa y gestiona las entidades extraídas', color: 'bg-purple-50 text-purple-600' },
   { to: '/feedback', icon: MessageSquare, title: 'Retroalimentación', desc: 'Corrige y mejora la extracción del modelo', color: 'bg-green-50 text-green-600' },

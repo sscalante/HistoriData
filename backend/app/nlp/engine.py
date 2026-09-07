@@ -60,7 +60,7 @@ class EngineNLP:
         fusionados = fusionar(todos, texto)
         entidades = []
         for ent in fusionados:
-            ent = validador.validar(ent)
+            ent = validador.validar(ent, texto)
             if ent.get("confianza", 0) < 0.2:
                 continue
             ent["texto"] = normalizador.normalizar(ent["texto"])

@@ -3,12 +3,15 @@ from datetime import datetime
 from pathlib import Path
 from typing import Optional
 
+from app.config import DATA_PATH
+
 from app.db.session import get_session
 from app.models import Documento
 from app.nlp.engine import EngineNLP, engine as _engine_nlp
 from app.nlp.learning.active_learner import ActiveLearner
 from app.nlp.knowledge import kb
 from app.nlp.relacion_extractor import relacion_extractor
+from app.nlp.table_extractor import extraer_tablas, tabla_a_entidades
 from app.services.doc_service import DocService
 
 logger = logging.getLogger(__name__)
@@ -21,15 +24,25 @@ class PipelineOrchestrator:
         self.doc_service = DocService()
 
     def procesar_documento(self, documento_id: int) -> dict:
+        import time
         session = next(get_session())
+        t_inicio = time.time()
         try:
             doc = session.query(Documento).filter(Documento.id == documento_id).first()
             if not doc:
                 return {"exito": False, "error": f"Documento {documento_id} no encontrado"}
 
             texto, metadatos = self._extraer_info(doc)
+            self._actualizar_ficha_tecnica(doc, metadatos)
+            if texto and not doc.contenido_texto:
+                # Persistir el texto extraído para no depender del archivo
+                doc.contenido_texto = texto
             if not texto.strip():
                 if metadatos.get("requiere_ocr"):
+                    doc.procesado = True
+                    doc.fecha_procesamiento = datetime.now()
+                    doc.tiempo_procesamiento_ms = int((time.time() - t_inicio) * 1000)
+                    session.commit()
                     return {
                         "exito": True,
                         "documento_id": documento_id,
@@ -40,7 +53,28 @@ class PipelineOrchestrator:
                     }
                 return {"exito": False, "error": "Documento vacío"}
 
+            # Segmentación: ubicar cada entidad en su folio/sección del texto
+            segmentos = self._segmentar_texto(texto)
+
             entidades = self.engine.extraer(texto)
+
+            # Extraer entidades estructuradas de tablas Markdown (si existen)
+            if metadatos.get("markdown"):
+                tablas = extraer_tablas(metadatos["markdown"])
+                if tablas:
+                    doc.tablas_json = json.dumps(tablas, ensure_ascii=False)
+                    for ent in tabla_a_entidades(tablas):
+                        ent.setdefault("estrategias", ["tabla"])
+                        ent.setdefault("contexto", "tabla")
+                        entidades.append(ent)
+            self._asignar_segmentos(entidades, texto, segmentos)
+            # Derivar rango de folios/archivísticos si el documento no los trae
+            folios = [s["nombre"] for s in segmentos if s["nombre"] != "Inicio"]
+            if folios:
+                if not doc.folio_inicio:
+                    doc.folio_inicio = folios[0]
+                if not doc.folio_fin:
+                    doc.folio_fin = folios[-1]
             resultado = self._persistir_entidades(session, documento_id, entidades)
 
             relaciones = relacion_extractor.extraer_relaciones(texto, entidades)
@@ -48,6 +82,8 @@ class PipelineOrchestrator:
 
             doc.procesado = True
             doc.fecha_procesamiento = datetime.now()
+            doc.num_entidades = len(entidades)
+            doc.tiempo_procesamiento_ms = int((time.time() - t_inicio) * 1000)
             session.commit()
 
             return {
@@ -57,6 +93,7 @@ class PipelineOrchestrator:
                 "relaciones": relaciones,
                 "resumen": resultado,
                 "requiere_ocr": bool(metadatos.get("requiere_ocr")),
+                "ocr_aplicado": bool(metadatos.get("ocr_aplicado")),
                 "pdf_type": metadatos.get("pdf_type"),
             }
 
@@ -114,16 +151,24 @@ class PipelineOrchestrator:
             return doc.contenido_texto, {}
         if doc.ruta_archivo:
             ruta = str(doc.ruta_archivo)
+            if not Path(ruta).exists():
+                # Recuperación de rutas rotas (p. ej. si el proyecto cambió de equipo):
+                # buscar el archivo por nombre en la carpeta de uploads actual.
+                candidata = DATA_PATH / "uploads" / Path(ruta).name
+                if candidata.exists():
+                    ruta = str(candidata)
+                    doc.ruta_archivo = ruta
             ext = Path(ruta).suffix.lower()
             try:
-                if ext in (".docx", ".doc", ".pdf"):
+                if ext in (".docx", ".doc", ".pdf", ".pptx", ".xlsx", ".html", ".htm", ".md"):
                     resultado = self.doc_service.procesar(ruta)
                     texto = resultado.get("texto_completo", "")
+                    if resultado.get("markdown"):
+                        doc.contenido_markdown = resultado["markdown"]
                     if texto or resultado.get("pdf_type"):
                         return texto, resultado
                 elif ext == ".txt":
-                    with open(ruta, "r", encoding="utf-8", errors="ignore") as f:
-                        return f.read(), {}
+                    return self._leer_texto_plano(Path(ruta)), {}
                 elif ext == ".json":
                     with open(ruta, "r", encoding="utf-8", errors="ignore") as f:
                         import json
@@ -136,6 +181,100 @@ class PipelineOrchestrator:
             except Exception as e:
                 logger.warning("Error extrayendo texto de %s: %s", ruta, e, exc_info=True)
         return doc.contenido_texto or "", {}
+
+    @staticmethod
+    def _leer_texto_plano(ruta: Path) -> str:
+        """Lee texto plano con tolerancia de codificación (utf-8, latin-1)."""
+        for enc in ("utf-8", "latin-1"):
+            try:
+                return Path(ruta).read_text(encoding=enc, errors="strict")
+            except UnicodeDecodeError:
+                continue
+        return Path(ruta).read_text(encoding="utf-8", errors="ignore")
+
+    def _actualizar_ficha_tecnica(self, doc: Documento, metadatos: dict):
+        """Rellena los campos técnicos del documento tras la extracción."""
+        import hashlib
+        if doc.ruta_archivo and Path(doc.ruta_archivo).exists():
+            ruta = Path(doc.ruta_archivo)
+            try:
+                doc.hash_sha256 = hashlib.sha256(ruta.read_bytes()).hexdigest()
+                doc.tamano_bytes = ruta.stat().st_size
+                doc.formato = ruta.suffix.lower().lstrip(".")
+            except Exception:
+                pass
+        doc.requiere_ocr = bool(metadatos.get("requiere_ocr"))
+        doc.ocr_aplicado = bool(metadatos.get("ocr_aplicado"))
+        if metadatos.get("paginas"):
+            doc.paginas = metadatos["paginas"]
+        if metadatos.get("confianza") is not None:
+            doc.confianza_extraccion = str(metadatos["confianza"])
+        fmt = (doc.formato or "").lower()
+        doc.metodo_extraccion = {
+            "pdf": "pdf_inspector+ocr" if doc.ocr_aplicado else "pdf_inspector",
+            "docx": "markitdown", "doc": "markitdown(word-com)" if doc.ocr_aplicado else "markitdown",
+            "pptx": "markitdown", "xlsx": "markitdown", "html": "markitdown", "htm": "markitdown",
+            "md": "markitdown", "txt": "texto_plano", "json": "json_directo",
+        }.get(fmt, "texto_plano" if not doc.ruta_archivo else fmt)
+
+    @staticmethod
+    def _segmentar_texto(texto: str) -> list[dict]:
+        """Divide el texto en segmentos folio/sección usando encabezados del markdown (FOLIO, #)."""
+        import re
+        segmentos = []
+        pos_actual = 0
+        nombre_actual = "Inicio"
+        lineas = texto.splitlines(keepends=True)
+        for linea in lineas:
+            m = re.match(r"^\s*(?:#+\s*)?\*{0,2}\s*((?:FOLIO|FS\.?|Fº)\s+[A-Za-z0-9\.\-]{1,10})\s*[:\.]?", linea, re.IGNORECASE)
+            if m:
+                nombre_actual = m.group(1).strip()
+            _inicio = pos_actual
+            pos_actual += len(linea)
+            segmentos.append({"nombre": nombre_actual, "inicio": _inicio, "fin": pos_actual})
+        # También encabezados markdown genéricos
+        if not any(re.search(r"FOLIO", s["nombre"], re.I) for s in segmentos):
+            segmentos = []
+            pos_actual = 0
+            nombre_actual = "Inicio"
+            for linea in lineas:
+                m = re.match(r"^\s*#{1,6}\s+(.+)$", linea)
+                if m:
+                    nombre_actual = m.group(1).strip()
+                seg = {"nombre": nombre_actual, "inicio": pos_actual, "fin": pos_actual + len(linea)}
+                pos_actual += len(linea)
+                segmentos.append(seg)
+        return segmentos
+
+    @staticmethod
+    def _asignar_segmentos(entidades: list[dict], texto: str, segmentos: list[dict]):
+        """Asigna a cada entidad el segmento (folio/sección) donde aparece."""
+        if not segmentos:
+            for ent in entidades:
+                ent.setdefault("segmento", None)
+            return
+        texto_lower = texto.lower()
+        for ent in entidades:
+            txt = ent.get("texto") or ""
+            pos = texto_lower.find(txt.lower()) if txt else -1
+            if pos < 0:
+                ctx = (ent.get("contexto") or "").strip()
+                # probar con fragmento del contexto (el texto normalizado
+                # puede diferir ligeramente del original)
+                for frag in [ctx[:60], ctx.strip("… .")]:
+                    if frag:
+                        pos = texto_lower.find(frag.lower())
+                        if pos >= 0:
+                            break
+            seg_nombre = None
+            if pos >= 0:
+                for seg in segmentos:
+                    if seg["inicio"] <= pos < seg["fin"]:
+                        seg_nombre = seg["nombre"]
+                        break
+                if seg_nombre is None and segmentos:
+                    seg_nombre = segmentos[-1]["nombre"]
+            ent["segmento"] = seg_nombre
 
     def _persistir_entidades(self, session, documento_id: int, entidades: list[dict]) -> dict:
         from app.models.entidad_extraida import EntidadExtraida
@@ -156,6 +295,8 @@ class PipelineOrchestrator:
 
                 if existente:
                     existente.frecuencia = (existente.frecuencia or 0) + frecuencia_adicional
+                    if ent.get("segmento"):
+                        existente.segmento = ent["segmento"]
                     if confianza > (existente.confianza or 0):
                         existente.confianza = confianza
                     if ent.get("contexto"):
@@ -184,6 +325,7 @@ class PipelineOrchestrator:
                         frecuencia=frecuencia_adicional,
                         estrategias=json.dumps(ent.get("estrategias", []), ensure_ascii=False),
                         metadata_json=json.dumps(ent.get("metadata", {}), ensure_ascii=False),
+                        segmento=ent.get("segmento"),
                     )
                     session.add(instance)
                 contadores[tipo] = contadores.get(tipo, 0) + 1

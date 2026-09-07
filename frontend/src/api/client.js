@@ -202,4 +202,30 @@ export async function deleteDocumento(id) {
   return data;
 }
 
+async function downloadFile(url, params, filename, formato) {
+  const res = await API.get(url, { params, responseType: formato === 'csv' ? 'blob' : 'json' });
+  let blob;
+  let name = filename;
+  if (formato === 'csv') {
+    blob = new Blob([res.data], { type: 'text/csv;charset=utf-8' });
+  } else {
+    blob = new Blob([JSON.stringify(res.data, null, 2)], { type: 'application/json' });
+  }
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = name;
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+export function exportDocumento(documentoId, formato = 'json') {
+  return downloadFile(`/export/documento/${documentoId}`, { formato },
+    `documento_${documentoId}.${formato}`, formato);
+}
+
+export function exportProyecto(proyectoId) {
+  return downloadFile(`/export/proyecto/${proyectoId}`, {},
+    `proyecto_${proyectoId}.json`, 'json');
+}
+
 export default API;

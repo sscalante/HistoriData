@@ -184,6 +184,17 @@ def promover_entidad(entidad_id: int, db: Session = Depends(get_session)):
     return resultado
 
 
+def _vincular_curada(db: Session, texto: str, tipo: str, curada_id: int):
+    """Marca las entidades extraídas (texto, tipo) con el id de su versión curada."""
+    db.query(EntidadExtraida).filter(
+        EntidadExtraida.texto == texto,
+        EntidadExtraida.tipo == tipo,
+    ).update(
+        {"entidad_curada_tipo": tipo, "entidad_curada_id": curada_id},
+        synchronize_session=False,
+    )
+
+
 def _promover(texto: str, tipo: str, db: Session):
     if not texto:
         raise HTTPException(400, "Texto vacío")
@@ -200,7 +211,9 @@ def _promover(texto: str, tipo: str, db: Session):
             obj = models.Persona(nombre=nombre_completo, apellido=apellido)
             db.add(obj)
             db.flush()
+            _vincular_curada(db, texto, tipo, obj.id)
             return {"promovido": True, "tipo": tipo, "id": obj.id, "nombre": nombre_completo}
+        _vincular_curada(db, texto, tipo, existente.id)
         return {"promovido": False, "tipo": tipo, "id": existente.id, "nombre": nombre_completo, "motivo": "ya existe"}
 
     elif tipo == "lugar":
@@ -211,7 +224,9 @@ def _promover(texto: str, tipo: str, db: Session):
             obj = models.Lugar(nombre=texto)
             db.add(obj)
             db.flush()
+            _vincular_curada(db, texto, tipo, obj.id)
             return {"promovido": True, "tipo": tipo, "id": obj.id, "nombre": texto}
+        _vincular_curada(db, texto, tipo, existente.id)
         return {"promovido": False, "tipo": tipo, "id": existente.id, "nombre": texto, "motivo": "ya existe"}
 
     elif tipo == "institucion":
@@ -222,7 +237,9 @@ def _promover(texto: str, tipo: str, db: Session):
             obj = models.Institucion(nombre=texto)
             db.add(obj)
             db.flush()
+            _vincular_curada(db, texto, tipo, obj.id)
             return {"promovido": True, "tipo": tipo, "id": obj.id, "nombre": texto}
+        _vincular_curada(db, texto, tipo, existente.id)
         return {"promovido": False, "tipo": tipo, "id": existente.id, "nombre": texto, "motivo": "ya existe"}
 
     elif tipo == "evento":
@@ -233,7 +250,9 @@ def _promover(texto: str, tipo: str, db: Session):
             obj = models.Evento(titulo=texto)
             db.add(obj)
             db.flush()
+            _vincular_curada(db, texto, tipo, obj.id)
             return {"promovido": True, "tipo": tipo, "id": obj.id, "nombre": texto}
+        _vincular_curada(db, texto, tipo, existente.id)
         return {"promovido": False, "tipo": tipo, "id": existente.id, "nombre": texto, "motivo": "ya existe"}
 
     elif tipo == "concepto":
@@ -244,7 +263,9 @@ def _promover(texto: str, tipo: str, db: Session):
             obj = models.Concepto(termino=texto)
             db.add(obj)
             db.flush()
+            _vincular_curada(db, texto, tipo, obj.id)
             return {"promovido": True, "tipo": tipo, "id": obj.id, "nombre": texto}
+        _vincular_curada(db, texto, tipo, existente.id)
         return {"promovido": False, "tipo": tipo, "id": existente.id, "nombre": texto, "motivo": "ya existe"}
 
     elif tipo == "cargo":
@@ -255,7 +276,9 @@ def _promover(texto: str, tipo: str, db: Session):
             obj = models.Cargo(nombre=texto)
             db.add(obj)
             db.flush()
+            _vincular_curada(db, texto, tipo, obj.id)
             return {"promovido": True, "tipo": tipo, "id": obj.id, "nombre": texto}
+        _vincular_curada(db, texto, tipo, existente.id)
         return {"promovido": False, "tipo": tipo, "id": existente.id, "nombre": texto, "motivo": "ya existe"}
 
     elif tipo == "fecha":
@@ -266,7 +289,9 @@ def _promover(texto: str, tipo: str, db: Session):
             obj = models.Fecha(texto=texto)
             db.add(obj)
             db.flush()
+            _vincular_curada(db, texto, tipo, obj.id)
             return {"promovido": True, "tipo": tipo, "id": obj.id, "nombre": texto}
+        _vincular_curada(db, texto, tipo, existente.id)
         return {"promovido": False, "tipo": tipo, "id": existente.id, "nombre": texto, "motivo": "ya existe"}
 
     else:

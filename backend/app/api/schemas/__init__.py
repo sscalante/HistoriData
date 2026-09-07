@@ -10,6 +10,8 @@ from app.api.schemas.etiqueta import EtiquetaCreate, EtiquetaResponse
 from app.api.schemas.relacion import RelacionCreate, RelacionResponse
 from app.api.schemas.nota import NotaCreate, NotaResponse
 from app.api.schemas.documento import DocumentoCreate, DocumentoResponse
+from app.api.schemas.cargo import CargoCreate, CargoResponse
+from app.api.schemas.fecha import FechaCreate, FechaResponse
 
 __all__ = [
     "PersonaCreate", "PersonaResponse",
@@ -24,4 +26,6 @@ __all__ = [
     "RelacionCreate", "RelacionResponse",
     "NotaCreate", "NotaResponse",
     "DocumentoCreate", "DocumentoResponse",
+    "CargoCreate", "CargoResponse",
+    "FechaCreate", "FechaResponse",
 ]

@@ -15,4 +15,9 @@ class EntidadExtraida(Base):
     frecuencia = Column(Integer, default=1)
     estrategias = Column(Text, nullable=True)
     metadata_json = Column(Text, nullable=True)
+    # Segmento del documento donde aparece (folio/sección/%-posición)
+    segmento = Column(String(255), nullable=True)
+    # Trazabilidad hacia catálogo curado tras promoción
+    entidad_curada_tipo = Column(String(50), nullable=True)
+    entidad_curada_id = Column(Integer, nullable=True)
     creado = Column(DateTime, server_default=func.now())

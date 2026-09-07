@@ -7,3 +7,5 @@ python-multipart>=0.0.5
 spacy>=3.8.0
 rapidfuzz>=3.11.0
 pdf-inspector>=1.14.1
+markitdown[pdf,docx]>=0.1.5
+pytesseract>=0.3.13

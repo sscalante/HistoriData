@@ -11,6 +11,7 @@ import Feedback from './pages/Feedback';
 import KBModules from './pages/KBModules';
 import Relaciones from './pages/Relaciones';
 import Crud from './pages/Crud';
+import Exportar from './pages/Exportar';
 
 export default function App() {
   return (
@@ -28,6 +29,7 @@ export default function App() {
               <Route path="/feedback" element={<Feedback />} />
               <Route path="/kb" element={<KBModules />} />
               <Route path="/crud" element={<Crud />} />
+              <Route path="/exportar" element={<Exportar />} />
             </Route>
           </Routes>
         </DocumentProvider>

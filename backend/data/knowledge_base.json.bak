@@ -1,0 +1,828 @@
+{
+  "tratamientos": [
+    "Don",
+    "Doña",
+    "Doctor",
+    "Doctora",
+    "Señor",
+    "Señora",
+    "Profesor",
+    "Profesora",
+    "Ingeniero",
+    "Ingeniera",
+    "Licenciado",
+    "Licenciada",
+    "Arquitecto",
+    "Arquitecta",
+    "Reverendo",
+    "Reverenda",
+    "Ilustrísimo",
+    "Ilustrísima",
+    "Señoría",
+    "Majestad",
+    "Alteza",
+    "Excelencia",
+    "Monseñor",
+    "Obispo",
+    "Arzobispo",
+    "Canciller",
+    "Magistrado",
+    "Magistrada",
+    "Embajador",
+    "Embajadora",
+    "Cónsul",
+    "Capitán",
+    "Capitana",
+    "Teniente",
+    "Comandante",
+    "Coronel",
+    "Coronela",
+    "General",
+    "Marqués",
+    "Marquesa",
+    "Conde",
+    "Condesa",
+    "Duque",
+    "Duquesa",
+    "Barón",
+    "Baronesa",
+    "Padre",
+    "Madre",
+    "Hermano",
+    "Hermana"
+  ],
+  "cargos": {
+    "Presidente": {
+      "variantes": [
+        "presidente",
+        "presidenta"
+      ],
+      "ambito": "político"
+    },
+    "Ministro": {
+      "variantes": [
+        "ministro",
+        "ministra"
+      ],
+      "ambito": "político"
+    },
+    "Secretario": {
+      "variantes": [
+        "secretario",
+        "secretaria"
+      ],
+      "ambito": "administrativo"
+    },
+    "Director": {
+      "variantes": [
+        "director",
+        "directora"
+      ],
+      "ambito": "administrativo"
+    },
+    "Decano": {
+      "variantes": [
+        "decano",
+        "decana"
+      ],
+      "ambito": "académico"
+    },
+    "Rector": {
+      "variantes": [
+        "rector",
+        "rectora"
+      ],
+      "ambito": "académico"
+    },
+    "Catedrático": {
+      "variantes": [
+        "catedrático",
+        "catedrática",
+        "profesor",
+        "profesora"
+      ],
+      "ambito": "académico"
+    },
+    "Juez": {
+      "variantes": [
+        "juez",
+        "jueza",
+        "magistrado",
+        "magistrada"
+      ],
+      "ambito": "judicial"
+    },
+    "Fiscal": {
+      "variantes": [
+        "fiscal"
+      ],
+      "ambito": "judicial"
+    },
+    "Alcalde": {
+      "variantes": [
+        "alcalde",
+        "alcaldesa"
+      ],
+      "ambito": "municipal"
+    },
+    "Gobernador": {
+      "variantes": [
+        "gobernador",
+        "gobernadora"
+      ],
+      "ambito": "regional"
+    },
+    "Embajador": {
+      "variantes": [
+        "embajador",
+        "embajadora"
+      ],
+      "ambito": "diplomático"
+    },
+    "Cónsul": {
+      "variantes": [
+        "cónsul"
+      ],
+      "ambito": "diplomático"
+    },
+    "Capitán": {
+      "variantes": [
+        "capitán",
+        "capitana"
+      ],
+      "ambito": "militar"
+    },
+    "Comandante": {
+      "variantes": [
+        "comandante"
+      ],
+      "ambito": "militar"
+    },
+    "Coronel": {
+      "variantes": [
+        "coronel",
+        "coronela"
+      ],
+      "ambito": "militar"
+    },
+    "General": {
+      "variantes": [
+        "general"
+      ],
+      "ambito": "militar"
+    },
+    "Almirante": {
+      "variantes": [
+        "almirante"
+      ],
+      "ambito": "militar"
+    },
+    "Ingeniero": {
+      "variantes": [
+        "ingeniero",
+        "ingeniera"
+      ],
+      "ambito": "técnico"
+    },
+    "Médico": {
+      "variantes": [
+        "médico",
+        "médica",
+        "doctor",
+        "doctora"
+      ],
+      "ambito": "salud"
+    },
+    "Arquitecto": {
+      "variantes": [
+        "arquitecto",
+        "arquitecta"
+      ],
+      "ambito": "técnico"
+    },
+    "Abogado": {
+      "variantes": [
+        "abogado",
+        "abogada"
+      ],
+      "ambito": "legal"
+    },
+    "Notario": {
+      "variantes": [
+        "notario",
+        "notaria",
+        "escribano",
+        "escribana"
+      ],
+      "ambito": "legal"
+    },
+    "Mercader": {
+      "variantes": [
+        "mercader",
+        "comerciante",
+        "traficante"
+      ],
+      "ambito": "comercio"
+    },
+    "Artesano": {
+      "variantes": [
+        "artesano",
+        "artesana"
+      ],
+      "ambito": "oficios"
+    },
+    "Labrador": {
+      "variantes": [
+        "labrador",
+        "labradora",
+        "campesino",
+        "campesina"
+      ],
+      "ambito": "agricultura"
+    },
+    "Obrero": {
+      "variantes": [
+        "obrero",
+        "obrera"
+      ],
+      "ambito": "industria"
+    }
+  },
+  "personas_conocidas": {
+    "Simón Bolívar": {
+      "variantes": [
+        "Bolivar",
+        "El Libertador"
+      ],
+      "cargos": [
+        "Presidente"
+      ],
+      "eventos": [
+        "Independencia"
+      ]
+    },
+    "José de San Martín": {
+      "variantes": [
+        "San Martin"
+      ],
+      "cargos": [
+        "General"
+      ],
+      "eventos": [
+        "Independencia del Perú"
+      ]
+    },
+    "Antonio José de Sucre": {
+      "variantes": [
+        "Sucre"
+      ],
+      "cargos": [
+        "General",
+        "Presidente"
+      ],
+      "eventos": [
+        "Batalla de Ayacucho"
+      ]
+    },
+    "Francisco de Paula Santander": {
+      "variantes": [
+        "Santander"
+      ],
+      "cargos": [
+        "Vicepresidente",
+        "Presidente"
+      ],
+      "eventos": [
+        "Independencia de la Gran Colombia"
+      ]
+    },
+    "Bernardo O'Higgins": {
+      "variantes": [
+        "O'Higgins"
+      ],
+      "cargos": [
+        "Director Supremo"
+      ],
+      "eventos": [
+        "Independencia de Chile"
+      ]
+    },
+    "José Gervasio Artigas": {
+      "variantes": [
+        "Artigas"
+      ],
+      "cargos": [
+        "Protector"
+      ],
+      "eventos": [
+        "Revolución de Mayo"
+      ]
+    },
+    "Miguel Hidalgo": {
+      "variantes": [
+        "Hidalgo"
+      ],
+      "cargos": [
+        "Cura"
+      ],
+      "eventos": [
+        "Independencia de México"
+      ]
+    },
+    "Agustín de Iturbide": {
+      "variantes": [
+        "Iturbide"
+      ],
+      "cargos": [
+        "Emperador"
+      ],
+      "eventos": [
+        "Independencia de México"
+      ]
+    },
+    "Manuela Sáenz": {
+      "variantes": [
+        "Sáenz",
+        "Manuelita"
+      ],
+      "cargos": [],
+      "eventos": [
+        "Independencia"
+      ]
+    },
+    "Francisco de Miranda": {
+      "variantes": [
+        "Miranda"
+      ],
+      "cargos": [
+        "General"
+      ],
+      "eventos": [
+        "Independencia de Venezuela"
+      ]
+    }
+  },
+  "lugares": {
+    "Bogotá": {
+      "tipo": "ciudad",
+      "region": "Colombia"
+    },
+    "Quito": {
+      "tipo": "ciudad",
+      "region": "Ecuador"
+    },
+    "Lima": {
+      "tipo": "ciudad",
+      "region": "Perú"
+    },
+    "Caracas": {
+      "tipo": "ciudad",
+      "region": "Venezuela"
+    },
+    "Buenos Aires": {
+      "tipo": "ciudad",
+      "region": "Argentina"
+    },
+    "Santiago": {
+      "tipo": "ciudad",
+      "region": "Chile"
+    },
+    "México": {
+      "tipo": "ciudad",
+      "region": "México"
+    },
+    "Popayán": {
+      "tipo": "ciudad",
+      "region": "Colombia"
+    },
+    "Cartagena": {
+      "tipo": "ciudad",
+      "region": "Colombia"
+    },
+    "Cúcuta": {
+      "tipo": "ciudad",
+      "region": "Colombia"
+    },
+    "Angostura": {
+      "tipo": "ciudad",
+      "region": "Venezuela"
+    },
+    "Boyacá": {
+      "tipo": "región",
+      "region": "Colombia"
+    },
+    "Pichincha": {
+      "tipo": "montaña",
+      "region": "Ecuador"
+    },
+    "Junín": {
+      "tipo": "región",
+      "region": "Perú"
+    },
+    "Ayacucho": {
+      "tipo": "región",
+      "region": "Perú"
+    },
+    "Carabobo": {
+      "tipo": "región",
+      "region": "Venezuela"
+    }
+  },
+  "instituciones": {
+    "Congreso de Angostura": {
+      "tipo": "legislativo"
+    },
+    "Congreso de Cúcuta": {
+      "tipo": "legislativo"
+    },
+    "Cortes de Cádiz": {
+      "tipo": "legislativo"
+    },
+    "Real Audiencia": {
+      "tipo": "judicial"
+    },
+    "Consejo de Indias": {
+      "tipo": "administrativo"
+    },
+    "Casa de Contratación": {
+      "tipo": "comercial"
+    },
+    "Virreinato de Nueva Granada": {
+      "tipo": "territorial"
+    },
+    "Virreinato del Perú": {
+      "tipo": "territorial"
+    },
+    "Capitanía General de Venezuela": {
+      "tipo": "militar"
+    }
+  },
+  "eventos_historicos": [
+    "Independencia",
+    "Batalla de Boyacá",
+    "Batalla de Carabobo",
+    "Batalla de Pichincha",
+    "Batalla de Junín",
+    "Batalla de Ayacucho",
+    "Grito de Independencia",
+    "Revolución de Mayo",
+    "Tratado de Córdoba",
+    "Constitución de Cádiz",
+    "Congreso de Angostura",
+    "Congreso de Cúcuta",
+    "Guerra a Muerte",
+    "Reconquista",
+    "Patria Boba",
+    "Emancipación"
+  ],
+  "palabras_clave_eventos": [
+    "batalla",
+    "guerra",
+    "revolución",
+    "independencia",
+    "tratado",
+    "conquista",
+    "rebelión",
+    "sublevación",
+    "combate",
+    "toma",
+    "sitio",
+    "asalto",
+    "campaña",
+    "expedición",
+    "paz",
+    "acuerdo",
+    "constitución",
+    "acta",
+    "manifiesto",
+    "movimiento",
+    "alzamiento",
+    "congreso",
+    "decreto",
+    "proclamación",
+    "revuelta",
+    "insurrección",
+    "levantamiento",
+    "reforma",
+    "conspiración",
+    "asedio",
+    "defensa",
+    "rendición",
+    "masacre",
+    "execión",
+    "juicio",
+    "proceso",
+    "fusilamiento",
+    "deportación",
+    "exilio",
+    "refundación"
+  ],
+  "conceptos_historicos": [
+    "soberanía",
+    "independencia",
+    "libertad",
+    "república",
+    "democracia",
+    "constitución",
+    "ciudadanía",
+    "derechos",
+    "patria",
+    "nación",
+    "imperio",
+    "monarquía",
+    "oligarquía",
+    "aristocracia",
+    "tiranía",
+    "dictadura",
+    "federalismo",
+    "centralismo",
+    "unitarismo",
+    "liberalismo",
+    "conservadurismo",
+    "socialismo",
+    "anarquismo",
+    "nacionalismo",
+    "internacionalismo",
+    "colonialismo",
+    "imperialismo",
+    "abolición",
+    "esclavitud",
+    "servidumbre",
+    "feudalismo",
+    "ilustración",
+    "racionalismo",
+    "positivismo",
+    "romanticismo",
+    "modernización",
+    "industrialización",
+    "urbanización",
+    "reforma",
+    "contrarreforma",
+    "laicismo",
+    " secularización",
+    "ciudadanía",
+    "sufragio",
+    "representación",
+    "parlamentarismo",
+    "presidencialismo",
+    "federalismo",
+    "autonomismo",
+    "diplomacia",
+    "neutralidad",
+    "alianza",
+    "tratado",
+    "arancel",
+    "proteccionismo",
+    "librecambismo",
+    "arqueología",
+    "antropología",
+    "historiografía",
+    "identidad",
+    "memoria",
+    "patrimonio",
+    "caudillismo",
+    "patriota",
+    "realista",
+    "independentista",
+    "emancipación",
+    "virreinato",
+    "colonia"
+  ],
+  "verbos_historicos": {
+    "gobierno": [
+      "gobernó",
+      "administró",
+      "presidió",
+      "lideró",
+      "dirigió"
+    ],
+    "militar": [
+      "luchó",
+      "combatió",
+      "defendió",
+      "atacó",
+      "resistió",
+      "rendición"
+    ],
+    "diplomacia": [
+      "negoció",
+      "trató",
+      "acordó",
+      "firmó",
+      "ratificó"
+    ],
+    "jurídico": [
+      "dictó",
+      "sancionó",
+      "promulgó",
+      "decretó",
+      "legisló"
+    ],
+    "intelectual": [
+      "escribió",
+      "publicó",
+      "argumentó",
+      "propuso",
+      "criticó"
+    ],
+    "económico": [
+      "comerció",
+      "exportó",
+      "importó",
+      "produjo",
+      "extrajo"
+    ],
+    "social": [
+      "organizó",
+      "movilizó",
+      "protestó",
+      "rebeló",
+      "insurgió"
+    ]
+  },
+  "formas_coloniales": {
+    "Yndias": "Indias",
+    "Yglesia": "Iglesia",
+    "Xpoval": "Cristóbal",
+    "Phelipe": "Felipe",
+    "Joan": "Juan",
+    "Joseph": "José",
+    "Xptobal": "Cristóbal",
+    "Thesoro": "Tesoro",
+    "Cappitan": "Capitán",
+    "Gouernador": "Gobernador",
+    "auer": "ahora",
+    "aora": "ahora",
+    "dixo": "dijo",
+    "escriuano": "escribano"
+  },
+  "sinonimos": {
+    "patriota": [
+      "independentista",
+      "rebelde",
+      "insurgente"
+    ],
+    "realista": [
+      "español",
+      "monárquico",
+      "godo"
+    ],
+    "independencia": [
+      "emancipación",
+      "liberación",
+      "separación"
+    ],
+    "batalla": [
+      "combate",
+      "acción",
+      "encuentro"
+    ],
+    "guerra": [
+      "conflicto",
+      "enfrentamiento",
+      "lucha"
+    ],
+    "revolución": [
+      "insurrección",
+      "levantamiento",
+      "sublevación"
+    ]
+  },
+  "abreviaturas": {
+    "D.": "Don",
+    "Dª": "Doña",
+    "Dr.": "Doctor",
+    "Dra.": "Doctora",
+    "Prof.": "Profesor",
+    "Profª": "Profesora",
+    "Ing.": "Ingeniero",
+    "Lic.": "Licenciado",
+    "Arq.": "Arquitecto",
+    "t.": "tom",
+    "p.": "página",
+    "pp.": "páginas",
+    "vol.": "volumen",
+    "núm.": "número",
+    "n.": "nacimiento",
+    "m.": "muerte",
+    "s.": "siglo",
+    "ss.": "siglos",
+    "ibid.": "ibidem",
+    "op. cit.": "opere citato",
+    "et al.": "et alii",
+    "etc.": "et cetera",
+    "cf.": "confer",
+    "vid.": "vide",
+    "fl.": "floruit"
+  },
+  "palabras_clave_contexto": {
+    "persona": [
+      "don",
+      "señor",
+      "señora",
+      "doctor",
+      "doctora",
+      "profesor",
+      "ingenieur",
+      "padre",
+      "madre"
+    ],
+    "lugar": [
+      "ciudad",
+      "villa",
+      "pueblo",
+      "provincia",
+      "región",
+      "país",
+      "nación",
+      "territorio",
+      "isla",
+      "montaña",
+      "río",
+      "valle"
+    ],
+    "institucion": [
+      "universidad",
+      "colegio",
+      "instituto",
+      "ministerio",
+      "consejo",
+      "tribunal",
+      "banco",
+      "compañía"
+    ],
+    "evento": [
+      "batalla",
+      "guerra",
+      "revolución",
+      "tratado",
+      "congreso",
+      "decreto",
+      "reforma",
+      "levantaiento"
+    ],
+    "cargo": [
+      "nombrado",
+      "ejerció",
+      "cargo",
+      "nombramiento",
+      "designado",
+      "electo",
+      "ascendido"
+    ],
+    "concepto": [
+      "derecho",
+      "ley",
+      "principio",
+      "idea",
+      "doctrina",
+      "teoría",
+      "sistema",
+      "régimen"
+    ],
+    "fecha": [
+      "año",
+      "fecha",
+      "período",
+      "época",
+      "siglo",
+      "década",
+      "mes",
+      "día"
+    ]
+  },
+  "aprendido": {},
+  "descartados": {
+    "tacón": {
+      "tipos": [
+        "lugar"
+      ],
+      "frecuencia": 1
+    },
+    "don miguel tacón capitán": {
+      "tipos": [
+        "persona"
+      ],
+      "frecuencia": 1
+    },
+    "general de popayán": {
+      "tipos": [
+        "persona"
+      ],
+      "frecuencia": 1
+    },
+    "montufar": {
+      "tipos": [
+        "lugar"
+      ],
+      "frecuencia": 2
+    },
+    "teniente coronel don carlos montufar": {
+      "tipos": [
+        "lugar"
+      ],
+      "frecuencia": 1
+    }
+  },
+  "descripcion": "Módulo de apoyo para el estudio de la era independentista latinoamericana (1810-1830)"
+}

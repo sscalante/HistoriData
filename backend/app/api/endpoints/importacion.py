@@ -19,11 +19,14 @@ def health():
     return {"status": "ok", "project": "HistoriData", "version": "0.3"}
 
 
+EXTENSIONES_PERMITIDAS = (".doc", ".docx", ".txt", ".json", ".pdf", ".md", ".pptx", ".xlsx", ".html", ".htm")
+
+
 @router.post("/upload")
 async def upload_documento(file: UploadFile = File(...)):
     ext = Path(file.filename).suffix.lower()
-    if ext not in (".doc", ".docx", ".txt", ".json", ".pdf"):
-        raise HTTPException(400, detail="Solo .doc, .docx, .txt, .json, .pdf")
+    if ext not in EXTENSIONES_PERMITIDAS:
+        raise HTTPException(400, detail="Formato no soportado. Permitidos: " + ", ".join(EXTENSIONES_PERMITIDAS))
 
     ruta = DATA_PATH / "uploads" / file.filename
     ruta.parent.mkdir(parents=True, exist_ok=True)

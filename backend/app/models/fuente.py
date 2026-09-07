@@ -37,3 +37,4 @@ class Fuente(Base):
     etiquetas = relationship("Etiqueta", secondary="fuente_etiqueta", back_populates="fuentes")
     autores = relationship("Autor", secondary="fuente_autor", back_populates="fuentes")
     notas_documento = relationship("Nota", back_populates="fuente", cascade="all, delete-orphan")
+    documentos = relationship("Documento", foreign_keys="Documento.fuente_id")

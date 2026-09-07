@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { ScrollText, LayoutDashboard, Upload, Cpu, Database, MessageSquare, Layers, GitMerge, FileStack } from 'lucide-react';
+import { ScrollText, LayoutDashboard, Upload, Cpu, Database, MessageSquare, Layers, GitMerge, FileStack, Download, X } from 'lucide-react';
 
 const links = [
   { to: '/', label: 'Inicio', icon: LayoutDashboard },
@@ -11,6 +11,7 @@ const links = [
   { to: '/feedback', label: 'Feedback', icon: MessageSquare },
   { to: '/kb', label: 'Base Conocimiento', icon: Layers },
   { to: '/crud', label: 'Registros', icon: FileStack },
+  { to: '/exportar', label: 'Exportar', icon: Download },
 ];
 
 export default function Sidebar({ open, onClose }) {
