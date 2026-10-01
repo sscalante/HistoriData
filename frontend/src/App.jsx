@@ -12,7 +12,7 @@ import KBModules from './pages/KBModules';
 import Relaciones from './pages/Relaciones';
 import Crud from './pages/Crud';
 import Exportar from './pages/Exportar';
-
+import Modelos from './pages/Modelos';
 export default function App() {
   return (
     <BrowserRouter>
@@ -30,6 +30,7 @@ export default function App() {
               <Route path="/kb" element={<KBModules />} />
               <Route path="/crud" element={<Crud />} />
               <Route path="/exportar" element={<Exportar />} />
+              <Route path="/modelos" element={<Modelos />} />
             </Route>
           </Routes>
         </DocumentProvider>

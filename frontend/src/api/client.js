@@ -97,6 +97,11 @@ export async function deleteExtractedEntity(id) {
   return data;
 }
 
+export async function createEntidadExtraida(payload) {
+  const { data } = await API.post('/entidades-extraidas', payload);
+  return data;
+}
+
 export async function promoteEntity(texto, tipo) {
   const { data } = await API.post('/entidades-extraidas/promover', null, { params: { texto, tipo } });
   return data;
@@ -162,6 +167,11 @@ export async function deleteProyecto(id) {
   return data;
 }
 
+export async function asignarDocumentoAProyecto(proyectoId, documentoId) {
+  const { data } = await API.post(`/proyectos/${proyectoId}/asignar-documento/${documentoId}`);
+  return data;
+}
+
 export async function getRelaciones(params = {}) {
   const { data } = await API.get('/relaciones/', { params });
   return data;
@@ -197,23 +207,32 @@ export async function getDocumentos(params = {}) {
   return data;
 }
 
+export async function createDocumento(payload) {
+  const { data } = await API.post('/documentos/', payload);
+  return data;
+}
+
 export async function deleteDocumento(id) {
   const { data } = await API.delete(`/documentos/${id}`);
   return data;
 }
 
 async function downloadFile(url, params, filename, formato) {
-  const res = await API.get(url, { params, responseType: formato === 'csv' ? 'blob' : 'json' });
+  const isJson = formato === 'json';
+  const res = await API.get(url, { params, responseType: isJson ? 'json' : 'blob' });
   let blob;
-  let name = filename;
-  if (formato === 'csv') {
-    blob = new Blob([res.data], { type: 'text/csv;charset=utf-8' });
-  } else {
+  if (isJson) {
     blob = new Blob([JSON.stringify(res.data, null, 2)], { type: 'application/json' });
+  } else {
+    const tipos = {
+      csv: 'text/csv;charset=utf-8',
+      cypher: 'text/plain;charset=utf-8',
+    };
+    blob = new Blob([res.data], { type: tipos[formato] || 'text/plain;charset=utf-8' });
   }
   const link = document.createElement('a');
   link.href = URL.createObjectURL(blob);
-  link.download = name;
+  link.download = filename;
   link.click();
   URL.revokeObjectURL(link.href);
 }
@@ -226,6 +245,11 @@ export function exportDocumento(documentoId, formato = 'json') {
 export function exportProyecto(proyectoId) {
   return downloadFile(`/export/proyecto/${proyectoId}`, {},
     `proyecto_${proyectoId}.json`, 'json');
+}
+
+export function exportDocumentoNeo4j(documentoId) {
+  return downloadFile(`/export/neo4j/documento/${documentoId}`, {},
+    `documento_${documentoId}.cypher`, 'cypher');
 }
 
 export default API;

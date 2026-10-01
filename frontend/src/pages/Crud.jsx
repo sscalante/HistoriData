@@ -1,10 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
 import {
   getNotas, createNota, deleteNota,
-  getDocumentos, deleteDocumento,
+  getDocumentos, deleteDocumento, updateEntity,
   getRelaciones, createRelacion, deleteRelacion,
+  getProyectos, asignarDocumentoAProyecto,
 } from '../api/client';
-import { FileText, GitMerge, StickyNote, Plus, Trash2, X } from 'lucide-react';
+import { FileText, GitMerge, StickyNote, Plus, Trash2, X, Pencil, Save } from 'lucide-react';
 
 const TABS = [
   { key: 'notas', label: 'Notas', icon: StickyNote },
@@ -17,6 +18,7 @@ export default function CrudPage() {
   const [notas, setNotas] = useState([]);
   const [relaciones, setRelaciones] = useState([]);
   const [documentos, setDocumentos] = useState([]);
+  const [proyectos, setProyectos] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [showForm, setShowForm] = useState(false);
@@ -25,14 +27,16 @@ export default function CrudPage() {
     setLoading(true);
     setError(null);
     try {
-      const [n, r, d] = await Promise.all([
+      const [n, r, d, p] = await Promise.all([
         getNotas({ per_page: 100 }).catch(() => []),
         getRelaciones({ per_page: 100 }).catch(() => []),
         getDocumentos({ per_page: 100 }).catch(() => []),
+        getProyectos().catch(() => []),
       ]);
       setNotas(Array.isArray(n) ? n : []);
       setRelaciones(Array.isArray(r) ? r : []);
       setDocumentos(Array.isArray(d) ? d : []);
+      setProyectos(Array.isArray(p) ? p : []);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -81,7 +85,7 @@ export default function CrudPage() {
       <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
         {tab === 'notas' && <NotasTable notas={notas} onDelete={async (id) => { await deleteNota(id); fetchAll(); }} />}
         {tab === 'relaciones' && <RelacionesTable relaciones={relaciones} onDelete={async (id) => { await deleteRelacion(id); fetchAll(); }} />}
-        {tab === 'documentos' && <DocumentosTable documentos={documentos} onDelete={async (id) => { await deleteDocumento(id); fetchAll(); }} />}
+        {tab === 'documentos' && <DocumentosTable documentos={documentos} proyectos={proyectos} onDelete={async (id) => { await deleteDocumento(id); fetchAll(); }} onUpdated={fetchAll} />}
       </div>
     </div>
   );
@@ -241,39 +245,155 @@ function RelacionesTable({ relaciones, onDelete }) {
   );
 }
 
-function DocumentosTable({ documentos, onDelete }) {
+const FICHA_CAMPOS = [
+  ['signatura', 'Signatura'],
+  ['fondo', 'Fondo'],
+  ['coleccion', 'Colección'],
+  ['serie', 'Serie'],
+  ['legajo', 'Legajo'],
+  ['expediente', 'Expediente'],
+  ['folio_inicio', 'Folio inicio'],
+  ['folio_fin', 'Folio fin'],
+  ['repositorio', 'Repositorio'],
+  ['fecha_documento', 'Fecha documento'],
+  ['lugar_expedicion', 'Lugar expedición'],
+  ['tipo_documental', 'Tipo documental'],
+  ['idioma', 'Idioma'],
+  ['soporte', 'Soporte'],
+];
+
+function DocumentosTable({ documentos, proyectos = [], onDelete, onUpdated }) {
+  const [editando, setEditando] = useState(null);
+  const [form, setForm] = useState({});
+  const [guardando, setGuardando] = useState(false);
+  const [asignando, setAsignando] = useState(null);
+
   if (documentos.length === 0) return <EmptyState icon={FileText} text="No hay documentos" />;
+
+  const nombreProyecto = (id) => proyectos.find(p => p.id === id)?.nombre || '';
+
+  const asignar = async (doc, proyectoId) => {
+    setAsignando(doc.id);
+    try {
+      if (proyectoId === '') {
+        await updateEntity('documentos', doc.id, { ...doc, proyecto_id: null });
+      } else {
+        await asignarDocumentoAProyecto(Number(proyectoId), doc.id);
+      }
+      if (onUpdated) onUpdated();
+    } catch (err) {
+      alert(err.response?.data?.detail || err.message);
+    } finally {
+      setAsignando(null);
+    }
+  };
+
+  const abrirEditor = (doc) => {
+    const inicial = {};
+    for (const [k] of FICHA_CAMPOS) inicial[k] = doc[k] ?? '';
+    inicial.nombre = doc.nombre || '';
+    setForm(inicial);
+    setEditando(doc);
+  };
+
+  const guardar = async () => {
+    if (!editando) return;
+    setGuardando(true);
+    try {
+      const payload = { ...form };
+      for (const k of Object.keys(payload)) if (payload[k] === '') payload[k] = null;
+      await updateEntity('documentos', editando.id, payload);
+      setEditando(null);
+      if (onUpdated) onUpdated();
+    } catch (err) {
+      alert(err.response?.data?.detail || err.message);
+    } finally {
+      setGuardando(false);
+    }
+  };
+
+  const inputCls = 'w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-400';
+
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm">
-        <thead className="bg-slate-50 border-b border-slate-200">
-          <tr>
-            <th className="px-4 py-3 text-left font-medium text-slate-500">ID</th>
-            <th className="px-4 py-3 text-left font-medium text-slate-500">Nombre</th>
-            <th className="px-4 py-3 text-left font-medium text-slate-500">Estado</th>
-            <th className="px-4 py-3 text-left font-medium text-slate-500">Creado</th>
-            <th className="px-4 py-3 text-right font-medium text-slate-500">Acción</th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-slate-100">
-          {documentos.map((d) => (
-            <tr key={d.id} className="hover:bg-slate-50">
-              <td className="px-4 py-3 text-slate-400">{d.id}</td>
-              <td className="px-4 py-3 text-slate-800">{d.nombre}</td>
-              <td className="px-4 py-3">
-                <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${d.procesado ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-500'}`}>
-                  {d.procesado ? 'Procesado' : 'Pendiente'}
-                </span>
-              </td>
-              <td className="px-4 py-3 text-slate-400 text-xs">{d.creado ? new Date(d.creado).toLocaleDateString() : '-'}</td>
-              <td className="px-4 py-3 text-right">
-                <button onClick={() => onDelete(d.id)} className="p-1.5 text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"><Trash2 className="w-4 h-4" /></button>
-              </td>
+    <>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead className="bg-slate-50 border-b border-slate-200">
+            <tr>
+              <th className="px-4 py-3 text-left font-medium text-slate-500">ID</th>
+              <th className="px-4 py-3 text-left font-medium text-slate-500">Nombre</th>
+              <th className="px-4 py-3 text-left font-medium text-slate-500">Signatura</th>
+              <th className="px-4 py-3 text-left font-medium text-slate-500">Proyecto</th>
+              <th className="px-4 py-3 text-left font-medium text-slate-500">Estado</th>
+              <th className="px-4 py-3 text-left font-medium text-slate-500">Creado</th>
+              <th className="px-4 py-3 text-right font-medium text-slate-500">Acciones</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+          </thead>
+          <tbody className="divide-y divide-slate-100">
+            {documentos.map((d) => (
+              <tr key={d.id} className="hover:bg-slate-50">
+                <td className="px-4 py-3 text-slate-400">{d.id}</td>
+                <td className="px-4 py-3 text-slate-800">{d.nombre}</td>
+                <td className="px-4 py-3 text-slate-500 text-xs">{d.signatura || d.legajo || '-'}</td>
+                <td className="px-4 py-3">
+                  <select
+                    value={d.proyecto_id ?? ''}
+                    disabled={asignando === d.id}
+                    onChange={(e) => asignar(d, e.target.value)}
+                    className="px-2 py-1 border border-slate-200 rounded-lg text-xs bg-white focus:outline-none focus:ring-2 focus:ring-amber-400 disabled:opacity-50"
+                  >
+                    <option value="">— Sin proyecto —</option>
+                    {proyectos.map((p) => <option key={p.id} value={p.id}>{p.nombre}</option>)}
+                  </select>
+                </td>
+                <td className="px-4 py-3">
+                  <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${d.procesado ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-500'}`}>
+                    {d.procesado ? 'Procesado' : 'Pendiente'}
+                  </span>
+                </td>
+                <td className="px-4 py-3 text-slate-400 text-xs">{d.creado ? new Date(d.creado).toLocaleDateString() : '-'}</td>
+                <td className="px-4 py-3 text-right">
+                  <button onClick={() => abrirEditor(d)} title="Editar ficha archivística" className="p-1.5 text-amber-500 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-colors"><Pencil className="w-4 h-4" /></button>
+                  <button onClick={() => onDelete(d.id)} className="p-1.5 text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"><Trash2 className="w-4 h-4" /></button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {editando && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-xl shadow-xl w-full max-w-2xl">
+            <div className="flex items-center justify-between p-4 border-b border-slate-200">
+              <div>
+                <h3 className="font-semibold text-slate-800">Ficha archivística</h3>
+                <p className="text-xs text-slate-500 truncate max-w-md">{editando.nombre}</p>
+              </div>
+              <button onClick={() => setEditando(null)} className="p-1 hover:bg-slate-100 rounded"><X className="w-4 h-4" /></button>
+            </div>
+            <div className="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[60vh] overflow-auto">
+              <div className="sm:col-span-2">
+                <label className="text-xs text-slate-600">Nombre</label>
+                <input value={form.nombre} onChange={(e) => setForm({ ...form, nombre: e.target.value })} className={inputCls} />
+              </div>
+              {FICHA_CAMPOS.map(([k, label]) => (
+                <div key={k}>
+                  <label className="text-xs text-slate-600">{label}</label>
+                  <input value={form[k]} onChange={(e) => setForm({ ...form, [k]: e.target.value })} className={inputCls} />
+                </div>
+              ))}
+            </div>
+            <div className="p-4 border-t border-slate-200 flex justify-end gap-2">
+              <button onClick={() => setEditando(null)} className="px-4 py-2 border border-slate-200 rounded-lg text-sm text-slate-600 hover:bg-slate-50">Cancelar</button>
+              <button onClick={guardar} disabled={guardando} className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white rounded-lg text-sm flex items-center gap-1 disabled:opacity-50">
+                <Save className="w-4 h-4" /> {guardando ? 'Guardando...' : 'Guardar'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 

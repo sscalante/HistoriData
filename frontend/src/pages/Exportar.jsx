@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getDocumentos, getProyectos, exportDocumento, exportProyecto } from '../api/client';
+import { getDocumentos, getProyectos, exportDocumento, exportProyecto, exportDocumentoNeo4j } from '../api/client';
 import { Download, FileText, Folder, Loader2 } from 'lucide-react';
 
 export default function Exportar() {
@@ -111,6 +111,11 @@ export default function Exportar() {
                         idKey={`d-${d.id}-csv`}
                         label="CSV entidades"
                         onClick={() => handleExport(`d-${d.id}-csv`, () => exportDocumento(d.id, 'csv'))}
+                      />
+                      <ExportBtn
+                        idKey={`d-${d.id}-neo4j`}
+                        label="Neo4j"
+                        onClick={() => handleExport(`d-${d.id}-neo4j`, () => exportDocumentoNeo4j(d.id))}
                       />
                     </div>
                   </li>

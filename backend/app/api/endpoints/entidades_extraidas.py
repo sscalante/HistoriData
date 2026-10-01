@@ -12,6 +12,47 @@ import app.models as models
 router = APIRouter(prefix="/api/entidades-extraidas")
 
 
+from pydantic import BaseModel
+
+
+class EntidadExtraidaCreate(BaseModel):
+    texto: str
+    tipo: str
+    documento_id: Optional[int] = None
+    confianza: float = 1.0
+    contexto: Optional[str] = None
+    normalizado: Optional[str] = None
+    segmento: Optional[str] = None
+
+
+@router.post("", status_code=201)
+def crear_entidad_manual(data: EntidadExtraidaCreate, db: Session = Depends(get_session)):
+    """Ingreso manual de una entidad (ficha historiográfica)."""
+    import json
+    texto = data.texto.strip()
+    if not texto:
+        raise HTTPException(400, "El texto no puede estar vacío")
+    if data.documento_id is not None:
+        doc = db.query(Documento).filter(Documento.id == data.documento_id).first()
+        if not doc:
+            raise HTTPException(404, "Documento no encontrado")
+    ent = EntidadExtraida(
+        documento_id=data.documento_id,
+        tipo=data.tipo.lower().strip(),
+        texto=texto,
+        confianza=data.confianza,
+        contexto=data.contexto,
+        normalizado=data.normalizado or texto,
+        frecuencia=1,
+        estrategias=json.dumps(["manual"]),
+        segmento=data.segmento,
+    )
+    db.add(ent)
+    db.commit()
+    db.refresh(ent)
+    return ent
+
+
 @router.get("")
 def listar_entidades(
     tipo: Optional[str] = Query(None),

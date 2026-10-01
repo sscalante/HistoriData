@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import {
   uploadDocument, processDocument, promoteEntitiesBatch,
-  submitFeedback, getFeedbackStats
+  submitFeedback, getFeedbackStats, getLotes
 } from '../api/client';
 
 const MIN_RETRAIN = 50;
@@ -28,7 +28,12 @@ export default function UploadPage() {
   const [agregando, setAgregando] = useState(false);
   const [agregadas, setAgregadas] = useState([]);
   const [feedbackTotal, setFeedbackTotal] = useState(0);
+  const [lotes, setLotes] = useState([]);
   const fileRef = useRef(null);
+
+  const cargarLotes = () => {
+    getLotes().then((l) => setLotes(Array.isArray(l) ? l : [])).catch(() => {});
+  };
 
   useEffect(() => {
     getFeedbackStats()
@@ -39,6 +44,7 @@ export default function UploadPage() {
         setFeedbackTotal(total);
       })
       .catch(() => {});
+    cargarLotes();
   }, []);
 
   const handleDrop = (e) => {
@@ -310,6 +316,28 @@ export default function UploadPage() {
           <button onClick={reset} className="w-full py-2 text-sm text-slate-500 hover:text-slate-700 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">
             Subir otro documento
           </button>
+        </div>
+      )}
+
+      {lotes.length > 0 && !result && (
+        <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
+          <div className="p-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 className="font-medium text-slate-800 text-sm">Últimas importaciones</h3>
+            <button onClick={cargarLotes} className="text-xs text-amber-600 hover:underline">Actualizar</button>
+          </div>
+          <ul className="divide-y divide-slate-100 max-h-64 overflow-y-auto">
+            {lotes.map((l) => (
+              <li key={l.id} className="flex items-center justify-between px-4 py-2.5">
+                <div className="min-w-0">
+                  <p className="text-sm text-slate-700 truncate">{l.nombre}</p>
+                  <p className="text-xs text-slate-400">{l.creado ? new Date(l.creado).toLocaleString() : '-'}</p>
+                </div>
+                <span className={`ml-3 shrink-0 px-2 py-0.5 rounded-full text-xs font-medium ${l.procesado ? 'bg-green-100 text-green-700' : 'bg-slate-100 text-slate-500'}`}>
+                  {l.procesado ? 'Procesado' : 'Pendiente'}
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </div>

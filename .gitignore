@@ -15,6 +15,7 @@ backend/input/files/
 
 # Logs
 backend/logs/
+logs/
 *.log
 app.log
 
