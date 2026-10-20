@@ -1,83 +1,106 @@
 import { useEffect, useRef } from 'react';
+import * as d3 from 'd3';
 
-export default function NetworkGraph({ data, width = 600, height = 400 }) {
+export default function NetworkGraph({ data, width = 700, height = 350 }) {
   const svgRef = useRef(null);
 
   useEffect(() => {
     if (!data?.nodos?.length || !svgRef.current) return;
-    drawGraph();
-  }, [data]);
+    
+    const svg = d3.select(svgRef.current);
+    svg.selectAll('*').remove();
 
-  const drawGraph = () => {
-    const svg = svgRef.current;
-    svg.innerHTML = '';
-    if (!data?.nodos?.length) return;
+    const nodos = data.nodos;
+    const enlaces = data.enlaces || [];
 
-    const cx = width / 2;
-    const cy = height / 2;
-    const radius = Math.min(width, height) / 2 - 60;
+    if (!nodos.length) return;
 
-    const nodeMap = {};
-    const positions = {};
-    data.nodos.forEach((n, i) => {
-      nodeMap[n.id] = n;
-      const angle = (2 * Math.PI * i) / data.nodos.length;
-      positions[n.id] = {
-        x: cx + radius * Math.cos(angle),
-        y: cy + radius * Math.sin(angle),
-      };
+    const simulation = d3.forceSimulation(nodos)
+      .force('link', d3.forceLink(enlaces).id(d => d.id).distance(80).strength(0.3))
+      .force('charge', d3.forceManyBody().strength(-300))
+      .force('center', d3.forceCenter(width / 2, height / 2))
+      .force('collision', d3.forceCollide().radius(d => 16 + (d.name?.length || 5) * 3).strength(0.5))
+      .alphaDecay(0.02)
+      .velocityDecay(0.4);
+
+    const maxWeight = Math.max(...enlaces.map(e => e.weight), 1);
+
+    const link = svg.append('g')
+      .attr('stroke', '#94a3b8')
+      .attr('stroke-opacity', 0.6)
+      .selectAll('line')
+      .data(enlaces)
+      .join('line')
+      .attr('stroke-width', d => Math.max(1, (d.weight / maxWeight) * 4));
+
+    const node = svg.append('g')
+      .selectAll('g')
+      .data(nodos)
+      .join('g')
+      .call(drag(simulation));
+
+    node.append('circle')
+      .attr('r', d => 8 + (d.name?.length || 5) * 1.5)
+      .attr('fill', '#f59e0b')
+      .attr('stroke', '#ffffff')
+      .attr('stroke-width', 2);
+
+    node.append('text')
+      .attr('text-anchor', 'middle')
+      .attr('dy', d => 14 + (d.name?.length || 5) * 1.5)
+      .attr('fill', '#475569')
+      .attr('font-size', '10')
+      .attr('font-family', 'system-ui')
+      .text(d => d.name?.length > 22 ? d.name.slice(0, 20) + '...' : d.name);
+
+    node.append('title')
+      .text(d => `${d.name} (${d.group || 'N/A'})`);
+
+    simulation.on('tick', () => {
+      link
+        .attr('x1', d => d.source.x)
+        .attr('y1', d => d.source.y)
+        .attr('x2', d => d.target.x)
+        .attr('y2', d => d.target.y);
+
+      node
+        .attr('transform', d => `translate(${d.x},${d.y})`);
     });
 
-    const ns = 'http://www.w3.org/2000/svg';
-    const maxWeight = Math.max(...(data.enlaces || []).map(e => e.weight), 1);
+    function drag(simulation) {
+      function dragstarted(event, d) {
+        if (!event.active) simulation.alphaTarget(0.3).restart();
+        d.fx = d.x;
+        d.fy = d.y;
+      }
 
-    (data.enlaces || []).forEach(e => {
-      const s = positions[e.source];
-      const t = positions[e.target];
-      if (!s || !t) return;
-      const line = document.createElementNS(ns, 'line');
-      line.setAttribute('x1', s.x);
-      line.setAttribute('y1', s.y);
-      line.setAttribute('x2', t.x);
-      line.setAttribute('y2', t.y);
-      line.setAttribute('stroke', '#94a3b8');
-      line.setAttribute('stroke-width', Math.max(1, (e.weight / maxWeight) * 4));
-      line.setAttribute('stroke-opacity', '0.6');
-      svg.appendChild(line);
-    });
+      function dragged(event, d) {
+        d.fx = event.x;
+        d.fy = event.y;
+      }
 
-    data.nodos.forEach(n => {
-      const pos = positions[n.id];
-      const g = document.createElementNS(ns, 'g');
+      function dragended(event, d) {
+        if (!event.active) simulation.alphaTarget(0);
+        d.fx = null;
+        d.fy = null;
+      }
 
-      const circle = document.createElementNS(ns, 'circle');
-      circle.setAttribute('cx', pos.x);
-      circle.setAttribute('cy', pos.y);
-      circle.setAttribute('r', 8);
-      circle.setAttribute('fill', '#f59e0b');
-      circle.setAttribute('stroke', '#ffffff');
-      circle.setAttribute('stroke-width', '2');
-      g.appendChild(circle);
+      return d3.drag()
+        .on('start', dragstarted)
+        .on('drag', dragged)
+        .on('end', dragended);
+    }
 
-      const text = document.createElementNS(ns, 'text');
-      text.setAttribute('x', pos.x);
-      text.setAttribute('y', pos.y + 20);
-      text.setAttribute('text-anchor', 'middle');
-      text.setAttribute('fill', '#475569');
-      text.setAttribute('font-size', '10');
-      text.setAttribute('font-family', 'system-ui');
-      text.textContent = n.name?.length > 20 ? n.name.slice(0, 18) + '...' : n.name;
-      g.appendChild(text);
-
-      svg.appendChild(g);
-    });
-  };
+    return () => {
+      simulation.stop();
+    };
+  }, [data, width, height]);
 
   if (!data?.nodos?.length) {
     return <p className="text-slate-400 text-sm text-center py-8">Sin datos de co-ocurrencia</p>;
   }
 
   return (
-    <svg ref={svgRef} width={width} height={height} className="w-full" viewBox={`0 0 ${width} ${height}`} />
+    <svg ref={svgRef} width={width} height={height} className="w-full" style={{ background: '#fafafa', borderRadius: '8px' }} />
   );
 }

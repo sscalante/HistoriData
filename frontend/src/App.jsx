@@ -13,6 +13,7 @@ import Relaciones from './pages/Relaciones';
 import Crud from './pages/Crud';
 import Exportar from './pages/Exportar';
 import Modelos from './pages/Modelos';
+import FuentesPrimarias from './pages/FuentesPrimarias';
 export default function App() {
   return (
     <BrowserRouter>
@@ -31,6 +32,7 @@ export default function App() {
               <Route path="/crud" element={<Crud />} />
               <Route path="/exportar" element={<Exportar />} />
               <Route path="/modelos" element={<Modelos />} />
+              <Route path="/fuentes-primarias" element={<FuentesPrimarias />} />
             </Route>
           </Routes>
         </DocumentProvider>

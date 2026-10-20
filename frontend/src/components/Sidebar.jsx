@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { ScrollText, LayoutDashboard, Upload, Cpu, Database, MessageSquare, Layers, GitMerge, FileStack, Download, X, Layers3 } from 'lucide-react';
+import { ScrollText, LayoutDashboard, Upload, Cpu, Database, MessageSquare, Layers, GitMerge, FileStack, Download, X, Layers3, FileText } from 'lucide-react';
 
 const links = [
   { to: '/', label: 'Inicio', icon: LayoutDashboard },
@@ -12,6 +12,7 @@ const links = [
   { to: '/kb', label: 'Base Conocimiento', icon: Layers },
   { to: '/crud', label: 'Registros', icon: FileStack },
   { to: '/modelos', label: 'Modelos', icon: Layers3 },
+  { to: '/fuentes-primarias', label: 'Fuentes Primarias', icon: FileText },
   { to: '/exportar', label: 'Exportar', icon: Download },
 ];
 

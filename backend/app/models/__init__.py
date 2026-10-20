@@ -16,6 +16,7 @@ from app.models.entidad_extraida import EntidadExtraida
 from app.models.proyecto import Proyecto
 from app.models.cargo import Cargo
 from app.models.fecha import Fecha
+from app.models.fuente_primaria import FuentePrimaria, FragmentoFuente, TipoFuentePrimaria, NivelRegistro, EstadoRegistro, TipoFragmento, TipoRelacionFuente, TipoParticipacion, EstadoConservacion, NivelDesconocido
 import app.models.associations
 
 __all__ = [
@@ -23,4 +24,8 @@ __all__ = [
     "Persona", "Fuente", "Evento", "Lugar", "Institucion",
     "Autor", "Cita", "Concepto", "Etiqueta", "Relacion", "Nota",
     "Documento", "EntidadExtraida", "Proyecto", "Cargo", "Fecha",
+    "FuentePrimaria", "FragmentoFuente",
+    "TipoFuentePrimaria", "NivelRegistro", "EstadoRegistro",
+    "TipoFragmento", "TipoRelacionFuente", "TipoParticipacion",
+    "EstadoConservacion", "NivelDesconocido",
 ]

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { getAnalytics, getTopEntities } from '../api/client';
 import StatsGrid from '../components/StatsGrid';
 import { EntityPieChart } from '../components/Charts';
-import { FileText, Database, Cpu, MessageSquare, Download, Layers } from 'lucide-react';
+import { FileText, Database, Cpu, MessageSquare, Download, Layers, ScrollText } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const cards = [
@@ -10,8 +10,9 @@ const cards = [
   { to: '/pipeline', icon: Cpu, title: 'Análisis de texto', desc: 'Procesa texto directo y extrae entidades', color: 'bg-amber-50 text-amber-600' },
   { to: '/entidades', icon: Database, title: 'Explorar entidades', desc: 'Revisa y gestiona las entidades extraídas', color: 'bg-purple-50 text-purple-600' },
   { to: '/feedback', icon: MessageSquare, title: 'Retroalimentación', desc: 'Corrige y mejora la extracción del modelo', color: 'bg-green-50 text-green-600' },
-  { to: '/exportar', icon: Download, title: 'Exportar datos', desc: 'Descarga documentos y proyectos completos con sus fichas y entidades', color: 'bg-rose-50 text-rose-600' },
+  { to: '/exportar', icon: Download, title: 'Exportar datos', desc: 'Descarga documentos y proyectos completos con fichas y entidades', color: 'bg-rose-50 text-rose-600' },
   { to: '/modelos', icon: Layers, title: 'Modelos Curados', desc: 'Gestiona personas, cargos, fechas y otros catálogos curados', color: 'bg-indigo-50 text-indigo-600' },
+  { to: '/fuentes-primarias', icon: ScrollText, title: 'Fuentes Primarias', desc: 'Registro y sistematización manual de fuentes históricas', color: 'bg-teal-50 text-teal-600' },
 ];
 
 export default function Home() {

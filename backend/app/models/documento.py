@@ -17,6 +17,7 @@ class Documento(Base):
     fecha_procesamiento = Column(DateTime, nullable=True)
     proyecto_id = Column(Integer, ForeignKey("proyectos.id"), nullable=True)
     fuente_id = Column(Integer, ForeignKey("fuentes.id"), nullable=True)
+    fuente_primaria_id = Column(Integer, ForeignKey("fuentes_primarias.id"), nullable=True)
 
     # --- Ficha técnica (se rellena automáticamente al procesar) ---
     hash_sha256 = Column(String(64), nullable=True, index=True)
@@ -49,3 +50,4 @@ class Documento(Base):
     creado = Column(DateTime, server_default=func.now())
 
     proyecto = relationship("Proyecto", back_populates="documentos")
+    fuente_primaria = relationship("FuentePrimaria", back_populates="documentos", foreign_keys="Documento.fuente_primaria_id")

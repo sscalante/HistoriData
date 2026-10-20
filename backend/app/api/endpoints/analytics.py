@@ -31,29 +31,59 @@ def summary(session: Session = Depends(get_session)):
 
 @router.get("/cooccurrence")
 def cooccurrence(tipo: str = Query("personas"), limit: int = Query(30, ge=1, le=200), session: Session = Depends(get_session)):
-    cfg = {
-        "personas": ("fuente_persona", "persona_id", models.Persona, "nombre"),
-        "lugares": ("fuente_lugar", "lugar_id", models.Lugar, "nombre"),
-        "instituciones": ("fuente_institucion", "institucion_id", models.Institucion, "nombre"),
-        "eventos": ("evento_fuente", "evento_id", models.Evento, "titulo"),
+    """Co-ocurrencia de entidades extraídas en los mismos documentos."""
+    from app.models.entidad_extraida import EntidadExtraida
+    
+    # Mapear plural a singular (el frontend envía plural)
+    tipo_map = {
+        "personas": "persona",
+        "lugares": "lugar",
+        "instituciones": "institucion",
+        "eventos": "evento",
+        "conceptos": "concepto",
+        "cargos": "cargo",
+        "fechas": "fecha",
     }
-    if tipo not in cfg:
-        return {"error": f"Tipo no valido. Opciones: {list(cfg.keys())}"}
-    tname, fk, modelo, name_col = cfg[tipo]
-    rows = session.execute(text(f"""
-        SELECT a.{fk} AS id_a, b.{fk} AS id_b, COUNT(*) AS peso
-        FROM {tname} a JOIN {tname} b ON a.fuente_id = b.fuente_id
-        WHERE a.{fk} < b.{fk}
-        GROUP BY a.{fk}, b.{fk}
-        ORDER BY peso DESC LIMIT :lim
-    """), {"lim": limit}).fetchall()
-    ids = set()
-    for r in rows:
-        ids.add(r.id_a)
-        ids.add(r.id_b)
-    entities = {e.id: str(getattr(e, name_col, e.id)) for e in session.query(modelo).filter(modelo.id.in_(ids)).all()}
-    nodos = [{"id": eid, "name": entities.get(eid, f"#{eid}"), "group": 1} for eid in ids]
-    enlaces = [{"source": r.id_a, "target": r.id_b, "weight": r.peso} for r in rows]
+    tipo_db = tipo_map.get(tipo, tipo)
+    
+    # Filtrar entidades por tipo
+    entidades = session.query(EntidadExtraida).filter(
+        EntidadExtraida.tipo == tipo_db,
+        EntidadExtraida.documento_id.isnot(None)
+    ).all()
+    
+    if not entidades:
+        return {"nodos": [], "enlaces": []}
+    
+    # Agrupar por documento_id para encontrar co-ocurrencias
+    from collections import defaultdict
+    doc_entidades = defaultdict(list)
+    for e in entidades:
+        doc_entidades[e.documento_id].append(e.texto)
+    
+    # Contar co-ocurrencias
+    cooc = defaultdict(int)
+    for doc_id, textos in doc_entidades.items():
+        for i, t1 in enumerate(textos):
+            for t2 in textos[i+1:]:
+                key = tuple(sorted([t1, t2]))
+                cooc[key] += 1
+    
+    # Ordenar y limitar
+    top_cooc = sorted(cooc.items(), key=lambda x: x[1], reverse=True)[:limit]
+    
+    # Construir nodos y enlaces
+    all_entities = set()
+    for (t1, t2), _ in top_cooc:
+        all_entities.add(t1)
+        all_entities.add(t2)
+    
+    entity_list = list(all_entities)
+    entity_to_id = {name: i for i, name in enumerate(entity_list)}
+    
+    nodos = [{"id": entity_to_id[name], "name": name, "group": 1} for name in entity_list]
+    enlaces = [{"source": entity_to_id[t1], "target": entity_to_id[t2], "weight": w} for (t1, t2), w in top_cooc]
+    
     return {"nodos": nodos, "enlaces": enlaces}
 
 
@@ -70,7 +100,8 @@ def top_entities_extraidas(limit: int = Query(10, ge=1, le=50), session: Session
 
 @router.get("/resumen")
 def resumen(session: Session = Depends(get_session)):
-    from app.models.entidad_extraida import EntidadExtraida, Documento
+    from app.models.entidad_extraida import EntidadExtraida
+    from app.models.documento import Documento
     tipos = session.query(EntidadExtraida.tipo, func.count(EntidadExtraida.id).label("count")) \
         .group_by(EntidadExtraida.tipo).all()
     docs = session.query(Documento).count()

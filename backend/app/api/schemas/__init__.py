@@ -12,6 +12,12 @@ from app.api.schemas.nota import NotaCreate, NotaResponse
 from app.api.schemas.documento import DocumentoCreate, DocumentoResponse
 from app.api.schemas.cargo import CargoCreate, CargoResponse
 from app.api.schemas.fecha import FechaCreate, FechaResponse
+from app.api.schemas.fuente_primaria import (
+    FuentePrimariaCreate, FuentePrimariaUpdate, FuentePrimariaResponse, FuentePrimariaListResponse,
+    FragmentoCreate, FragmentoResponse,
+    AdjuntoCreate, AdjuntoResponse,
+    RelacionFuenteCreate, RelacionFuenteResponse,
+)
 
 __all__ = [
     "PersonaCreate", "PersonaResponse",
@@ -28,4 +34,8 @@ __all__ = [
     "DocumentoCreate", "DocumentoResponse",
     "CargoCreate", "CargoResponse",
     "FechaCreate", "FechaResponse",
+    "FuentePrimariaCreate", "FuentePrimariaUpdate", "FuentePrimariaResponse", "FuentePrimariaListResponse",
+    "FragmentoCreate", "FragmentoResponse",
+    "AdjuntoCreate", "AdjuntoResponse",
+    "RelacionFuenteCreate", "RelacionFuenteResponse",
 ]
