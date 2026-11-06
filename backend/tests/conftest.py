@@ -14,9 +14,9 @@ os.environ["HISTORIDATA_DB"] = ""
 @pytest.fixture
 def tmp_db(tmp_path):
     import app.config as cfg
-    original = cfg.DATABASE
+    original = cfg.DATABASE_URL
     db_path = tmp_path / "test.db"
-    cfg.DATABASE = db_path
+    cfg.DATABASE_URL = f"sqlite:///{db_path}"
 
     from app.db.session import engine, Base
     import app.models  # noqa
@@ -25,7 +25,7 @@ def tmp_db(tmp_path):
     yield db_path
 
     Base.metadata.drop_all(bind=engine)
-    cfg.DATABASE = original
+    cfg.DATABASE_URL = original
 
 
 @pytest.fixture

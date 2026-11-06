@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Bell, Search, Menu } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { Bell, Search, Menu, User, LogOut } from 'lucide-react';
 
 export default function Topbar({ titulo, onToggleSidebar }) {
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
+  const { user, signOut } = useAuth();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -12,6 +14,11 @@ export default function Topbar({ titulo, onToggleSidebar }) {
       navigate(`/entidades?search=${encodeURIComponent(query.trim())}`);
       setQuery('');
     }
+  };
+
+  const handleSignOut = async () => {
+    await signOut();
+    navigate('/login');
   };
 
   return (
@@ -40,6 +47,27 @@ export default function Topbar({ titulo, onToggleSidebar }) {
           <Bell className="w-5 h-5" />
           <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full" />
         </button>
+        {user && (
+          <div className="flex items-center gap-3 ml-4 pl-4 border-l border-slate-200">
+            <div className="w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center">
+              <User className="w-4 h-4 text-white" />
+            </div>
+            <div className="hidden sm:block text-left">
+              <p className="text-sm font-medium text-slate-800 truncate max-w-[150px]">{user.email}</p>
+              <p className="text-xs text-slate-400">{user.id.slice(0, 8)}...</p>
+            </div>
+            <button
+              onClick={async () => {
+                await signOut();
+                navigate('/login');
+              }}
+              className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500"
+              title="Cerrar sesión"
+            >
+              <LogOut className="w-4 h-4" />
+            </button>
+          </div>
+        )}
       </div>
     </header>
   );

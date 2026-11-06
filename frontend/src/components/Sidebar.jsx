@@ -1,5 +1,6 @@
-import { NavLink } from 'react-router-dom';
-import { ScrollText, LayoutDashboard, Upload, Cpu, Database, MessageSquare, Layers, GitMerge, FileStack, Download, X, Layers3, FileText } from 'lucide-react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { ScrollText, LayoutDashboard, Upload, Cpu, Database, MessageSquare, Layers, GitMerge, FileStack, Download, X, Layers3, FileText, LogOut, User } from 'lucide-react';
 
 const links = [
   { to: '/', label: 'Inicio', icon: LayoutDashboard },
@@ -17,6 +18,14 @@ const links = [
 ];
 
 export default function Sidebar({ open, onClose }) {
+  const { user, signOut } = useAuth();
+  const navigate = useNavigate();
+
+  const handleSignOut = async () => {
+    await signOut();
+    navigate('/login');
+  };
+
   return (
     <>
       {open && (
@@ -60,6 +69,26 @@ export default function Sidebar({ open, onClose }) {
             </NavLink>
           ))}
         </nav>
+        {user && (
+          <div className="p-4 border-t border-slate-700">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-8 h-8 rounded-full bg-amber-500 flex items-center justify-center">
+                <User className="w-4 h-4" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium truncate">{user.email}</p>
+                <p className="text-xs text-slate-400 truncate">{user.id.slice(0, 8)}...</p>
+              </div>
+            </div>
+            <button
+              onClick={handleSignOut}
+              className="w-full flex items-center gap-2 px-3 py-2 text-slate-300 hover:text-white hover:bg-slate-800 rounded-lg text-sm transition-colors"
+            >
+              <LogOut className="w-4 h-4" />
+              Cerrar sesión
+            </button>
+          </div>
+        )}
         <div className="p-4 border-t border-slate-700 text-xs text-slate-500">
           v0.5 &middot; Análisis de Fuentes
         </div>
