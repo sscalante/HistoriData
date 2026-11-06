@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import {
-  Upload as UploadIcon, FileText, Loader2, CheckCircle, AlertCircle, Database,
-  ThumbsUp, Pencil, X, Check, Plus, MessageSquare
+  Upload as UploadIcon, FileText, Loader2, CheckCircle, AlertCircle, Database, ThumbsUp, Pencil, X, Check, Plus, MessageSquare
 } from 'lucide-react';
+
 import {
   uploadDocument, processDocument, promoteEntitiesBatch,
   submitFeedback, getFeedbackStats, getLotes
@@ -43,14 +43,16 @@ export default function UploadPage() {
         );
         setFeedbackTotal(total);
       })
-      .catch(() => {});
+      .catch((err) => {
+        setError(err.response?.data?.detail || err.message);
+      });
     cargarLotes();
   }, []);
 
   const handleDrop = (e) => {
     e.preventDefault();
     const f = e.dataTransfer.files[0];
-    if (f && ['.docx', '.doc', '.pdf', '.json', '.txt', '.md', '.pptx', '.xlsx', '.html', '.htm'].some(e => f.name.toLowerCase().endsWith(e))) setFile(f);
+    if (f && ['.docx', '.doc', '.pdf', '.json', '.txt', '.md', '.pptx', '.xlsx', '.html', '.htm'].some(ext => f.name.toLowerCase().endsWith(ext))) setFile(f);
   };
 
   const handleUpload = async () => {
@@ -67,7 +69,16 @@ export default function UploadPage() {
       const proc = await processDocument(doc.id);
       setResult({ type: 'processed', doc, entities: proc.entidades, resumen: proc.resumen, requiereOcr: proc.requiere_ocr, pdfType: proc.pdf_type });
     } catch (err) {
-      setError(err.response?.data?.detail || err.message);
+      // Manejo detallado de errores
+      if (err.response?.status === 413) {
+        setError('El archivo es demasiado grande. Tamaño máximo: 50MB');
+      } else if (err.response?.status === 0) {
+        setError('Error de conexión. Verifique que el backend esté corriendo en http://localhost:8000');
+      } else if (err.message?.includes('too large') || err.message?.includes('LARGE')) {
+        setError('El archivo excede el límite de tamaño permitido');
+      } else {
+        setError(err.response?.data?.detail || err.message || 'Error desconocido al subir el documento');
+      }
     } finally {
       setUploading(false);
       setProcessing(false);
@@ -81,7 +92,7 @@ export default function UploadPage() {
 
   const enviarFeedback = async (idx, accion, entity) => {
     try {
-      await submitFeedback(result.doc.id, { texto: entity.texto, accion, entity });
+      await submitFeedback(result?.doc?.id, { texto: entity?.texto, accion, entity });
       setFeedback((prev) => ({ ...prev, [idx]: { accion } }));
       setFeedbackTotal((t) => t + 1);
     } catch (err) {
@@ -89,23 +100,23 @@ export default function UploadPage() {
     }
   };
 
-  const confirmar = (idx, e) => enviarFeedback(idx, 'confirmar', { texto: e.texto, tipo: e.tipo, confianza: 1.0 });
-  const iniciarCorreccion = (idx, e) => { setEditandoIdx(idx); setCorregidoTexto(e.texto); };
+  const confirmar = (idx, e) => enviarFeedback(idx, 'confirmar', { texto: e?.texto, tipo: e?.tipo, confianza: 1.0 });
+  const iniciarCorreccion = (idx, e) => { setEditandoIdx(idx); setCorregidoTexto(e?.texto); };
   const guardarCorreccion = (idx, e) => {
-    const t = corregidoTexto.trim();
+    const t = corregidoTexto?.trim();
     if (!t) return;
-    enviarFeedback(idx, 'corregir', { texto: t, tipo: e.tipo, confianza: e.confianza });
+    enviarFeedback(idx, 'corregir', { texto: t, tipo: e?.tipo, confianza: e?.confianza });
     setEditandoIdx(null);
     setCorregidoTexto('');
   };
-  const descartar = (idx, e) => enviarFeedback(idx, 'eliminar', { texto: e.texto, tipo: e.tipo });
+  const descartar = (idx, e) => enviarFeedback(idx, 'eliminar', { texto: e?.texto, tipo: e?.tipo });
 
   const agregarManual = async () => {
-    const t = nuevoTexto.trim();
+    const t = nuevoTexto?.trim();
     if (!t) return;
     setAgregando(true);
     try {
-      await submitFeedback(result.doc.id, { texto: t, accion: 'agregar', entity: { texto: t, tipo: nuevoTipo, confianza: 1.0 } });
+      await submitFeedback(result?.doc?.id, { texto: t, accion: 'agregar', entity: { texto: t, tipo: nuevoTipo, confianza: 1.0 } });
       setAgregadas((prev) => [...prev, { texto: t, tipo: nuevoTipo }]);
       setNuevoTexto('');
       setFeedbackTotal((x) => x + 1);
@@ -122,8 +133,8 @@ export default function UploadPage() {
     setError(null);
     try {
       const entidades = result.entities
-        .filter((_, i) => !feedback[i] || feedback[i].accion !== 'eliminar')
-        .map((e) => ({ texto: e.texto, tipo: e.tipo }));
+        .filter((_, i) => !feedback?.[i]?.accion?.includes('eliminar'))
+        .map((e) => ({ texto: e?.texto, tipo: e?.tipo }));
       const res = await promoteEntitiesBatch(entidades);
       setGuardado(res);
     } catch (err) {
@@ -139,9 +150,7 @@ export default function UploadPage() {
         onDrop={handleDrop}
         onDragOver={(e) => e.preventDefault()}
         onClick={() => fileRef.current?.click()}
-        className={`border-2 border-dashed rounded-xl p-12 text-center cursor-pointer transition-colors ${
-          file ? 'border-amber-400 bg-amber-50' : 'border-slate-300 hover:border-amber-400 bg-white'
-        }`}
+        className={`border-2 border-dashed rounded-xl p-12 text-center cursor-pointer transition-colors ${file ? 'border-amber-400 bg-amber-50' : 'border-slate-300 hover:border-amber-400 bg-white'}`}
       >
         <input ref={fileRef} type="file" accept=".doc,.docx,.json,.pdf,.txt,.md,.pptx,.xlsx,.html,.htm" className="hidden" onChange={(e) => setFile(e.target.files[0])} />
         {file ? (
@@ -155,11 +164,10 @@ export default function UploadPage() {
         ) : (
           <>
             <UploadIcon className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-    <p className="text-slate-600 font-medium">Arrastra un archivo aquí o haz clic para seleccionar</p>
+            <p className="text-slate-600 font-medium">Arrastra un archivo aquí o haz clic para seleccionar</p>
             <p className="text-sm text-slate-400 mt-1">Soporta .doc, .docx, .pdf, .txt, .json, .md, .pptx, .xlsx y .html</p>
           </>
-        )}
-      </div>
+        </div>
 
       {file && !result && (
         <button onClick={handleUpload} disabled={uploading} className="w-full py-2.5 bg-amber-500 hover:bg-amber-600 disabled:bg-amber-300 text-white rounded-xl font-medium transition-colors flex items-center justify-center gap-2">
@@ -169,7 +177,8 @@ export default function UploadPage() {
 
       {error && (
         <div className="flex items-center gap-2 p-3 bg-red-50 text-red-600 rounded-xl border border-red-200">
-          <AlertCircle className="w-4 h-4" /> {error}
+          <AlertCircle className="w-4 h-4" />
+          <span>{error}</span>
           <button onClick={() => setError(null)} className="ml-auto text-sm hover:underline">Cerrar</button>
         </div>
       )}
@@ -190,8 +199,8 @@ export default function UploadPage() {
             </div>
           )}
           <div className="text-sm text-slate-600 space-y-1">
-            <p>ID: {result.doc.id}</p>
-            <p>Nombre: {result.doc.nombre || file?.name}</p>
+            <p>ID: {result?.doc?.id || ''}</p>
+            <p>Nombre: {result?.doc?.nombre || file?.name || ''}</p>
           </div>
           {result.entities && (
             <>
@@ -206,23 +215,23 @@ export default function UploadPage() {
                 </div>
                 <div className="max-h-64 overflow-y-auto space-y-1 border border-slate-100 rounded-lg p-2">
                   {result.entities.slice(0, 50).map((e, i) => {
-                    const fb = feedback[i];
-                    const descartada = fb?.accion === 'eliminar';
+                    const fb = feedback?.[i];
+                    const Descartada = fb?.accion === 'eliminar';
                     return (
-                      <div key={i} className={`flex items-center gap-2 text-xs py-1 ${descartada ? 'opacity-40' : ''}`}>
+                      <div key={i} className={`flex items-center gap-2 text-xs py-1 ${Descartada ? 'opacity-40' : ''}`}>
                         <span className="w-2 h-2 rounded-full bg-amber-400 shrink-0" />
-                        <span className="font-medium truncate text-slate-600">{e.texto}</span>
-                        <span className="text-slate-400 shrink-0">({e.tipo}, {(e.confianza * 100).toFixed(0)}%)</span>
+                        <span className="font-medium truncate text-slate-600">{e?.texto}</span>
+                        <span className="text-slate-400 shrink-0">({e?.tipo}, {(e.confianza * 100).toFixed(0)}%)</span>
                         <div className="ml-auto flex items-center gap-1 shrink-0">
                           {fb ? (
                             <span className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-green-50 text-green-700">
-                              <Check className="w-3 h-3" /> {FEEDBACK_LABEL[fb.accion]}
+                              <Check className="w-3 h-3" /> {FEEDBACK_LABEL[fb?.accion]}
                             </span>
                           ) : editandoIdx === i ? (
                             <>
                               <input
                                 type="text"
-                                value={corregidoTexto}
+                                value={corregidoTexto || ''}
                                 onChange={(e) => setCorregidoTexto(e.target.value)}
                                 onKeyDown={(ev) => { if (ev.key === 'Enter') guardarCorreccion(i, e); }}
                                 className="w-32 px-2 py-0.5 border border-slate-200 rounded text-xs focus:outline-none focus:ring-1 focus:ring-amber-400"
@@ -249,68 +258,47 @@ export default function UploadPage() {
                             </>
                           )}
                         </div>
-                      </div>
-                    );
-                  })}
+                      );
+                  })}}
                 </div>
               </div>
+            )}
 
-              {!result.requiereOcr && (
-                <div className="border-t border-slate-100 pt-4 space-y-3">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-slate-700 flex items-center gap-2">
-                      <MessageSquare className="w-4 h-4 text-slate-400" /> Entrenamiento del modelo
-                    </span>
-                    <span className="text-slate-500">{feedbackTotal}/{MIN_RETRAIN} feedbacks para incorporar</span>
-                  </div>
-                  <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                    <div className="h-full bg-amber-500 rounded-full transition-all" style={{ width: `${Math.min(100, (feedbackTotal / MIN_RETRAIN) * 100)}%` }} />
-                  </div>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={nuevoTexto}
-                      onChange={(e) => setNuevoTexto(e.target.value)}
-                      placeholder="Entidad no detectada..."
-                      className="flex-1 px-3 py-1.5 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
-                    />
-                    <select value={nuevoTipo} onChange={(e) => setNuevoTipo(e.target.value)} className="px-2 py-1.5 border border-slate-200 rounded-lg text-sm bg-white focus:outline-none">
-                      {TIPOS.map((t) => <option key={t} value={t}>{t}</option>)}
-                    </select>
-                    <button onClick={agregarManual} disabled={agregando || !nuevoTexto.trim()} className="flex items-center gap-1 px-3 py-1.5 bg-blue-500 hover:bg-blue-600 disabled:bg-blue-300 text-white rounded-lg text-sm font-medium transition-colors">
-                      {agregando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />} Añadir
-                    </button>
-                  </div>
-                  {agregadas.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5">
-                      {agregadas.map((a, j) => (
-                        <span key={j} className="px-2 py-0.5 bg-blue-50 text-blue-700 rounded-lg text-xs flex items-center gap-1">
-                          <Check className="w-3 h-3" /> {a.texto} ({a.tipo})
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )}
-            </>
+          {!result.requiereOcr && (
+            <div className="border-t border-slate-100 pt-4 space-y-3">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-medium text-slate-700 flex items-center gap-2">
+                  <MessageSquare className="w-4 h-4 text-slate-400" /> Entrenamiento del modelo
+                </span>
+                <span className="text-slate-500">{feedbackTotal}/{MIN_RETRAIN} feedbacks para incorporar</span>
+              </div>
+              <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                <div className="h-full bg-amber-500 rounded-full transition-all" style={{ width: `${Math.min(100, (feedbackTotal / MIN_RETRAIN) * 100)}%` }} />
+              </div>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  value={nuevoTexto || ''}
+                  onChange={(e) => setNuevoTexto(e.target.value)}
+                  placeholder="Entidad no detectada..."
+                  className="flex-1 px-3 py-1.5 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+                />
+                <select value={nuevoTipo} onChange={(e) => setNuevoTipo(e.target.value)} className="px-2 py-1.5 border border-slate-200 rounded-lg text-sm bg-white focus:outline-none">
+                  {TIPOS.map((t) => <option key={t} value={t}>{t}</option>)}
+                </select>
+                <button onClick={agregarManual} disabled={agregando || !nuevoTexto?.trim()} className="flex items-center gap-1 px-3 py-1.5 bg-blue-500 hover:bg-blue-600 disabled:bg-blue-300 text-white rounded-lg text-sm font-medium transition-colors">
+                  {agregando ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />} Añadir
+                </button>
+              </div>
+            )}
           )}
-          {result.entities && result.entities.length > 0 && !result.requiereOcr && (
-            <div className="border-t border-slate-100 pt-4">
-              <button
-                onClick={handleGuardar}
-                disabled={guardando}
-                className="w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 disabled:bg-emerald-300 text-white rounded-xl font-medium transition-colors flex items-center justify-center gap-2"
-              >
-                {guardando ? <><Loader2 className="w-4 h-4 animate-spin" /> Guardando...</> : <><Database className="w-4 h-4" /> Guardar entidades en la base de datos</>}
-              </button>
-              {guardado && (
-                <div className="mt-3 p-3 bg-emerald-50 text-emerald-700 rounded-xl border border-emerald-200 text-sm">
-                  <p className="font-medium flex items-center gap-2"><CheckCircle className="w-4 h-4" /> Entidades guardadas</p>
-                  <p className="mt-1 text-emerald-600">
-                    {guardado.promovidas} nuevas · {guardado.ya_existen} ya existían · {guardado.no_soportadas} sin soporte
-                  </p>
-                </div>
-              )}
+          {agregadas.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {agregadas.map((a, j) => (
+                <span key={j} className="px-2 py-0.5 bg-blue-50 text-blue-700 rounded-lg text-xs flex items-center gap-1">
+                  <Check className="w-3 h-3" /> {a.texto} ({a.tipo})
+                </span>
+              ))}
             </div>
           )}
           <button onClick={reset} className="w-full py-2 text-sm text-slate-500 hover:text-slate-700 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors">

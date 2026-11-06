@@ -35,16 +35,41 @@ export async function deleteEntity(tipo, id) {
   return data;
 }
 
+// HMR FIX FINAL v3 - no trailing slash on /upload
 export async function uploadDocument(formData) {
-  const { data } = await API.post('/upload/', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
-  });
-  return data;
+  try {
+    const { data } = await API.post('/upload', formData);
+    return data;
+  } catch (error) {
+    // Manejo de errores de subida
+    if (error.response) {
+      // Error del servidor (413, 500, etc.)
+      const errorMsg = error.response.data.detail || error.response.data.message || 'Error en la subida de archivo'
+      throw new Error(errorMsg)
+    } else if (error.request) {
+      // Sin respuesta del servidor (posible problema de red/CORS)
+      throw new Error('No se recibió respuesta del servidor. Verifique la conexión y el CORS.')
+    } else {
+      // Error en la configuración de la petición
+      throw new Error('Error al procesar la subida: ' + error.message)
+    }
+  }
 }
 
 export async function processDocument(documentoId) {
-  const { data } = await API.post(`/procesar/${documentoId}`);
-  return data;
+  try {
+    const { data } = await API.post(`/procesar/${documentoId}`);
+    return data;
+  } catch (error) {
+    if (error.response) {
+      const errorMsg = error.response.data.detail || error.response.data.message || 'Error al procesar el documento'
+      throw new Error(errorMsg)
+    } else if (error.request) {
+      throw new Error('No se recibió respuesta del servidor al procesar el documento')
+    } else {
+      throw new Error('Error al procesar el documento: ' + error.message)
+    }
+  }
 }
 
 export async function processText(texto) {
@@ -134,6 +159,26 @@ export async function reloadKB() {
 
 export async function getCooccurrence(tipo = 'personas', limit = 30) {
   const { data } = await API.get('/analytics/cooccurrence', { params: { tipo, limit } });
+  return data;
+}
+
+export async function getMetricasIngestaOCR() {
+  const { data } = await API.get('/analytics/metricas-ingesta-ocr');
+  return data;
+}
+
+export async function getDistribucionHistoriografica() {
+  const { data } = await API.get('/analytics/distribucion-historiografica');
+  return data;
+}
+
+export async function getTopEntidadesCoocurrentes(tipo = 'personas', limite = 30) {
+  const { data } = await API.get('/analytics/top-entidades-coocurrentes', { params: { tipo, limite } });
+  return data;
+}
+
+export async function getDistribucionCampoHistoriografico() {
+  const { data } = await API.get('/analytics/distribucion-campo-historiografico');
   return data;
 }
 
@@ -253,3 +298,4 @@ export function exportDocumentoNeo4j(documentoId) {
 }
 
 export default API;
+// TRIGGER_HMR

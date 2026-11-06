@@ -1,6 +1,6 @@
 import logging
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import PROJECT_NAME, VERSION
@@ -42,13 +42,35 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title=PROJECT_NAME, version=VERSION, lifespan=lifespan)
 
+# Configuración CORS - Orígenes permitidos para desarrollo y producción
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:4173"],
+    allow_origins=["http://localhost:5173", "http://localhost:4173", "http://127.0.0.1:5173"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["*"],
 )
+
+# Configuración de límites de petición
+# Tamaño máximo de upload: 50MB (ajustable según necesidad)
+MAX_UPLOAD_SIZE = 50 * 1024 * 1024  # 50 MB
+
+
+@app.middleware("http")
+async def limit_request_size(request, call_next):
+    """Middleware para limitar el tamaño de las subidas de archivo."""
+    content_length = request.headers.get("Content-Length")
+    if content_length is not None:
+        size = int(content_length)
+        if size > MAX_UPLOAD_SIZE:
+            raise HTTPException(
+                status_code=413,
+                detail=f"El archivo es demasiado grande. Tamaño máximo: {MAX_UPLOAD_SIZE // (1024 * 1024)}MB"
+            )
+    response = await call_next(request)
+    return response
+
 
 app.include_router(crud_router)
 app.include_router(import_router)

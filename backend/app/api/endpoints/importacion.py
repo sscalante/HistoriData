@@ -23,6 +23,7 @@ EXTENSIONES_PERMITIDAS = (".doc", ".docx", ".txt", ".json", ".pdf", ".md", ".ppt
 
 
 @router.post("/upload")
+@router.post("/upload/")
 async def upload_documento(file: UploadFile = File(...)):
     ext = Path(file.filename).suffix.lower()
     if ext not in EXTENSIONES_PERMITIDAS:
