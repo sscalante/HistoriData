@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from sqlalchemy import func
 from pydantic import BaseModel
 from typing import Optional
 from datetime import datetime
@@ -7,6 +8,7 @@ from datetime import datetime
 from app.db.session import get_session
 from app.models.proyecto import Proyecto
 from app.models.documento import Documento
+from app.api.deps import get_current_user_id
 
 router = APIRouter(prefix="/api/proyectos")
 
@@ -39,11 +41,22 @@ class ProyectoResponse(BaseModel):
 
 
 @router.get("/")
-def listar_proyectos(db: Session = Depends(get_session)):
-    proyectos = db.query(Proyecto).order_by(Proyecto.creado.desc()).all()
+def listar_proyectos(
+    db: Session = Depends(get_session),
+    user_id: str = Depends(get_current_user_id),
+):
+    rows = (
+        db.query(
+            Proyecto,
+            func.count(Documento.id).label("documentos_count"),
+        )
+        .outerjoin(Documento, Documento.proyecto_id == Proyecto.id)
+        .group_by(Proyecto.id)
+        .order_by(Proyecto.creado.desc())
+        .all()
+    )
     resultado = []
-    for p in proyectos:
-        count = db.query(Documento).filter(Documento.proyecto_id == p.id).count()
+    for p, count in rows:
         resultado.append({
             "id": p.id,
             "nombre": p.nombre,
@@ -55,13 +68,17 @@ def listar_proyectos(db: Session = Depends(get_session)):
             "notas": p.notas,
             "creado": str(p.creado) if p.creado else None,
             "actualizado": str(p.actualizado) if p.actualizado else None,
-            "documentos_count": count,
+            "documentos_count": count or 0,
         })
     return resultado
 
 
 @router.post("/")
-def crear_proyecto(body: ProyectoCreate, db: Session = Depends(get_session)):
+def crear_proyecto(
+    body: ProyectoCreate,
+    db: Session = Depends(get_session),
+    user_id: str = Depends(get_current_user_id),
+):
     proyecto = Proyecto(
         nombre=body.nombre,
         descripcion=body.descripcion,
@@ -78,7 +95,11 @@ def crear_proyecto(body: ProyectoCreate, db: Session = Depends(get_session)):
 
 
 @router.get("/{proyecto_id}")
-def obtener_proyecto(proyecto_id: int, db: Session = Depends(get_session)):
+def obtener_proyecto(
+    proyecto_id: int,
+    db: Session = Depends(get_session),
+    user_id: str = Depends(get_current_user_id),
+):
     proyecto = db.query(Proyecto).filter(Proyecto.id == proyecto_id).first()
     if not proyecto:
         raise HTTPException(404, "Proyecto no encontrado")
@@ -98,7 +119,12 @@ def obtener_proyecto(proyecto_id: int, db: Session = Depends(get_session)):
 
 
 @router.put("/{proyecto_id}")
-def actualizar_proyecto(proyecto_id: int, body: ProyectoCreate, db: Session = Depends(get_session)):
+def actualizar_proyecto(
+    proyecto_id: int,
+    body: ProyectoCreate,
+    db: Session = Depends(get_session),
+    user_id: str = Depends(get_current_user_id),
+):
     proyecto = db.query(Proyecto).filter(Proyecto.id == proyecto_id).first()
     if not proyecto:
         raise HTTPException(404, "Proyecto no encontrado")
@@ -109,7 +135,11 @@ def actualizar_proyecto(proyecto_id: int, body: ProyectoCreate, db: Session = De
 
 
 @router.delete("/{proyecto_id}")
-def eliminar_proyecto(proyecto_id: int, db: Session = Depends(get_session)):
+def eliminar_proyecto(
+    proyecto_id: int,
+    db: Session = Depends(get_session),
+    user_id: str = Depends(get_current_user_id),
+):
     proyecto = db.query(Proyecto).filter(Proyecto.id == proyecto_id).first()
     if not proyecto:
         raise HTTPException(404, "Proyecto no encontrado")
@@ -120,11 +150,19 @@ def eliminar_proyecto(proyecto_id: int, db: Session = Depends(get_session)):
 
 
 @router.post("/{proyecto_id}/asignar-documento/{documento_id}")
-def asignar_documento(proyecto_id: int, documento_id: int, db: Session = Depends(get_session)):
+def asignar_documento(
+    proyecto_id: int,
+    documento_id: int,
+    db: Session = Depends(get_session),
+    user_id: str = Depends(get_current_user_id),
+):
     proyecto = db.query(Proyecto).filter(Proyecto.id == proyecto_id).first()
     if not proyecto:
         raise HTTPException(404, "Proyecto no encontrado")
-    doc = db.query(Documento).filter(Documento.id == documento_id).first()
+    doc = db.query(Documento).filter(
+        Documento.id == documento_id,
+        Documento.user_id == user_id,
+    ).first()
     if not doc:
         raise HTTPException(404, "Documento no encontrado")
     doc.proyecto_id = proyecto_id

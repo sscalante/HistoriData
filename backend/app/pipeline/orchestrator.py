@@ -337,13 +337,26 @@ class PipelineOrchestrator:
         return contadores
 
     def _persistir_relaciones(self, session, documento_id: int, relaciones: list[dict]):
+        from app.models.entidad_extraida import EntidadExtraida
         from app.models.relacion import Relacion
         for rel in relaciones:
+            ent_a = session.query(EntidadExtraida).filter(
+                EntidadExtraida.documento_id == documento_id,
+                EntidadExtraida.texto == rel["entidad_a"],
+                EntidadExtraida.tipo == rel["tipo_a"],
+            ).first()
+            ent_b = session.query(EntidadExtraida).filter(
+                EntidadExtraida.documento_id == documento_id,
+                EntidadExtraida.texto == rel["entidad_b"],
+                EntidadExtraida.tipo == rel["tipo_b"],
+            ).first()
+            id_a = ent_a.id if ent_a else 0
+            id_b = ent_b.id if ent_b else 0
             existente = session.query(Relacion).filter(
                 Relacion.tipo_a == rel["tipo_a"],
-                Relacion.id_a == 0,
+                Relacion.id_a == id_a,
                 Relacion.tipo_b == rel["tipo_b"],
-                Relacion.id_b == 0,
+                Relacion.id_b == id_b,
                 Relacion.tipo_relacion == rel["categoria"],
             ).first()
             if existente:
@@ -351,9 +364,9 @@ class PipelineOrchestrator:
             else:
                 session.add(Relacion(
                     tipo_a=rel["tipo_a"],
-                    id_a=0,
+                    id_a=id_a,
                     tipo_b=rel["tipo_b"],
-                    id_b=0,
+                    id_b=id_b,
                     tipo_relacion=rel["categoria"],
                     peso=1,
                 ))

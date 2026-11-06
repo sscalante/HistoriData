@@ -1,4 +1,5 @@
 import logging
+import threading
 from typing import Optional
 
 from app.nlp.entidad_candidato import EntityCandidate
@@ -36,13 +37,15 @@ class EngineNLP:
         ]
         self._spacy_estrategia = EstrategiaNER(modelo_spacy)
         self._spacy_activa = False
+        self._lock = threading.RLock()
 
     def set_modelo_spacy(self, modelo):
-        self._spacy_estrategia.set_modelo(modelo)
-        if not self._spacy_activa:
-            self.estrategias.append(self._spacy_estrategia)
-            self._spacy_activa = True
-            logger.info("EstrategiaNER agregada al pipeline de extracción")
+        with self._lock:
+            self._spacy_estrategia.set_modelo(modelo)
+            if not self._spacy_activa:
+                self.estrategias.append(self._spacy_estrategia)
+                self._spacy_activa = True
+                logger.info("EstrategiaNER agregada al pipeline de extracción")
 
     def extraer(self, texto: str, chunk: bool = True) -> list[dict]:
         todos: list[EntityCandidate] = []
@@ -72,7 +75,9 @@ class EngineNLP:
 
     def _ejecutar_estrategias(self, texto: str, contexto: Optional[dict] = None) -> list[EntityCandidate]:
         todos: list[EntityCandidate] = []
-        for estrategia in self.estrategias:
+        with self._lock:
+            estrategias = list(self.estrategias)
+        for estrategia in estrategias:
             try:
                 candidatos = estrategia.extraer(texto, contexto)
                 todos.extend(candidatos)

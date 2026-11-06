@@ -7,25 +7,16 @@ load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Database
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "postgresql://postgres:3103954786SS@db.npudgiogojipdhrutfnb.supabase.co:5432/postgres"
-)
+# Database (requerido: configurar en backend/.env)
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-# Supabase
-SUPABASE_URL = os.getenv("SUPABASE_URL", "https://npudgiogojipdhrutfnb.supabase.co")
-SUPABASE_ANON_KEY = os.getenv(
-    "SUPABASE_ANON_KEY",
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5wdWRnaW9nb2ppcGRocnV0Zm5iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI0NjY1ODMsImV4cCI6MjEwODA0MjU4M30.q-ltsJDIEzV9SdJwtCCctOoq85B-6I-2XTvLUA_ItPM"
-)
-SUPABASE_SERVICE_ROLE_KEY = os.getenv(
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5wdWRnaW9nb2ppcGRocnV0Zm5iIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5MjQ2NjU4MywiZXhwIjoyMTA4MDQyNTgzfQ.1-ZsI0hgZtRNymYJXmbcz2-D8v8JT5xi_ROCSrkyb4E"
-)
+# Supabase (requerido: configurar en backend/.env)
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_ANON_KEY = os.getenv("SUPABASE_ANON_KEY")
+SUPABASE_SERVICE_ROLE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY")
 
-# JWT
-JWT_SECRET = os.getenv("JWT_SECRET", "your-super-secret-jwt-key-change-in-production")
+# JWT (requerido: configurar en backend/.env)
+JWT_SECRET = os.getenv("JWT_SECRET")
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRATION_MINUTES = 60 * 24 * 7  # 7 days
 

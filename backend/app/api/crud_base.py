@@ -1,9 +1,10 @@
 from fastapi import Depends, HTTPException, Query, Body
 from sqlalchemy.orm import Session
 from sqlalchemy import or_
-from typing import Any, Callable
+from typing import Any, Callable, Optional
 
 from app.db.session import get_session
+from app.api.deps import get_current_user_id
 
 
 class CRUDBase:
@@ -22,6 +23,11 @@ class CRUDBase:
             return d
         return str(obj)
 
+    def _apply_user_filter(self, query, user_id: Optional[str]):
+        if user_id and hasattr(self.model, "user_id"):
+            return query.filter(self.model.user_id == user_id)
+        return query
+
     def _search_filter(self, query, search: str):
         if not search:
             return query
@@ -31,13 +37,16 @@ class CRUDBase:
         filters = [getattr(self.model, c.name).ilike(f"%{search}%") for c in string_cols]
         return query.filter(or_(*filters))
 
-    def list_all(self, search: str = Query("", max_length=200), page: int = Query(1, ge=1), per_page: int = Query(50, ge=1, le=200), db: Session = Depends(get_session)):
+    def list_all(self, search: str = Query("", max_length=200), page: int = Query(1, ge=1), per_page: int = Query(50, ge=1, le=200), db: Session = Depends(get_session), user_id: str = Depends(get_current_user_id)):
         q = self._search_filter(db.query(self.model), search)
+        q = self._apply_user_filter(q, user_id)
         items = q.order_by(self.model.id).offset((page - 1) * per_page).limit(per_page).all()
         return items
 
-    def get_one(self, item_id: int, db: Session = Depends(get_session)):
-        item = db.query(self.model).filter(self.model.id == item_id).first()
+    def get_one(self, item_id: int, db: Session = Depends(get_session), user_id: str = Depends(get_current_user_id)):
+        q = db.query(self.model).filter(self.model.id == item_id)
+        q = self._apply_user_filter(q, user_id)
+        item = q.first()
         if not item:
             raise HTTPException(404, f"{self.prefix} no encontrado")
         return item
@@ -46,8 +55,11 @@ class CRUDBase:
         schema = self.create_schema
         model = self.model
 
-        def create_one(data: schema = Body(...), db: Session = Depends(get_session)):
-            item = model(**data.model_dump())
+        def create_one(data: schema = Body(...), db: Session = Depends(get_session), user_id: str = Depends(get_current_user_id)):
+            data_dict = data.model_dump()
+            if hasattr(model, "user_id"):
+                data_dict["user_id"] = user_id
+            item = model(**data_dict)
             db.add(item)
             db.commit()
             db.refresh(item)
@@ -61,8 +73,10 @@ class CRUDBase:
         model = self.model
         prefix = self.prefix
 
-        def update_one(item_id: int, data: schema = Body(...), db: Session = Depends(get_session)):
-            item = db.query(model).filter(model.id == item_id).first()
+        def update_one(item_id: int, data: schema = Body(...), db: Session = Depends(get_session), user_id: str = Depends(get_current_user_id)):
+            q = db.query(model).filter(model.id == item_id)
+            q = self._apply_user_filter(q, user_id)
+            item = q.first()
             if not item:
                 raise HTTPException(404, f"{prefix} no encontrado")
             for key, val in data.model_dump(exclude_unset=True).items():
@@ -74,8 +88,10 @@ class CRUDBase:
         update_one.__name__ = f"update_{self.prefix}"
         return update_one
 
-    def delete_one(self, item_id: int, db: Session = Depends(get_session)):
-        item = db.query(self.model).filter(self.model.id == item_id).first()
+    def delete_one(self, item_id: int, db: Session = Depends(get_session), user_id: str = Depends(get_current_user_id)):
+        q = db.query(self.model).filter(self.model.id == item_id)
+        q = self._apply_user_filter(q, user_id)
+        item = q.first()
         if not item:
             raise HTTPException(404, f"{self.prefix} no encontrado")
         db.delete(item)

@@ -34,6 +34,16 @@ class FragmentoBase(BaseModel):
     nota_investigador: Optional[str] = None
     adjunto_id: Optional[int] = None
 
+    @field_validator("temas", mode="before")
+    @classmethod
+    def _parse_temas(cls, v):
+        if isinstance(v, str):
+            try:
+                return json.loads(v)
+            except json.JSONDecodeError:
+                return []
+        return v or []
+
 
 class FragmentoCreate(FragmentoBase):
     pass

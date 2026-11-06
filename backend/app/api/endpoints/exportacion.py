@@ -2,6 +2,7 @@ import csv
 import io
 import json
 import logging
+import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
@@ -204,12 +205,12 @@ def exportar_neo4j_documento(documento_id: int, db: Session = Depends(get_sessio
         if e.segmento:
             props["segmento"] = e.segmento
         props_str = ", ".join(f"{k}: '{safe(v)}'" if isinstance(v, str) else f"{k}: {v}" for k, v in props.items())
-        nodo_id = abs(hash(key)) & 0x7FFFFFFF
+        nodo_id = str(uuid.uuid5(uuid.NAMESPACE_URL, key)).replace("-", "")[:15]
         lines.append(f"CREATE (n{nodo_id}:{e.tipo} {{{props_str}}});")
 
     # relación EXTRACTED_IN: cada entidad → documento
     for e in entidades:
-        nodo_id = abs(hash(f"{e.tipo}::{e.texto}::{e.documento_id}")) & 0x7FFFFFFF
+        nodo_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{e.tipo}::{e.texto}::{e.documento_id}")).replace("-", "")[:15]
         lines.append(f"MATCH (n{nodo_id}) MERGE (d{doc.id} {{id: {doc.id}}}) CREATE (n{nodo_id})-[:EXTRACTED_IN {{segmento: '{safe(e.segmento or '')}'}}]->(d{doc.id})")
 
     lines.append(f"MERGE (d{doc.id}:Documento {{id: {doc.id}, nombre: '{safe(doc.nombre)}'}})")

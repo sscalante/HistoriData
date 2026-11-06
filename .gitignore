@@ -24,6 +24,10 @@ dist/
 build/
 *.tsbuildinfo
 
+# Environment files (secretos locales - nunca subir)
+backend/.env
+frontend/.env
+
 # IDE / OS
 .vscode/
 .idea/

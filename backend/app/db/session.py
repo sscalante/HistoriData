@@ -29,5 +29,6 @@ def get_session():
 
 
 def init_db():
+    """Registra los modelos SQLAlchemy (para que Base.metadata los conozca)
+    sin crear tablas directamente: el esquema lo gestiona Alembic."""
     import app.models  # noqa: F401
-    Base.metadata.create_all(bind=engine)

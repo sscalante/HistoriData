@@ -1,7 +1,7 @@
 from typing import Optional
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
-from jose import jwt, JWTError
+from jose import jwt, jwk, JWTError
 import httpx
 
 from app.config import SUPABASE_URL, SUPABASE_ANON_KEY, JWT_SECRET, JWT_ALGORITHM
@@ -23,36 +23,40 @@ async def get_jwks() -> dict:
     return _jwks_cache
 
 
-def verify_supabase_jwt(token: str) -> dict:
-    """Verify Supabase JWT using JWKS."""
+async def verify_supabase_jwt(token: str) -> dict:
+    """Verify Supabase JWT using JWKS (RS256) with HS256 fallback."""
     try:
-        # Get the key ID from token header
         header = jwt.get_unverified_header(token)
         kid = header.get("kid")
-        
-        # For Supabase, we can also use the HS256 secret if configured
-        # But the proper way is to use JWKS
-        # For simplicity, we'll use the JWT_SECRET for HS256 tokens
-        # Supabase uses RS256 by default, but we can accept both
-        
+
+        # Try RS256 with JWKS first
         try:
-            # Try RS256 with JWKS first
-            payload = jwt.decode(
-                token,
-                key="",  # Will be filled by jwks
-                algorithms=["RS256"],
-                options={"verify_aud": False}
-            )
-            return payload
+            jwks = await get_jwks()
+            signing_key = None
+            for key in jwks.get("keys", []):
+                if key.get("kid") == kid:
+                    signing_key = jwk.construct(key)
+                    break
+
+            if signing_key:
+                payload = jwt.decode(
+                    token,
+                    key=signing_key.to_pem(),
+                    algorithms=["RS256"],
+                    options={"verify_aud": False}
+                )
+                return payload
         except JWTError:
-            # Fallback to HS256 with secret
-            payload = jwt.decode(
-                token,
-                JWT_SECRET,
-                algorithms=["HS256"],
-                options={"verify_aud": False}
-            )
-            return payload
+            pass
+
+        # Fallback to HS256 with secret (dev/local tokens)
+        payload = jwt.decode(
+            token,
+            JWT_SECRET,
+            algorithms=["HS256"],
+            options={"verify_aud": False}
+        )
+        return payload
     except JWTError as e:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -71,8 +75,8 @@ async def get_current_user_id(
             detail="Not authenticated",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    
-    payload = verify_supabase_jwt(credentials.credentials)
+
+    payload = await verify_supabase_jwt(credentials.credentials)
     user_id = payload.get("sub")
     if not user_id:
         raise HTTPException(
@@ -92,8 +96,8 @@ async def get_current_user(
             detail="Not authenticated",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    
-    payload = verify_supabase_jwt(credentials.credentials)
+
+    payload = await verify_supabase_jwt(credentials.credentials)
     return payload
 
 
@@ -105,7 +109,7 @@ async def get_optional_user_id(
     if not credentials:
         return None
     try:
-        payload = verify_supabase_jwt(credentials.credentials)
+        payload = await verify_supabase_jwt(credentials.credentials)
         return payload.get("sub")
     except HTTPException:
         return None

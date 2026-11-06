@@ -1,10 +1,10 @@
 """add documento_entidad_validada model
 
 Revision ID: a7e88ed8d0de
-Revises: c48b13030b50
+Revises: 001
 Create Date: 2026-11-03 08:02:32.070898
-"""
 
+"""
 from typing import Sequence, Union
 
 from alembic import op
@@ -13,7 +13,7 @@ import sqlalchemy as sa
 
 # revision identifiers, used by Alembic.
 revision: str = 'a7e88ed8d0de'
-down_revision: Union[str, Sequence[str], None] = 'c48b13030b50'
+down_revision: Union[str, Sequence[str], None] = '001'
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 

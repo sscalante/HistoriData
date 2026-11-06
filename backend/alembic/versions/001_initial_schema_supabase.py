@@ -271,6 +271,7 @@ def upgrade() -> None:
         'proyectos',
         sa.Column('id', sa.Integer(), nullable=False),
         sa.Column('nombre', sa.String(255), nullable=False),
+        sa.Column('user_id', sa.String(36), nullable=True),  # UUID from Supabase Auth
         sa.Column('tema', sa.String(255), nullable=True),
         sa.Column('descripcion', sa.Text(), nullable=True),
         sa.Column('fecha_inicio', sa.String(50), nullable=True),
@@ -320,6 +321,7 @@ def upgrade() -> None:
         sa.Column('proyecto_id', sa.Integer(), nullable=True),
         sa.Column('fuente_id', sa.Integer(), nullable=True),
         sa.Column('fuente_primaria_id', sa.Integer(), nullable=True),
+        sa.Column('user_id', sa.String(36), nullable=True),  # UUID from Supabase Auth
         sa.Column('hash_sha256', sa.String(64), nullable=True),
         sa.Column('tamano_bytes', sa.Integer(), nullable=True),
         sa.Column('formato', sa.String(20), nullable=True),
@@ -641,35 +643,52 @@ def upgrade() -> None:
     )
 
     # ============================================
-    # RLS POLICIES (to be applied after migration)
+    # RLS POLICIES (multi-tenant isolation via Supabase Auth)
     # ============================================
-    # Note: RLS policies must be applied after tables exist
-    # They are included here as comments for reference
+    op.execute("ALTER TABLE fuentes_primarias ENABLE ROW LEVEL SECURITY;")
+    op.execute("ALTER TABLE fragmentos_fuente ENABLE ROW LEVEL SECURITY;")
+    op.execute("ALTER TABLE documentos ENABLE ROW LEVEL SECURITY;")
+    op.execute("ALTER TABLE proyectos ENABLE ROW LEVEL SECURITY;")
+    op.execute("ALTER TABLE entidades_extraidas ENABLE ROW LEVEL SECURITY;")
 
-    # ALTER TABLE fuentes_primarias ENABLE ROW LEVEL SECURITY;
-    # ALTER TABLE fragmentos_fuente ENABLE ROW LEVEL SECURITY;
-    # ALTER TABLE documentos ENABLE ROW LEVEL SECURITY;
-    #
-    # CREATE POLICY "own_fuentes_primarias" ON fuentes_primarias
-    #   FOR ALL TO authenticated USING (user_id = auth.uid());
-    #
-    # CREATE POLICY "own_fragmentos" ON fragmentos_fuente
-    #   FOR ALL TO authenticated USING (
-    #     EXISTS (
-    #       SELECT 1 FROM fuentes_primarias fp
-    #       WHERE fp.id = fragmentos_fuente.fuente_primaria_id
-    #       AND fp.user_id = auth.uid()
-    #     )
-    #   );
-    #
-    # CREATE POLICY "own_documentos_fuente_primaria" ON documentos
-    #   FOR ALL TO authenticated USING (
-    #     EXISTS (
-    #       SELECT 1 FROM fuentes_primarias fp
-    #       WHERE fp.id = documentos.fuente_primaria_id
-    #       AND fp.user_id = auth.uid()
-    #     )
-    #   );
+    op.execute("""
+        CREATE POLICY "own_fuentes_primarias" ON fuentes_primarias
+          FOR ALL TO authenticated USING (user_id = auth.uid());
+    """)
+    op.execute("""
+        CREATE POLICY "own_fragmentos" ON fragmentos_fuente
+          FOR ALL TO authenticated USING (
+            EXISTS (
+              SELECT 1 FROM fuentes_primarias fp
+              WHERE fp.id = fragmentos_fuente.fuente_primaria_id
+                AND fp.user_id = auth.uid()
+            )
+          );
+    """)
+    op.execute("""
+        CREATE POLICY "own_documentos_fuente_primaria" ON documentos
+          FOR ALL TO authenticated USING (
+            EXISTS (
+              SELECT 1 FROM fuentes_primarias fp
+              WHERE fp.id = documentos.fuente_primaria_id
+                AND fp.user_id = auth.uid()
+            )
+          );
+    """)
+    op.execute("""
+        CREATE POLICY "own_proyectos" ON proyectos
+          FOR ALL TO authenticated USING (user_id = auth.uid());
+    """)
+    op.execute("""
+        CREATE POLICY "own_entidades_extraidas" ON entidades_extraidas
+          FOR ALL TO authenticated USING (
+            EXISTS (
+              SELECT 1 FROM documentos d
+              WHERE d.id = entidades_extraidas.documento_id
+                AND d.user_id = auth.uid()
+            )
+          );
+    """)
 
 
 def downgrade() -> None:

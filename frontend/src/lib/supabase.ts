@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'https://npudgiogojipdhrutfnb.supabase.co';
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5wdWRnaW9nb2ppcGRocnV0Zm5iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI0NjY1ODMsImV4cCI6MjEwODA0MjU4M30.q-ltsJDIEzV9SdJwtCCctOoq85B-6I-2XTvLUA_ItPM';
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {

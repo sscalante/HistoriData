@@ -7,6 +7,7 @@ from app.db.session import get_session
 from app.models.entidad_extraida import EntidadExtraida
 from app.models.documento import Documento
 from app.api.schemas.entidad_extraida import EntidadExtraidaResponse
+from app.api.deps import get_current_user_id
 import app.models as models
 
 router = APIRouter(prefix="/api/entidades-extraidas")
@@ -25,15 +26,27 @@ class EntidadExtraidaCreate(BaseModel):
     segmento: Optional[str] = None
 
 
+def _entidades_por_usuario(q, user_id: str):
+    """Filtra entidades por user_id del documento asociado."""
+    return q.filter(Documento.user_id == user_id)
+
+
 @router.post("", status_code=201)
-def crear_entidad_manual(data: EntidadExtraidaCreate, db: Session = Depends(get_session)):
+def crear_entidad_manual(
+    data: EntidadExtraidaCreate,
+    db: Session = Depends(get_session),
+    user_id: str = Depends(get_current_user_id),
+):
     """Ingreso manual de una entidad (ficha historiográfica)."""
     import json
     texto = data.texto.strip()
     if not texto:
         raise HTTPException(400, "El texto no puede estar vacío")
     if data.documento_id is not None:
-        doc = db.query(Documento).filter(Documento.id == data.documento_id).first()
+        doc = db.query(Documento).filter(
+            Documento.id == data.documento_id,
+            Documento.user_id == user_id,
+        ).first()
         if not doc:
             raise HTTPException(404, "Documento no encontrado")
     ent = EntidadExtraida(
@@ -60,10 +73,12 @@ def listar_entidades(
     page: int = Query(1, ge=1),
     per_page: int = Query(50, ge=1, le=500),
     db: Session = Depends(get_session),
+    user_id: str = Depends(get_current_user_id),
 ):
     q = db.query(EntidadExtraida, Documento.nombre.label("documento_nombre")).join(
         Documento, EntidadExtraida.documento_id == Documento.id, isouter=True
     )
+    q = _entidades_por_usuario(q, user_id)
     if tipo:
         q = q.filter(EntidadExtraida.tipo == tipo.lower())
     if search:
@@ -88,13 +103,18 @@ def listar_entidades(
 
 
 @router.get("/stats")
-def stats_tipos(db: Session = Depends(get_session)):
-    rows = (
+def stats_tipos(
+    db: Session = Depends(get_session),
+    user_id: str = Depends(get_current_user_id),
+):
+    q = (
         db.query(EntidadExtraida.tipo, func.count(EntidadExtraida.id).label("count"))
+        .join(Documento, EntidadExtraida.documento_id == Documento.id, isouter=True)
+        .filter(Documento.user_id == user_id)
         .group_by(EntidadExtraida.tipo)
         .order_by(desc("count"))
-        .all()
     )
+    rows = q.all()
     return [{"tipo": r.tipo, "count": r.count} for r in rows]
 
 
@@ -105,6 +125,7 @@ def listar_agrupadas(
     page: int = Query(1, ge=1),
     per_page: int = Query(50, ge=1, le=500),
     db: Session = Depends(get_session),
+    user_id: str = Depends(get_current_user_id),
 ):
     q = (
         db.query(
@@ -116,6 +137,7 @@ def listar_agrupadas(
             func.group_concat(func.distinct(Documento.nombre)).label("documentos_nombre"),
         )
         .join(Documento, EntidadExtraida.documento_id == Documento.id, isouter=True)
+        .filter(Documento.user_id == user_id)
     )
     if tipo:
         q = q.filter(EntidadExtraida.tipo == tipo.lower())
@@ -145,6 +167,8 @@ def listar_agrupadas(
         func.sum(EntidadExtraida.frecuencia).label("suma"),
         func.count(func.distinct(EntidadExtraida.texto)).label("unicas"),
         func.count(func.distinct(EntidadExtraida.documento_id)).label("documentos"),
+    ).join(Documento, EntidadExtraida.documento_id == Documento.id, isouter=True).filter(
+        Documento.user_id == user_id
     )
     if tipo:
         q_all = q_all.filter(EntidadExtraida.tipo == tipo.lower())
@@ -164,8 +188,17 @@ def listar_agrupadas(
 
 
 @router.delete("/{entidad_id}")
-def eliminar_entidad(entidad_id: int, db: Session = Depends(get_session)):
-    ent = db.query(EntidadExtraida).filter(EntidadExtraida.id == entidad_id).first()
+def eliminar_entidad(
+    entidad_id: int,
+    db: Session = Depends(get_session),
+    user_id: str = Depends(get_current_user_id),
+):
+    ent = (
+        db.query(EntidadExtraida)
+        .join(Documento, EntidadExtraida.documento_id == Documento.id, isouter=True)
+        .filter(EntidadExtraida.id == entidad_id, Documento.user_id == user_id)
+        .first()
+    )
     if not ent:
         raise HTTPException(404, "Entidad no encontrada")
     db.delete(ent)
@@ -174,14 +207,23 @@ def eliminar_entidad(entidad_id: int, db: Session = Depends(get_session)):
 
 
 @router.post("/promover")
-def promover_por_texto(texto: str = Query(...), tipo: str = Query(...), db: Session = Depends(get_session)):
+def promover_por_texto(
+    texto: str = Query(...),
+    tipo: str = Query(...),
+    db: Session = Depends(get_session),
+    user_id: str = Depends(get_current_user_id),
+):
     resultado = _promover(texto.strip(), tipo.lower(), db)
     db.commit()
     return resultado
 
 
 @router.post("/promover-lote")
-def promover_lote(body: dict, db: Session = Depends(get_session)):
+def promover_lote(
+    body: dict,
+    db: Session = Depends(get_session),
+    user_id: str = Depends(get_current_user_id),
+):
     entidades = body.get("entidades", []) or []
     if not entidades:
         raise HTTPException(400, "Sin entidades para promover")
@@ -216,8 +258,17 @@ def promover_lote(body: dict, db: Session = Depends(get_session)):
 
 
 @router.post("/{entidad_id}/promover")
-def promover_entidad(entidad_id: int, db: Session = Depends(get_session)):
-    ent = db.query(EntidadExtraida).filter(EntidadExtraida.id == entidad_id).first()
+def promover_entidad(
+    entidad_id: int,
+    db: Session = Depends(get_session),
+    user_id: str = Depends(get_current_user_id),
+):
+    ent = (
+        db.query(EntidadExtraida)
+        .join(Documento, EntidadExtraida.documento_id == Documento.id, isouter=True)
+        .filter(EntidadExtraida.id == entidad_id, Documento.user_id == user_id)
+        .first()
+    )
     if not ent:
         raise HTTPException(404, "Entidad no encontrada")
     resultado = _promover(ent.texto.strip(), ent.tipo.lower(), db)

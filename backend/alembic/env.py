@@ -14,8 +14,12 @@ if config.config_file_name is not None:
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from app.config import DATABASE_URL  # noqa: E402
 from app.models import Base
 target_metadata = Base.metadata
+
+# Sobrescribir la URL de la BD desde el entorno (app.config lee .env)
+config.set_main_option("sqlalchemy.url", DATABASE_URL)
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:

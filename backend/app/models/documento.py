@@ -8,6 +8,7 @@ class Documento(Base):
     __tablename__ = "documentos"
 
     id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(String(36), nullable=True, index=True)  # UUID from Supabase Auth
     nombre = Column(String(255), nullable=False)
     ruta_archivo = Column(String(500), nullable=True)
     contenido_texto = Column(Text, default="")

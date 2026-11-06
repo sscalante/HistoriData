@@ -134,6 +134,7 @@ class FuentePrimaria(Base):
     __tablename__ = "fuentes_primarias"
 
     id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(String(36), nullable=True, index=True)  # UUID from Supabase Auth
     codigo_interno = Column(String(50), unique=True, nullable=False, index=True)
 
     # A. Identificación
